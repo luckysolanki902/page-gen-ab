@@ -17,6 +17,10 @@
    "time": {
     "a": "40 s",
     "c": "34 s"
+   },
+   "cost": {
+    "a": "about $0.46",
+    "c": "about $0.40"
    }
   },
   {
@@ -26,6 +30,10 @@
    "time": {
     "a": "39 s",
     "c": "37 s"
+   },
+   "cost": {
+    "a": "about $0.48",
+    "c": "about $0.41"
    }
   },
   {
@@ -35,6 +43,10 @@
    "time": {
     "a": "34 s",
     "c": "36 s"
+   },
+   "cost": {
+    "a": "about $0.44",
+    "c": "about $0.44"
    }
   },
   {
@@ -44,6 +56,10 @@
    "time": {
     "a": "35 s",
     "c": "37 s"
+   },
+   "cost": {
+    "a": "about $0.45",
+    "c": "about $0.42"
    }
   },
   {
@@ -53,6 +69,10 @@
    "time": {
     "a": "38 s",
     "c": "46 s"
+   },
+   "cost": {
+    "a": "about $0.46",
+    "c": "about $0.42"
    }
   },
   {
@@ -69,8 +89,12 @@
    "time": {
     "a": "Time not recorded",
     "c": "Time not recorded"
+   },
+   "cost": {
+    "a": "about $0.50",
+    "c": "about $0.51"
    }
   }
  ],
- "footnote": "Times are the plan and HTML steps in the trial script, with images generated alongside. They leave out the rest of the production pipeline, so compare them with each other, not with production."
+ "footnote": "Time is the plan and HTML steps in the trial script, with images generated alongside; it leaves out the rest of the production pipeline. Cost is an estimate: measured HTML output tokens, an assumed 22,000 input and 3,600 plan output tokens, Opus at $5 and $25 per million tokens, and about $0.01 per image."
 }

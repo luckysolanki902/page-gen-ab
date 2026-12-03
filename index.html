@@ -42,7 +42,7 @@
 
   main { flex: 1; min-height: 0; display: grid; gap: 12px; padding: 12px; }
   .pane { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; }
-  .head { display: flex; align-items: center; gap: 10px; padding: 9px 14px; border-bottom: 1px solid var(--line); }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 9px 14px; border-bottom: 1px solid var(--line); }
   .head .name { font-weight: 700; font-size: 15px; }
   .chip { background: var(--chip); color: var(--chip-ink); border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 600; white-space: nowrap; }
   .head a { margin-left: auto; color: var(--muted); font-size: 13px; text-decoration: none; white-space: nowrap; }
@@ -89,7 +89,7 @@
 
   for (const s of sides) {
     const sec = document.createElement("section"); sec.className = "pane";
-    sec.innerHTML = '<div class="head"><span class="name"></span><span class="chip" hidden></span><a target="_blank" rel="noopener">Open full page ↗</a></div><div class="stage"><iframe></iframe></div>';
+    sec.innerHTML = '<div class="head"><span class="name"></span><span class="chip" data-k="time" hidden></span><span class="chip" data-k="cost" hidden></span><a target="_blank" rel="noopener">Open full page ↗</a></div><div class="stage"><iframe></iframe></div>';
     main.appendChild(sec); frames[s.key] = sec;
     const f = sec.querySelector("iframe"); f.title = s.label;
     f.addEventListener("load", () => {
@@ -135,8 +135,10 @@
       const el = frames[s.key], src = p[s.key] || "pages/" + p.id + "." + s.key + ".html";
       el.querySelector("iframe").src = src; el.querySelector("a").href = src;
       el.querySelector(".name").textContent = (p.labels && p.labels[s.key]) || s.label;
-      const chip = el.querySelector(".chip"), t = p.time && p.time[s.key];
+      const chip = el.querySelector('.chip[data-k="time"]'), t = p.time && p.time[s.key];
       chip.hidden = !t; chip.textContent = !t ? "" : /^\d/.test(t) ? "Generated in " + t : t;
+      const cc = el.querySelector('.chip[data-k="cost"]'), c = p.cost && p.cost[s.key];
+      cc.hidden = !c; cc.textContent = c ? "Cost " + c : "";
     }
     promptEl.textContent = p.prompt; promptEl.classList.remove("open");
     more.hidden = promptEl.scrollHeight <= promptEl.clientHeight + 2; more.textContent = "Show full prompt";
