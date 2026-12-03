@@ -31,6 +31,7 @@
   .dots i { width: 22px; height: 6px; border-radius: 3px; background: var(--soft); }
   .dots i.done { background: var(--accent); } .dots i.now { outline: 2px solid var(--accent); outline-offset: 1px; }
   .score { color: var(--muted); font-weight: 600; }
+  .crowd { color: var(--accent); font-weight: 700; }
   .spacer { flex: 1; }
   .seg { display: inline-flex; background: var(--soft); border-radius: 8px; padding: 3px; gap: 2px; }
   .seg button { border: 0; background: transparent; border-radius: 6px; padding: 5px 12px; color: var(--muted); font-weight: 600; }
@@ -114,6 +115,7 @@
     <span class="title">A or B?</span>
     <div class="dots" id="dots" aria-hidden="true"></div>
     <span class="score" id="score"></span>
+    <span class="crowd" id="crowd"></span>
     <div class="spacer"></div>
     <div class="seg" role="group" aria-label="Screen size">
       <button data-w="1440" aria-pressed="true">Desktop</button><button data-w="390" aria-pressed="false">Phone</button></div>
@@ -140,6 +142,7 @@
   <div class="card">
     <h1 id="headline"></h1>
     <div class="big" id="big"></div>
+    <p class="crowd" id="crowd2"></p>
     <p id="reveal"></p>
     <div class="field">
       <label for="who">Your name</label>
@@ -181,6 +184,19 @@
     try { const r = await fetch(API + "/hit/" + key(id, k)); if (r.ok) return (await r.json()).value; } catch (e) {}
     return null;
   }
+
+  // How many people have started and finished, counted once per browser.
+  const people = { started: null, finished: null };
+  async function meta(name, bump) {
+    try { const r = await fetch(API + (bump ? "/hit/" : "/get/") + cfg.poll + "/people-" + name); people[name] = r.ok ? (await r.json()).value || 0 : (r.status === 404 ? 0 : null); } catch (e) { people[name] = null; }
+    crowd();
+  }
+  function crowd() {
+    const s = people.started, f = people.finished, plural = (n) => n + (n === 1 ? " person has" : " people have");
+    const text = s == null ? "" : s === 0 ? "Be the first to vote" : plural(s) + " voted" + (f ? " · " + f + " finished all " + pairs.length : "");
+    $("crowd").textContent = text; $("crowd2").textContent = text;
+  }
+  meta("started", false); meta("finished", false);
 
   $("dots").innerHTML = pairs.map(() => "<i></i>").join("");
   for (const s of sides) {
@@ -244,7 +260,7 @@
       requestAnimationFrame(() => { b.querySelector(".fill").style.width = (pct == null ? (m === s.key ? 100 : 0) : pct) + "%"; });
     }
     const msg = $("msg");
-    if (!m) msg.textContent = "";
+    if (!m) msg.textContent = total == null ? "" : total === 0 ? "No votes on this one yet" : total + (total === 1 ? " vote" : " votes") + " so far · pick one to see the split";
     else if (total == null) msg.textContent = "Saved. Couldn't reach the shared tally just now.";
     else {
       const w = withCrowd(p), votes = total + (total === 1 ? " vote" : " votes");
@@ -271,12 +287,15 @@
     $("back").disabled = i === 0;
     try { history.replaceState(null, "", "#" + p.id); } catch (e) {}
     paint(); fit();
-    if (mine(p) && !counts[p.id]) read(p.id).then((c) => { counts[p.id] = c; if (current === i) paint(); });
+    if (!counts[p.id]) read(p.id).then((c) => { counts[p.id] = c; if (current === i) paint(); });
   }
   const next = () => (current + 1 < pairs.length ? show(current + 1) : finish());
   async function vote(k) {
     const p = pairs[current]; if (mine(p)) return;
-    store.votes[p.id] = { choice: k, at: new Date().toISOString() }; save(); paint();
+    store.votes[p.id] = { choice: k, at: new Date().toISOString() };
+    if (!store.started) { store.started = true; meta("started", true); }
+    if (!store.finished && pairs.every(mine)) { store.finished = true; meta("finished", true); }
+    save(); paint();
     const [hit, c] = await Promise.all([cast(p.id, k), read(p.id)]);
     if (hit != null && c[k] != null) c[k] = Math.max(c[k], hit);
     counts[p.id] = c; if (pairs[current] === p) paint();
@@ -352,7 +371,7 @@
   document.addEventListener("keydown", onKey);
   window.addEventListener("resize", fit);
   $("foot").textContent = (cfg.footnote || "") + " Only anonymous counts are shared so everyone can see the tally; your name and your own picks stay in this browser until you download or copy them.";
-  if (location.hash === "#done") finish();
+  if (location.hash === "#done" || location.hash === "#results") finish();
   else {
     const start = pairs.findIndex((p) => "#" + p.id === location.hash), firstOpen = pairs.findIndex((p) => !mine(p));
     show(start >= 0 ? start : firstOpen >= 0 ? firstOpen : 0);
