@@ -195,7 +195,8 @@
   let store = { name: "", votes: {} };
   try { store = Object.assign(store, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
-  let width = 1440, sync = true, current = 0, driver = null;
+  let width = 1440, sync = true, current = 0, driver = null, auto = null;
+  const stopAuto = () => { clearTimeout(auto); auto = null; };
   const frames = {}, counts = {}, people = { started: null, finished: null };
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -240,7 +241,7 @@
     f.addEventListener("load", () => {
       try {
         const w = f.contentWindow;
-        for (const ev of ["pointerdown", "wheel", "touchstart", "keydown"]) w.addEventListener(ev, () => { driver = s.key; }, { passive: true });
+        for (const ev of ["pointerdown", "wheel", "touchstart", "keydown"]) w.addEventListener(ev, () => { driver = s.key; stopAuto(); }, { passive: true });
         w.addEventListener("keydown", (e) => onKey(e));
         w.addEventListener("scroll", () => {
           if (!sync || driver !== s.key) return;
@@ -295,7 +296,7 @@
     header();
   }
   function show(i) {
-    current = i; const p = pairs[i];
+    stopAuto(); current = i; const p = pairs[i];
     $("end").hidden = true; $("compare").style.display = "contents"; $("sizes").hidden = false;
     $("count").textContent = (i + 1) + " of " + pairs.length + " · " + p.name;
     for (const s of sides) {
@@ -320,10 +321,16 @@
     if (!store.n) meta("started", true).then((n) => { if (n) { store.n = n; save(); } });
     const [hit, c] = await Promise.all([num("hit", p.id + "-" + k), read(p.id)]);
     if (hit != null && c[k] != null) c[k] = Math.max(c[k], hit);
-    counts[p.id] = c; if (pairs[current] === p) paint();
+    counts[p.id] = c;
+    if (pairs[current] === p) {
+      paint();
+      // Let the bars finish and be read, then move on. Scrolling a page cancels it.
+      stopAuto(); auto = setTimeout(() => { if (pairs[current] === p && $("end").hidden) next(); }, 2400);
+    }
   }
 
   function finish(viewOnly) {
+    stopAuto();
     $("compare").style.display = "none"; $("end").hidden = false; $("sizes").hidden = true;
     try { history.replaceState(null, "", viewOnly ? "#results" : "#done"); } catch (e) {}
     header();
