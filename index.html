@@ -36,62 +36,66 @@
 <header>
   <div class="group" id="tabs" role="group" aria-label="Page"></div>
   <div class="spacer"></div>
+  <div class="group" id="show" role="group" aria-label="Versions shown"></div>
   <div class="group" role="group" aria-label="Screen size">
     <button data-w="1440" aria-pressed="true">Desktop</button>
     <button data-w="390" aria-pressed="false">Phone</button>
   </div>
 </header>
 <div id="prompt"></div>
-<main>
-  <section class="pane"><div class="label"><span>A · Current</span><a id="openA" target="_blank" rel="noopener">Open full page</a></div><div class="stage"><iframe id="fa" title="Version A"></iframe></div></section>
-  <section class="pane"><div class="label"><span>B · With the new skill set</span><a id="openB" target="_blank" rel="noopener">Open full page</a></div><div class="stage"><iframe id="fb" title="Version B"></iframe></div></section>
-</main>
+<main id="panes"></main>
 <script>
 (async function () {
-  const pairs = await (await fetch("pairs.json")).json();
-  const tabs = document.getElementById("tabs");
-  const prompt = document.getElementById("prompt");
-  const fa = document.getElementById("fa"), fb = document.getElementById("fb");
-  let current = 0, width = 1440;
-
+  const cfg = await (await fetch("pairs.json")).json();
+  const pairs = Array.isArray(cfg) ? cfg : cfg.pairs;
+  const sides = (cfg.sides || [{ key: "a", label: "A · Current" }, { key: "b", label: "B · With the new skill set" }]);
+  const tabs = document.getElementById("tabs"), prompt = document.getElementById("prompt"), main = document.getElementById("panes");
+  let width = 1440, shown = new Set(sides.filter((s) => s.on !== false).map((s) => s.key));
+  const frames = {};
+  const showBar = document.getElementById("show");
+  for (const s of sides) {
+    const sec = document.createElement("section"); sec.className = "pane";
+    sec.innerHTML = '<div class="label"><span></span><a target="_blank" rel="noopener">Open full page</a></div><div class="stage"><iframe></iframe></div>';
+    sec.querySelector("span").textContent = s.label; sec.querySelector("iframe").title = s.label;
+    main.appendChild(sec); frames[s.key] = sec;
+    const t = document.createElement("button"); t.textContent = s.key.toUpperCase(); t.setAttribute("aria-pressed", String(shown.has(s.key)));
+    t.addEventListener("click", () => { shown.has(s.key) ? shown.size > 1 && shown.delete(s.key) : shown.add(s.key); t.setAttribute("aria-pressed", String(shown.has(s.key))); layout(); });
+    showBar.appendChild(t);
+  }
+  function layout() {
+    for (const s of sides) frames[s.key].style.display = shown.has(s.key) ? "" : "none";
+    if (matchMedia("(min-width: 761px)").matches) main.style.gridTemplateColumns = "repeat(" + shown.size + ", minmax(0, 1fr))"; else main.style.gridTemplateColumns = "";
+    fit();
+  }
   function fit() {
-    for (const f of [fa, fb]) {
-      const stage = f.parentElement;
-      const sw = stage.clientWidth, sh = stage.clientHeight;
+    for (const s of sides) {
+      const f = frames[s.key].querySelector("iframe"), stage = f.parentElement;
+      const sw = stage.clientWidth, sh = stage.clientHeight; if (!sw) continue;
       const scale = Math.min(1, sw / width);
-      f.style.width = width + "px";
-      f.style.height = Math.ceil(sh / scale) + "px";
-      f.style.transform = "scale(" + scale + ")";
-      f.style.left = Math.max(0, (sw - width * scale) / 2) + "px";
+      f.style.width = width + "px"; f.style.height = Math.ceil(sh / scale) + "px";
+      f.style.transform = "scale(" + scale + ")"; f.style.left = Math.max(0, (sw - width * scale) / 2) + "px";
     }
   }
   function show(i) {
-    current = i;
     const p = pairs[i];
-    fa.src = p.a || "pages/" + p.id + ".a.html";
-    fb.src = p.b || "pages/" + p.id + ".b.html";
-    document.getElementById("openA").href = fa.src;
-    document.getElementById("openB").href = fb.src;
+    for (const s of sides) {
+      const src = p[s.key] || "pages/" + p.id + "." + s.key + ".html";
+      frames[s.key].querySelector("iframe").src = src; frames[s.key].querySelector("a").href = src;
+    }
     prompt.textContent = p.prompt;
     [...tabs.children].forEach((b, n) => b.setAttribute("aria-pressed", String(n === i)));
     try { history.replaceState(null, "", "#" + p.id); } catch (e) {}
   }
-  pairs.forEach((p, i) => {
-    const b = document.createElement("button");
-    b.textContent = p.name;
-    b.addEventListener("click", () => show(i));
-    tabs.appendChild(b);
-  });
+  pairs.forEach((p, i) => { const b = document.createElement("button"); b.textContent = p.name; b.addEventListener("click", () => show(i)); tabs.appendChild(b); });
   document.querySelectorAll("button[data-w]").forEach((b) => b.addEventListener("click", () => {
     width = Number(b.dataset.w);
-    document.querySelectorAll("button[data-w]").forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
-    fit();
+    document.querySelectorAll("button[data-w]").forEach((o) => o.setAttribute("aria-pressed", String(o === b))); fit();
   }));
-  window.addEventListener("resize", fit);
+  window.addEventListener("resize", layout);
   const start = pairs.findIndex((p) => "#" + p.id === location.hash);
-  show(start < 0 ? 0 : start);
-  fit();
+  show(start < 0 ? 0 : start); layout();
 })();
 </script>
+
 </body>
 </html>

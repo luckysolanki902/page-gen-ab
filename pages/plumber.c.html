@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Burst pipe at 3am? Leeds plumbers on call 24 hours, at a price fixed before we arrive.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo%20Black:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=IBM%20Plex%20Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#0b2e4f;--secondary:#c9d6df;--accent:#f2b705;--bg:#f4f1ea;--text:#14181c;
+--h:'Archivo Black',Impact,sans-serif;--b:'IBM Plex Sans',sans-serif;}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:hidden;max-width:100%;margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--b);font-size:clamp(16px,1.1vw,18px);line-height:1.6}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(20px,5vw,64px)}
+h1,h2,h3{font-family:var(--h);font-weight:400;margin:0;line-height:1;letter-spacing:-.02em}
+.mono{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+
+/* header */
+header{background:var(--bg);border-bottom:2px solid var(--primary);position:sticky;top:0;z-index:20}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:16px}
+.brand{font-family:var(--h);font-size:clamp(15px,1.6vw,19px);color:var(--primary);text-decoration:none;white-space:nowrap}
+.links{display:flex;gap:28px;margin-left:auto;margin-right:32px}
+.links a{text-decoration:none;font-weight:500;font-size:15px}
+.links a:hover{text-decoration:underline;text-underline-offset:4px}
+.hcta{background:var(--accent);color:var(--text);font-weight:600;text-decoration:none;padding:10px 18px;border-radius:3px;white-space:nowrap;font-size:15px}
+@media(max-width:800px){.links{display:none}}
+
+/* job sheet */
+.sheet{background:#fff;border:2px solid var(--primary);position:relative;box-shadow:8px 8px 0 var(--secondary)}
+.sheet-head{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:2px solid var(--primary)}
+.field{padding:14px 18px;border-right:1px solid var(--primary)}
+.field:last-child{border-right:0}
+.field .mono{color:var(--primary);font-size:11px;display:block}
+.field b{font-size:clamp(15px,1.4vw,18px);font-weight:600}
+.sheet-top{display:flex;justify-content:space-between;align-items:center;background:var(--primary);color:#fff;padding:10px 18px}
+.sheet-top span{font-size:12px}
+.sheet-body{padding:clamp(28px,5vw,64px) clamp(20px,4vw,48px)}
+@media(max-width:640px){.sheet-head{grid-template-columns:1fr}.field{border-right:0;border-bottom:1px solid var(--primary)}.field:last-child{border-bottom:0}}
+
+#hero{padding-block:clamp(32px,6vw,72px) clamp(56px,8vw,96px)}
+#hero h1{font-size:clamp(40px,7.4vw,104px);color:var(--primary);line-height:.95}
+.callband{display:block;margin-top:clamp(28px,4vw,44px);background:var(--accent);color:var(--text);text-decoration:none;padding:clamp(18px,3vw,30px) clamp(20px,3vw,36px);font-family:var(--h);font-size:clamp(32px,5.6vw,78px);line-height:1;letter-spacing:-.01em;transition:transform .2s}
+.callband small{display:block;font-family:var(--b);font-size:clamp(14px,1.2vw,17px);font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.callband:hover{transform:translateY(-3px)}
+.callband:focus-visible,.hcta:focus-visible,.btn:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+.lede{margin:22px 0 0;font-size:clamp(17px,1.5vw,21px);max-width:60ch}
+.carbon{border-top:2px dashed var(--secondary);margin-top:28px;padding-top:10px;color:#5a6670;font-size:12px}
+
+/* tag */
+#what-to-do-now{padding-block:clamp(72px,10vw,130px);background:var(--secondary)}
+.tagrow{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,5vw,72px);align-items:center}
+.tagimg{aspect-ratio:1/1;overflow:hidden;border:2px solid var(--primary)}
+.tagimg img{width:100%;height:100%;object-fit:cover}
+.tag{background:var(--bg);border:2px solid var(--primary);border-radius:6px 70px 70px 6px;padding:clamp(28px,4vw,48px) clamp(48px,7vw,96px) clamp(28px,4vw,48px) clamp(24px,3vw,40px);position:relative}
+.tag::after{content:"";position:absolute;right:30px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;border:3px solid var(--primary);background:var(--secondary)}
+.tag h2{font-size:clamp(30px,3.6vw,48px);color:var(--primary);margin:6px 0 20px}
+.tag ol{margin:0;padding-left:1.3em}
+.tag li{margin-bottom:12px;font-size:clamp(16px,1.25vw,19px)}
+.tag li strong{font-weight:600}
+.tag .note{font-size:14px;margin:18px 0 0;color:#3c4650}
+@media(max-width:820px){.tagrow{grid-template-columns:1fr}.tag{border-radius:6px 6px 40px 40px;padding:32px 24px 72px}.tag::after{right:50%;margin-right:-13px;top:auto;bottom:24px}}
+
+/* price card */
+#fixed-price{background:var(--primary);color:#fff;padding-block:clamp(80px,11vw,140px)}
+.pcard{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,6vw,90px)}
+.pcard h2{font-size:clamp(38px,5vw,72px);color:#fff}
+.pcard .intro{margin-top:22px;color:var(--secondary);max-width:40ch}
+.rows{border-top:2px solid var(--secondary)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:20px 0;border-bottom:1px dotted var(--secondary);align-items:baseline}
+.row h3{font-family:var(--b);font-weight:600;font-size:clamp(17px,1.4vw,20px)}
+.row p{margin:6px 0 0;color:var(--secondary);font-size:16px}
+.row .v{font-family:var(--h);color:var(--accent);font-size:clamp(14px,1.2vw,17px);white-space:nowrap;text-transform:uppercase}
+.btn{display:inline-block;margin-top:36px;background:var(--accent);color:var(--text);font-weight:600;text-decoration:none;padding:16px 28px;border-radius:3px;font-size:18px}
+@media(max-width:820px){.pcard{grid-template-columns:1fr}}
+
+/* story */
+#since-1998{padding-block:clamp(90px,12vw,160px)}
+.big{font-family:var(--h);font-size:clamp(110px,26vw,360px);line-height:.8;color:transparent;-webkit-text-stroke:2px var(--primary);letter-spacing:-.04em;margin:0 0 clamp(28px,4vw,48px)}
+.story{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,72px);align-items:start}
+.vanimg{aspect-ratio:4/3;overflow:hidden}
+.vanimg img{width:100%;height:100%;object-fit:cover}
+.story h2{font-size:clamp(28px,3.2vw,44px);color:var(--primary);margin-bottom:20px}
+.story p{margin:0 0 16px}
+.facts{list-style:none;padding:0;margin:26px 0 0;border-top:2px solid var(--primary)}
+.facts li{padding:12px 0;border-bottom:1px solid var(--secondary);display:flex;gap:12px;align-items:center;font-weight:500}
+.facts svg{flex:none;color:var(--primary)}
+@media(max-width:820px){.story{grid-template-columns:1fr}}
+
+/* close */
+#job-sheet-signed{padding-block:clamp(80px,10vw,130px);background:var(--secondary)}
+#job-sheet-signed h2{font-size:clamp(40px,6.4vw,92px);color:var(--primary);max-width:12ch}
+.filled{font-family:'IBM Plex Sans',sans-serif;font-style:italic;color:#1d4fa0}
+.stamp{position:absolute;right:clamp(16px,4vw,56px);top:clamp(90px,10vw,120px);font-family:var(--h);font-size:clamp(22px,3vw,40px);color:#b3261e;border:4px solid #b3261e;padding:8px 18px;transform:rotate(-12deg);opacity:.85;letter-spacing:.04em;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+ .stamp{animation:press .5s cubic-bezier(.2,.9,.3,1.3) both;animation-timeline:view();animation-range:entry 30% cover 40%}
+ @keyframes press{from{transform:rotate(-12deg) scale(2.4);opacity:0}to{transform:rotate(-12deg) scale(1);opacity:.85}}
+}
+@media(max-width:640px){.stamp{position:static;display:inline-block;margin:20px 0 0 20px}}
+
+footer{background:var(--primary);color:var(--secondary);padding-block:28px;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="#hero">Leeds Emergency Plumbing</a>
+  <nav class="links" aria-label="Main">
+   <a href="#what-to-do-now">While you wait</a>
+   <a href="#fixed-price">Fixed prices</a>
+   <a href="#since-1998">Since 1998</a>
+  </nav>
+  <a class="hcta" href="tel:">Call now, 24 hours</a>
+ </div>
+</header>
+
+<main>
+<section id="hero">
+ <div class="wrap">
+  <div class="sheet" data-persist-animate="fadeInUp">
+   <div class="sheet-top"><span class="mono">Leeds Emergency Plumbing · Job sheet</span><span class="mono">Customer copy</span></div>
+   <div class="sheet-head">
+    <div class="field"><span class="mono">Call-out</span><b>24 hrs</b></div>
+    <div class="field"><span class="mono">Price</span><b>Fixed, agreed on the phone</b></div>
+    <div class="field"><span class="mono">Trading since</span><b>1998</b></div>
+   </div>
+   <div class="sheet-body">
+    <h1>Water where it shouldn't be? Ring us. Any hour.</h1>
+    <a class="callband" href="tel:"><small>Tap to ring Leeds Emergency Plumbing</small>Call now, 24 hours</a>
+    <p class="lede">Family-run in Leeds since 1998. You hear the price before we set off.</p>
+    <div class="carbon">Top copy: customer. Carbon copy: the van.</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="what-to-do-now">
+ <div class="wrap tagrow">
+  <div class="tagimg"><img src="img/plumber.c.stopcock.jpg" alt="A brass stopcock valve on a copper pipe under a kitchen sink"></div>
+  <div class="tag" data-persist-animate="fadeInUp">
+   <span class="mono">Hang this on the valve</span>
+   <h2>While you wait</h2>
+   <ol>
+    <li><strong>Turn off the stopcock</strong>, usually under the kitchen sink.</li>
+    <li><strong>Switch off the boiler and immersion.</strong></li>
+    <li><strong>Open cold taps</strong> to drain the system.</li>
+    <li><strong>Ring us</strong> and we'll talk you through the rest.</li>
+   </ol>
+   <p class="note">Can't shift the stopcock? Don't force it. Tell us on the phone and we'll go from there.</p>
+  </div>
+ </div>
+</section>
+
+<section id="fixed-price">
+ <div class="wrap pcard" data-persist-animate="fadeInUp">
+  <div>
+   <span class="mono" style="color:var(--accent)">Trade price card</span>
+   <h2 style="margin-top:12px">One price. It stands.</h2>
+   <p class="intro">No price list printed here, because every leak is different. Here's how Leeds Emergency Plumbing prices yours.</p>
+   <a class="btn" href="tel:">Call for your fixed price</a>
+  </div>
+  <div class="rows">
+   <div class="row"><div><h3>You describe the job</h3><p>On the phone, in your own words. We ask what we need to know.</p></div><span class="v">Step one</span></div>
+   <div class="row"><div><h3>We quote one price</h3><p>Before the van leaves. You say yes or no, no pressure.</p></div><span class="v">Fixed</span></div>
+   <div class="row"><div><h3>Hourly meter</h3><p>There isn't one. The clock ticking doesn't change your bill.</p></div><span class="v">None</span></div>
+   <div class="row"><div><h3>Surprise parts mark-up</h3><p>Not on the agreed job.</p></div><span class="v">None</span></div>
+   <div class="row"><div><h3>If the job turns out different</h3><p>We stop and tell you before doing any more.</p></div><span class="v">You decide</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="since-1998">
+ <div class="wrap">
+  <p class="big" aria-hidden="true">1998</p>
+  <div class="story" data-persist-animate="fadeInUp">
+   <div class="vanimg"><img src="img/plumber.c.family-van.jpg" alt="The Leeds Emergency Plumbing family van parked on a Leeds terraced street"></div>
+   <div>
+    <h2>27+ years on the same Leeds streets.</h2>
+    <p>Leeds Emergency Plumbing has been trading in Leeds since 1998. The same family still answers the phone, day and night.</p>
+    <p>Our engineers are local, so when you ring at 3am you're talking to people who know the city and the houses in it.</p>
+    <ul class="facts">
+     <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>Trading in Leeds since 1998</li>
+     <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>Same family on the phone</li>
+     <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>Local engineers</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="job-sheet-signed">
+ <div class="wrap">
+  <div class="sheet">
+   <div class="sheet-top"><span class="mono">Leeds Emergency Plumbing · Job sheet</span><span class="mono">Signed off</span></div>
+   <div class="sheet-head">
+    <div class="field"><span class="mono">Call-out</span><b class="filled">Answered, any hour</b></div>
+    <div class="field"><span class="mono">Price</span><b class="filled">As agreed. No change.</b></div>
+    <div class="field"><span class="mono">Water</span><b class="filled">Back where it should be</b></div>
+   </div>
+   <div class="stamp" aria-label="Job done">JOB DONE</div>
+   <div class="sheet-body">
+    <h2>Day or night, the same number.</h2>
+    <a class="callband" href="tel:"><small>Tap to ring Leeds Emergency Plumbing</small>Call now, 24 hours</a>
+    <p class="lede">Fixed price on the phone. Family-run in Leeds since 1998.</p>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <span>© Leeds Emergency Plumbing. Family-run in Leeds since 1998.</span>
+  <span>24-hour call-out · Fixed prices agreed on the phone</span>
+ </div>
+</footer>
+<style data-htmlpub-animate-css>:root{--animate-duration:1s}.lp-animate__animated{animation-duration:var(--animate-duration);animation-fill-mode:both}.lp-animate__fadeIn{animation-name:lp-animate-fadeIn}.lp-animate__fadeInUp{animation-name:lp-animate-fadeInUp}.lp-animate__fadeInDown{animation-name:lp-animate-fadeInDown}.lp-animate__fadeInLeft{animation-name:lp-animate-fadeInLeft}.lp-animate__fadeInRight{animation-name:lp-animate-fadeInRight}.lp-animate__slideInUp{animation-name:lp-animate-slideInUp}.lp-animate__slideInDown{animation-name:lp-animate-slideInDown}.lp-animate__slideInLeft{animation-name:lp-animate-slideInLeft}.lp-animate__slideInRight{animation-name:lp-animate-slideInRight}.lp-animate__bounceIn{animation-name:lp-animate-bounceIn;animation-duration:calc(var(--animate-duration)*0.75)}.lp-animate__bounceInUp{animation-name:lp-animate-bounceInUp}.lp-animate__bounceInDown{animation-name:lp-animate-bounceInDown}.lp-animate__bounceInLeft{animation-name:lp-animate-bounceInLeft}.lp-animate__bounceInRight{animation-name:lp-animate-bounceInRight}.lp-animate__backInUp{animation-name:lp-animate-backInUp}.lp-animate__backInDown{animation-name:lp-animate-backInDown}.lp-animate__backInLeft{animation-name:lp-animate-backInLeft}.lp-animate__backInRight{animation-name:lp-animate-backInRight}.lp-animate__blurIn{animation-name:lp-animate-blurIn}.lp-animate__pulse{animation-name:lp-animate-pulse;animation-timing-function:ease-in-out}.lp-animate__headShake{animation-name:lp-animate-headShake;animation-timing-function:ease-in-out}.lp-animate__flash{animation-name:lp-animate-flash}.lp-animate__rubberBand{animation-name:lp-animate-rubberBand}.lp-animate__heartBeat{animation-name:lp-animate-heartBeat;animation-duration:calc(var(--animate-duration)*1.3);animation-timing-function:ease-in-out}@keyframes lp-animate-fadeIn{0%{opacity:0}100%{opacity:1}}@keyframes lp-animate-fadeInUp{0%{opacity:0;transform:translate3d(0,100%,0)}100%{opacity:1;transform:translateZ(0)}}@keyframes lp-animate-fadeInDown{0%{opacity:0;transform:translate3d(0,-100%,0)}100%{opacity:1;transform:translateZ(0)}}@keyframes lp-animate-fadeInLeft{0%{opacity:0;transform:translate3d(-100%,0,0)}100%{opacity:1;transform:translateZ(0)}}@keyframes lp-animate-fadeInRight{0%{opacity:0;transform:translate3d(100%,0,0)}100%{opacity:1;transform:translateZ(0)}}@keyframes lp-animate-slideInUp{0%{transform:translate3d(0,100%,0);visibility:visible}100%{transform:translateZ(0)}}@keyframes lp-animate-slideInDown{0%{transform:translate3d(0,-100%,0);visibility:visible}100%{transform:translateZ(0)}}@keyframes lp-animate-slideInLeft{0%{transform:translate3d(-100%,0,0);visibility:visible}100%{transform:translateZ(0)}}@keyframes lp-animate-slideInRight{0%{transform:translate3d(100%,0,0);visibility:visible}100%{transform:translateZ(0)}}@keyframes lp-animate-bounceIn{0%{opacity:0;transform:scale3d(.3,.3,.3);animation-timing-function:cubic-bezier(.215,.61,.355,1)}20%{transform:scale3d(1.1,1.1,1.1);animation-timing-function:cubic-bezier(.215,.61,.355,1)}40%{transform:scale3d(.9,.9,.9);animation-timing-function:cubic-bezier(.215,.61,.355,1)}60%{opacity:1;transform:scale3d(1.03,1.03,1.03);animation-timing-function:cubic-bezier(.215,.61,.355,1)}80%{transform:scale3d(.97,.97,.97);animation-timing-function:cubic-bezier(.215,.61,.355,1)}100%{opacity:1;transform:scaleX(1)}}@keyframes lp-animate-bounceInUp{0%{opacity:0;transform:translate3d(0,3000px,0) scaleY(5);animation-timing-function:cubic-bezier(.215,.61,.355,1)}60%{opacity:1;transform:translate3d(0,-20px,0) scaleY(.9);animation-timing-function:cubic-bezier(.215,.61,.355,1)}75%{transform:translate3d(0,10px,0) scaleY(.95);animation-timing-function:cubic-bezier(.215,.61,.355,1)}90%{transform:translate3d(0,-5px,0) scaleY(.985);animation-timing-function:cubic-bezier(.215,.61,.355,1)}100%{transform:translateZ(0)}}@keyframes lp-animate-bounceInDown{0%{opacity:0;transform:translate3d(0,-3000px,0) scaleY(3);animation-timing-function:cubic-bezier(.215,.61,.355,1)}60%{opacity:1;transform:translate3d(0,25px,0) scaleY(.9);animation-timing-function:cubic-bezier(.215,.61,.355,1)}75%{transform:translate3d(0,-10px,0) scaleY(.95);animation-timing-function:cubic-bezier(.215,.61,.355,1)}90%{transform:translate3d(0,5px,0) scaleY(.985);animation-timing-function:cubic-bezier(.215,.61,.355,1)}100%{transform:translateZ(0)}}@keyframes lp-animate-bounceInLeft{0%{opacity:0;transform:translate3d(-3000px,0,0) scaleX(3);animation-timing-function:cubic-bezier(.215,.61,.355,1)}60%{opacity:1;transform:translate3d(25px,0,0) scaleX(1);animation-timing-function:cubic-bezier(.215,.61,.355,1)}75%{transform:translate3d(-10px,0,0) scaleX(.98);animation-timing-function:cubic-bezier(.215,.61,.355,1)}90%{transform:translate3d(5px,0,0) scaleX(.995);animation-timing-function:cubic-bezier(.215,.61,.355,1)}100%{transform:translateZ(0)}}@keyframes lp-animate-bounceInRight{0%{opacity:0;transform:translate3d(3000px,0,0) scaleX(3);animation-timing-function:cubic-bezier(.215,.61,.355,1)}60%{opacity:1;transform:translate3d(-25px,0,0) scaleX(1);animation-timing-function:cubic-bezier(.215,.61,.355,1)}75%{transform:translate3d(10px,0,0) scaleX(.98);animation-timing-function:cubic-bezier(.215,.61,.355,1)}90%{transform:translate3d(-5px,0,0) scaleX(.995);animation-timing-function:cubic-bezier(.215,.61,.355,1)}100%{transform:translateZ(0)}}@keyframes lp-animate-backInUp{0%{opacity:0.7;transform:translateY(1200px) scale(.7)}80%{opacity:0.7;transform:translateY(0) scale(.7)}100%{opacity:1;transform:scale(1)}}@keyframes lp-animate-backInDown{0%{opacity:0.7;transform:translateY(-1200px) scale(.7)}80%{opacity:0.7;transform:translateY(0) scale(.7)}100%{opacity:1;transform:scale(1)}}@keyframes lp-animate-backInLeft{0%{opacity:0.7;transform:translateX(-2000px) scale(.7)}80%{opacity:0.7;transform:translateX(0) scale(.7)}100%{opacity:1;transform:scale(1)}}@keyframes lp-animate-backInRight{0%{opacity:0.7;transform:translateX(2000px) scale(.7)}80%{opacity:0.7;transform:translateX(0) scale(.7)}100%{opacity:1;transform:scale(1)}}@keyframes lp-animate-blurIn{0%{opacity:0;filter:blur(8px)}100%{opacity:1;filter:blur(0)}}@keyframes lp-animate-pulse{0%{transform:scaleX(1)}50%{transform:scale3d(1.05,1.05,1.05)}100%{transform:scaleX(1)}}@keyframes lp-animate-headShake{0%{transform:translateX(0)}6.5%{transform:translateX(-6px) rotateY(-9deg)}18.5%{transform:translateX(5px) rotateY(7deg)}31.5%{transform:translateX(-3px) rotateY(-5deg)}43.5%{transform:translateX(2px) rotateY(3deg)}50%{transform:translateX(0)}}@keyframes lp-animate-flash{0%{opacity:1}25%{opacity:0}50%{opacity:1}75%{opacity:0}100%{opacity:1}}@keyframes lp-animate-rubberBand{0%{transform:scaleX(1)}30%{transform:scale3d(1.25,.75,1)}40%{transform:scale3d(.75,1.25,1)}50%{transform:scale3d(1.15,.85,1)}65%{transform:scale3d(.95,1.05,1)}75%{transform:scale3d(1.05,.95,1)}100%{transform:scaleX(1)}}@keyframes lp-animate-heartBeat{0%{transform:scale(1)}14%{transform:scale(1.3)}28%{transform:scale(1)}42%{transform:scale(1.3)}70%{transform:scale(1)}}</style><script data-htmlpub-animate-runtime>
+(function(){
+var CANON='[data-persist-animate]';
+var LEGACY='[data-lp-animate-section],[data-lp-animate-widget]';
+var SPEED={"faster":0.5,"fast":0.8,"slow":2,"slower":3};
+var SAFE=/^[A-Za-z0-9_-]+$/;
+var KIND={"fadeIn":1,"fadeInUp":1,"fadeInDown":1,"fadeInLeft":1,"fadeInRight":1,"slideInUp":1,"slideInDown":1,"slideInLeft":1,"slideInRight":1,"bounceIn":1,"bounceInUp":1,"bounceInDown":1,"bounceInLeft":1,"bounceInRight":1,"backInUp":1,"backInDown":1,"backInLeft":1,"backInRight":1,"blurIn":1,"pulse":0,"headShake":0,"flash":0,"rubberBand":0,"heartBeat":0};
+var EDIT_IDS=["htmlpub-edit-referrer","htmlpub-edit-script"];
+var FORCE_ANIMATE_ID="htmlpub-edit-force-animate";
+var ENTRANCE=1;
+var DELAYED="section.is-delayed,.section.is-delayed,[data-delay-display-seconds].is-delayed";
+function kindOf(name){
+var kind=KIND[name];
+return kind===1||kind===0?kind:-1;
+}
+function nameOf(el){
+return el.getAttribute('data-persist-animate')||el.getAttribute('data-lp-animate-section')||el.getAttribute('data-lp-animate-widget')||'';
+}
+function delayOf(el){
+var raw=el.getAttribute('data-persist-animate-delay');
+if(raw===null)raw=el.getAttribute('data-lp-animate-delay-widget');
+var seconds=parseFloat(raw);
+return seconds>0?Math.min(seconds,5):0;
+}
+function inEditor(){
+for(var i=0;i<EDIT_IDS.length;i++)if(document.getElementById(EDIT_IDS[i]))return true;
+return false;
+}
+function forceAnimate(){return !!document.getElementById(FORCE_ANIMATE_ID);}
+function hide(el){el.style.setProperty('visibility','hidden','important');}
+function reveal(el){
+if(el.style.visibility==='hidden')el.style.removeProperty('visibility');
+}
+function restore(el,prop,value,priority){
+if(value)el.style.setProperty(prop,value,priority);
+else el.style.removeProperty(prop);
+}
+var OPEN_KEY='__lpAnimateOverflow';
+function openOverflow(parent){
+var state=parent[OPEN_KEY];
+if(state){state.count++;return;}
+parent[OPEN_KEY]={
+count:1,
+value:parent.style.getPropertyValue('overflow'),
+priority:parent.style.getPropertyPriority('overflow')};
+parent.style.setProperty('overflow','visible');
+}
+function closeOverflow(parent){
+var state=parent[OPEN_KEY];
+if(!state||--state.count>0)return;
+parent[OPEN_KEY]=null;
+restore(parent,'overflow',state.value,state.priority);
+}
+function play(el){
+var name=nameOf(el);
+if(!SAFE.test(name)){reveal(el);return;}
+var cls='lp-animate__'+name;
+var seconds=SPEED[el.getAttribute('data-persist-animate-speed')||''];
+var delay=delayOf(el);
+if(seconds)el.style.setProperty('--animate-duration',seconds+'s');
+if(delay)el.style.animationDelay=delay+'s';
+var clipped=kindOf(name)>=0&&!el.classList.contains("has-background-video");
+var parent=clipped?el.parentElement:null;
+if(parent)openOverflow(parent);
+var started=0;
+function start(ev){if(ev.target!==el)return;started=1;reveal(el);}
+function done(ev){
+if(ev&&ev.target!==el)return;
+clearTimeout(timer);
+el.removeEventListener('animationstart',start);
+el.removeEventListener('animationend',done);
+el.removeEventListener('animationcancel',done);
+el.classList.remove('lp-animate__animated',cls);
+reveal(el);
+if(seconds)el.style.removeProperty('--animate-duration');
+if(delay)el.style.animationDelay='';
+if(parent)closeOverflow(parent);
+}
+el.addEventListener('animationstart',start);
+el.addEventListener('animationend',done);
+el.addEventListener('animationcancel',done);
+el.classList.add('lp-animate__animated',cls);
+var timer=setTimeout(function(){if(!started)done();},(delay||0)*1000+1500);
+}
+function onIntersect(entries,observer){
+for(var i=0;i<entries.length;i++){
+var entry=entries[i];
+if(!entry.isIntersecting)continue;
+var viewport=window.innerHeight||1;
+var height=entry.boundingClientRect.height;
+var relative=(height>0?height:viewport)/viewport;
+var ratio=entry.intersectionRatio;
+if(relative>1||(relative>0.33&&ratio>=0.5)||ratio>=0.9){
+observer.unobserve(entry.target);
+play(entry.target);
+}}}
+function targets(){
+var selector=CANON;
+if(!document.querySelector("script[data-scriptname=\"ANIMATE\"]"))selector+=','+LEGACY;
+return document.querySelectorAll(selector);
+}
+function setup(){
+if(inEditor()&&!forceAnimate())return false;
+var nodes=targets();
+if(!nodes.length)return false;
+if((window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)||!window.IntersectionObserver){
+for(var r=0;r<nodes.length;r++)reveal(nodes[r]);
+return true;
+}
+var observer=new IntersectionObserver(onIntersect,{threshold:[0.075,0.5,0.9]});
+for(var i=0;i<nodes.length;i++){
+if(kindOf(nameOf(nodes[i]))===ENTRANCE)hide(nodes[i]);
+if(!inEditor()&&window.MutationObserver&&nodes[i].closest(DELAYED)){(function(el){
+var timing=new MutationObserver(function(){
+if(el.closest(DELAYED))return;
+timing.disconnect();observer.observe(el);
+});
+var ancestor=el;
+while(ancestor){
+if(ancestor.matches(DELAYED))timing.observe(ancestor,{attributes:true,attributeFilter:['class']});
+ancestor=ancestor.parentElement;
+}
+})(nodes[i]);}else observer.observe(nodes[i]);
+}
+return true;
+}
+if(!setup()&&document.readyState==='loading'){
+document.addEventListener('DOMContentLoaded',setup);
+}
+})();
+</script></body>
+</html>

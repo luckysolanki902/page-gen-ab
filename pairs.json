@@ -1,27 +1,44 @@
-[
+{
+ "sides": [
   {
-    "id": "plumber",
-    "prompt": "A landing page for a family-run emergency plumbing company in Leeds. 24-hour call-out, fixed prices, been trading since 1998. Main goal: get people to call.",
-    "name": "Plumber"
+   "key": "a",
+   "label": "A \u00b7 Current"
   },
   {
-    "id": "dentist",
-    "prompt": "A page for a small dental practice welcoming new patients. Nervous patients are a focus. Goal: book a first check-up online.",
-    "name": "Dentist"
+   "key": "b",
+   "label": "B \u00b7 Style packs",
+   "on": false
   },
   {
-    "id": "exec-coach",
-    "prompt": "A sales page for a leadership coach who works with first-time managers in tech. Six-month one-to-one programme. Goal: book an intro call.",
-    "name": "Leadership coach"
-  },
-  {
-    "id": "yoga-studio",
-    "prompt": "A page for a neighbourhood yoga studio's four-week beginners course starting next month. Goal: reserve a place.",
-    "name": "Yoga studio"
-  },
-  {
-    "id": "webinar",
-    "prompt": "A registration page for a free 45-minute webinar on pricing for freelance designers, held live on Zoom. Goal: register.",
-    "name": "Webinar"
+   "key": "c",
+   "label": "C \u00b7 One idea per page"
   }
-]
+ ],
+ "pairs": [
+  {
+   "id": "plumber",
+   "prompt": "A landing page for a family-run emergency plumbing company in Leeds. 24-hour call-out, fixed prices, been trading since 1998. Main goal: get people to call.",
+   "name": "Plumber"
+  },
+  {
+   "id": "dentist",
+   "prompt": "A page for a small dental practice welcoming new patients. Nervous patients are a focus. Goal: book a first check-up online.",
+   "name": "Dentist"
+  },
+  {
+   "id": "exec-coach",
+   "prompt": "A sales page for a leadership coach who works with first-time managers in tech. Six-month one-to-one programme. Goal: book an intro call.",
+   "name": "Leadership coach"
+  },
+  {
+   "id": "yoga-studio",
+   "prompt": "A page for a neighbourhood yoga studio's four-week beginners course starting next month. Goal: reserve a place.",
+   "name": "Yoga studio"
+  },
+  {
+   "id": "webinar",
+   "prompt": "A registration page for a free 45-minute webinar on pricing for freelance designers, held live on Zoom. Goal: register.",
+   "name": "Webinar"
+  }
+ ]
+}
