@@ -9,12 +9,12 @@
   :root {
     --bg:#f3f2ee; --panel:#ffffff; --ink:#15171a; --muted:#666c74; --line:#dedcd5; --soft:#ebe9e3;
     --accent:#2b59c3; --accent-ink:#ffffff; --fill:#dbe5fb; --fill-mine:#b9cdf8; --chip:#eef1f6; --chip-ink:#2a3550;
-    --deleted:#c0392b; --published:#1e7f4f; --unpublished:#a8690a; --win:#1e7f4f;
+    --a:#8a8f98; --deleted:#c0392b; --published:#1e7f4f; --unpublished:#a8690a; --win:#1e7f4f;
   }
   @media (prefers-color-scheme: dark) {
     :root { --bg:#121315; --panel:#1b1d20; --ink:#eceef0; --muted:#9aa0a8; --line:#2b2e33; --soft:#202327;
       --accent:#8fb0ff; --accent-ink:#0f1420; --fill:#26324d; --fill-mine:#34487a; --chip:#232830; --chip-ink:#c9d4ea;
-      --deleted:#ff8a7a; --published:#5fd39a; --unpublished:#f0b455; --win:#5fd39a; }
+      --a:#6f7580; --deleted:#ff8a7a; --published:#5fd39a; --unpublished:#f0b455; --win:#5fd39a; }
   }
   * { box-sizing: border-box; }
   html, body { height: 100%; margin: 0; }
@@ -56,7 +56,6 @@
   .stage { flex: 1; min-height: 0; position: relative; overflow: hidden; background: var(--soft); }
   iframe { position: absolute; top: 0; left: 0; border: 0; background: #fff; transform-origin: 0 0; }
 
-  /* The pick button turns into the poll bar once you have voted. */
   .pick { position: relative; overflow: hidden; margin: 10px 12px 12px; border: 1.5px solid var(--accent); background: var(--panel); color: var(--accent); border-radius: 999px; padding: 11px 18px; font-weight: 800; font-size: 16px; display: flex; align-items: center; gap: 10px; text-align: left; }
   .pick:hover:not(:disabled) { background: var(--accent); color: var(--accent-ink); }
   .pick kbd { font: inherit; font-size: 12px; font-weight: 600; opacity: .6; margin-left: auto; }
@@ -68,7 +67,6 @@
   .pick.voted kbd { display: none; }
   .pick.voted.mine .fill { background: var(--fill-mine); }
   .pick.voted.mine .tick { display: inline; }
-  .pick.voted.lead .txt { font-weight: 900; }
 
   .status { background: var(--panel); border-top: 1px solid var(--line); padding: 10px 20px; display: flex; align-items: center; gap: 14px; min-height: 52px; }
   .status .msg { flex: 1; text-align: center; font-weight: 600; }
@@ -77,34 +75,51 @@
   .nav:hover { color: var(--ink); } .nav:disabled { opacity: .35; cursor: default; }
   .go { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 999px; padding: 9px 20px; font-weight: 700; }
 
-  .end { flex: 1; overflow: auto; padding: 28px 20px 48px; }
-  .card { max-width: 760px; margin: 0 auto; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 28px; display: grid; gap: 18px; }
-  .card h1 { margin: 0; font-size: 28px; letter-spacing: -0.015em; }
+  .end { flex: 1; overflow: auto; padding: 28px 20px 56px; }
+  .card { max-width: 780px; margin: 0 auto 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 28px; display: grid; gap: 16px; }
+  .card h1 { margin: 0; font-size: 30px; letter-spacing: -0.02em; line-height: 1.15; }
+  .card h2 { margin: 0; font-size: 17px; }
   .card p { margin: 0; color: var(--muted); }
+  .signin { text-align: center; padding: 40px 28px; justify-items: center; }
+  .signin .row { display: flex; gap: 10px; width: min(460px, 100%); }
+  .signin input { flex: 1; min-width: 0; padding: 13px 14px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); font-size: 17px; }
+  .primary { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 10px; padding: 13px 24px; font-weight: 800; font-size: 16px; white-space: nowrap; }
+  .primary:disabled { opacity: .5; cursor: default; }
+  .link { border: 0; background: none; color: var(--muted); text-decoration: underline; padding: 4px; font-size: 13px; }
   .big { display: flex; flex-wrap: wrap; gap: 10px; }
   .big div { flex: 1; min-width: 150px; background: var(--soft); border-radius: 12px; padding: 14px 16px; }
   .big b { display: block; font-size: 30px; letter-spacing: -0.02em; }
-  .field { display: grid; gap: 6px; }
-  .field label { font-weight: 700; }
-  .field input { padding: 11px 12px; border: 1.5px solid var(--line); border-radius: 9px; background: var(--bg); font-size: 16px; }
-  .res { display: grid; gap: 8px; }
-  .res .poll { display: grid; grid-template-columns: 52px minmax(0, 1fr) 52px; gap: 8px; align-items: center; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .res .poll span:last-child { text-align: right; }
-  .res .r { display: grid; grid-template-columns: minmax(0, 1fr) 280px 64px; gap: 10px; align-items: center; font-size: 14px; }
-  .res .track { height: 22px; border-radius: 6px; background: var(--soft); overflow: hidden; position: relative; }
-  .res .track i { position: absolute; inset: 0 auto 0 0; background: var(--accent); }
-  .res .you { font-weight: 700; text-align: right; }
-  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
-  .primary { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 10px; padding: 11px 20px; font-weight: 700; }
-  .ghost { background: none; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 18px; font-weight: 600; }
+  .res { display: grid; gap: 10px; }
+  .res .r { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 330px) 34px; gap: 14px; align-items: center; }
+  .res .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .poll { display: grid; grid-template-columns: 58px minmax(0, 1fr) 58px; gap: 8px; align-items: center; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .poll .lb { text-align: right; }
+  .poll .win { color: var(--ink); } .poll .lose { color: var(--muted); font-weight: 600; }
+  .track { height: 12px; border-radius: 6px; background: var(--soft); overflow: hidden; display: flex; }
+  .track .sa { background: var(--a); } .track .sb { background: var(--accent); margin-left: auto; }
+  .pill { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; font-weight: 800; font-size: 13px; border: 1.5px solid var(--line); color: var(--muted); }
+  .pill.b { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .pill.a { border-color: var(--a); color: var(--ink); }
+  .people { display: grid; gap: 6px; }
+  .person { display: grid; grid-template-columns: minmax(0, 1fr) auto 44px; gap: 12px; align-items: center; padding: 6px 8px; border-radius: 8px; }
+  .person.me { background: var(--fill); }
+  .person .cells { display: flex; gap: 4px; }
+  .person .cells i { width: 20px; height: 20px; border-radius: 5px; display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 800; border: 1.5px solid var(--line); color: var(--muted); }
+  .person .cells i.b { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .person .cells i.a { border-color: var(--a); color: var(--ink); }
+  .person .sum { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--muted); }
   .small { font-size: 12px; color: var(--muted); }
   @media (max-width: 760px) {
     body { height: auto; min-height: 100%; }
     main { grid-template-columns: 1fr; grid-auto-rows: 80vh; }
     .status { position: sticky; bottom: 0; }
     .sync { display: none; }
-    .res .r { grid-template-columns: 1fr; gap: 4px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
-    .res .you { text-align: left; }
+    .signin .row { flex-direction: column; }
+    .res .r { grid-template-columns: minmax(0, 1fr) 34px; }
+    .res .poll { grid-column: 1 / -1; grid-row: 2; }
+    .person { grid-template-columns: 1fr; gap: 4px; }
+    .person .sum { text-align: left; }
   }
   @media (prefers-reduced-motion: reduce) { .pick .fill { transition: none; } }
 </style>
@@ -117,7 +132,7 @@
     <span class="score" id="score"></span>
     <span class="crowd" id="crowd"></span>
     <div class="spacer"></div>
-    <div class="seg" role="group" aria-label="Screen size">
+    <div class="seg" role="group" aria-label="Screen size" id="sizes">
       <button data-w="1440" aria-pressed="true">Desktop</button><button data-w="390" aria-pressed="false">Phone</button></div>
     <div class="seg sync"><button id="sync" aria-pressed="true" title="Scroll both pages together">Scroll together</button></div>
   </div>
@@ -139,22 +154,34 @@
 </div>
 
 <div class="end" id="end" hidden>
-  <div class="card">
-    <h1 id="headline"></h1>
-    <div class="big" id="big"></div>
-    <p class="crowd" id="crowd2"></p>
-    <p id="reveal"></p>
-    <div class="field">
-      <label for="who">Your name</label>
-      <input id="who" autocomplete="name" placeholder="Add it so your answers can be told apart">
+  <form class="card signin" id="signin">
+    <h1>Last step. Who's voting?</h1>
+    <p>Add your name and submit to see how everyone else voted.</p>
+    <div class="row">
+      <input id="who" autocomplete="given-name" maxlength="16" placeholder="Your first name" aria-label="Your first name">
+      <button class="primary" id="submit" type="submit">Submit</button>
     </div>
-    <div class="res" id="res"></div>
-    <div class="actions">
-      <button class="primary" id="csv">Download my answers (CSV)</button>
-      <button class="ghost" id="copy">Copy as text</button>
-      <button class="ghost" id="review">Look again</button>
+    <p class="small">Your name and picks will be visible to everyone who opens the results.</p>
+    <button class="link" type="button" id="anon">Submit without a name</button>
+  </form>
+
+  <div id="results" hidden>
+    <div class="card">
+      <h1 id="headline"></h1>
+      <div class="big" id="big"></div>
+      <p id="reveal"></p>
     </div>
-    <p class="small" id="foot"></p>
+    <div class="card">
+      <h2>How each page split</h2>
+      <div class="legend"><span>Grey is A, blue is B</span><span>The square is your pick</span></div>
+      <div class="res" id="res"></div>
+    </div>
+    <div class="card">
+      <h2 id="peopleTitle">Everyone's picks</h2>
+      <div class="legend"><span>One square per page, in order</span><span>Filled blue is B, outlined is A, a dot is skipped</span></div>
+      <div class="people" id="people"></div>
+      <p class="small" id="foot"></p>
+    </div>
   </div>
 </div>
 
@@ -168,33 +195,34 @@
   let store = { name: "", votes: {} };
   try { store = Object.assign(store, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
-  let width = 1440, sync = true, current = 0, driver = null, timer = null;
-  const frames = {}, counts = {};
+  let width = 1440, sync = true, current = 0, driver = null;
+  const frames = {}, counts = {}, people = { started: null, finished: null };
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-  // Shared tallies: one anonymous counter per page and choice. No names are sent.
-  const key = (id, k) => cfg.poll + "/" + id + "-" + k;
-  async function read(id) {
-    const out = {};
-    await Promise.all(sides.map(async (s) => {
-      try { const r = await fetch(API + "/get/" + key(id, s.key)); out[s.key] = r.ok ? (await r.json()).value || 0 : 0; } catch (e) { out[s.key] = null; }
-    }));
-    return out;
+  // Shared numbers live in a public counter service: tallies per page, and one
+  // packed number pair per person who submits (their picks and first name).
+  const url = (verb, k, q) => API + "/" + verb + "/" + cfg.poll + "/" + k + (q || "");
+  async function num(verb, k, q) {
+    try { const r = await fetch(url(verb, k, q)); if (r.ok) return (await r.json()).value || 0; return r.status === 404 ? 0 : null; } catch (e) { return null; }
   }
-  async function cast(id, k) {
-    try { const r = await fetch(API + "/hit/" + key(id, k)); if (r.ok) return (await r.json()).value; } catch (e) {}
-    return null;
+  async function read(id) { const [a, b] = await Promise.all([num("get", id + "-a"), num("get", id + "-b")]); return { a, b }; }
+
+  const ALPHA = " abcdefghijklmnopqrstuvwxyz0123456789-.'", B3 = 19683;
+  const clean = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9\-.' ]/g, " ").replace(/\s+/g, " ").trim().slice(0, 16);
+  const pack = (s) => [...s].reduce((n, ch, i) => n + Math.max(0, ALPHA.indexOf(ch)) * Math.pow(40, i), 0);
+  const unpack = (n, len) => { let s = ""; for (let i = 0; i < len; i++) { s += ALPHA[n % 40]; n = Math.floor(n / 40); } return s; };
+  const ballot = () => pairs.reduce((n, p, i) => n + (mine(p) === "a" ? 1 : mine(p) === "b" ? 2 : 0) * Math.pow(3, i), 0);
+  function decode(x, y) {
+    const v = x - 1, b = v % B3, picks = []; let t = b;
+    for (let i = 0; i < pairs.length; i++) { picks.push(["", "a", "b"][t % 3]); t = Math.floor(t / 3); }
+    const raw = (unpack(Math.floor(v / B3), 7) + (y ? unpack(y - 1, 9) : "")).trim();
+    return { picks, name: raw ? raw.replace(/(^|[ \-'])([a-z])/g, (m, p, c) => p + c.toUpperCase()) : "Anonymous" };
   }
 
-  // How many people have started and finished, counted once per browser.
-  const people = { started: null, finished: null };
-  async function meta(name, bump) {
-    try { const r = await fetch(API + (bump ? "/hit/" : "/get/") + cfg.poll + "/people-" + name); people[name] = r.ok ? (await r.json()).value || 0 : (r.status === 404 ? 0 : null); } catch (e) { people[name] = null; }
-    crowd();
-  }
+  async function meta(name, bump) { const v = await num(bump ? "hit" : "get", "people-" + name); if (v != null) people[name] = v; crowd(); return v; }
   function crowd() {
-    const s = people.started, f = people.finished, plural = (n) => n + (n === 1 ? " person has" : " people have");
-    const text = s == null ? "" : s === 0 ? "Be the first to vote" : plural(s) + " voted" + (f ? " · " + f + " finished all " + pairs.length : "");
-    $("crowd").textContent = text; $("crowd2").textContent = text;
+    const s = people.started, f = people.finished;
+    $("crowd").textContent = s == null ? "" : s === 0 ? "Be the first to vote" : s + (s === 1 ? " person has" : " people have") + " voted" + (f ? " · " + f + " submitted" : "");
   }
   meta("started", false); meta("finished", false);
 
@@ -235,14 +263,14 @@
       f.style.transform = "scale(" + scale + ")"; f.style.left = Math.max(0, (sw - width * scale) / 2) + "px";
     }
   }
-  const mine = (p) => store.votes[p.id] && store.votes[p.id].choice;
+  function mine(p) { return store.votes[p.id] && store.votes[p.id].choice; }
   function withCrowd(p) {
     const c = counts[p.id], m = mine(p); if (!c || !m || c.a == null || c.b == null) return null;
     const other = m === "a" ? "b" : "a"; return c[m] === c[other] ? null : c[m] > c[other];
   }
   function header() {
-    const done = pairs.filter(mine).length, agree = pairs.filter((p) => withCrowd(p) === true).length;
-    [...$("dots").children].forEach((d, i) => { d.className = (mine(pairs[i]) ? "done" : "") + (i === current && $("end").hidden ? " now" : ""); });
+    const done = pairs.filter(mine).length, agree = pairs.filter((p) => withCrowd(p) === true).length, voting = $("end").hidden;
+    [...$("dots").children].forEach((d, i) => { d.className = (mine(pairs[i]) ? "done" : "") + (i === current && voting ? " now" : ""); });
     $("score").textContent = done ? done + " of " + pairs.length + " answered" + (agree ? " · with the crowd on " + agree : "") : "Pick the page you'd rather publish";
   }
   function paint() {
@@ -252,27 +280,23 @@
       const el = frames[s.key], b = el.querySelector(".pick");
       el.classList.toggle("mine", m === s.key);
       b.classList.toggle("voted", Boolean(m)); b.classList.toggle("mine", m === s.key); b.disabled = Boolean(m);
-      if (!m) { b.querySelector(".txt").textContent = "Pick " + s.label; b.querySelector(".pct").textContent = ""; b.querySelector(".fill").style.width = "0"; b.classList.remove("lead"); continue; }
+      if (!m) { b.querySelector(".txt").textContent = "Pick " + s.label; b.querySelector(".pct").textContent = ""; b.querySelector(".fill").style.width = "0"; continue; }
       const pct = total ? Math.round(100 * c[s.key] / total) : null;
       b.querySelector(".txt").textContent = s.label;
       b.querySelector(".pct").textContent = pct == null ? (m === s.key ? "your pick" : "") : pct + "%";
-      b.classList.toggle("lead", total != null && c[s.key] >= c[s.key === "a" ? "b" : "a"]);
       requestAnimationFrame(() => { b.querySelector(".fill").style.width = (pct == null ? (m === s.key ? 100 : 0) : pct) + "%"; });
     }
-    const msg = $("msg");
-    if (!m) msg.textContent = total == null ? "" : total === 0 ? "No votes on this one yet" : total + (total === 1 ? " vote" : " votes") + " so far · pick one to see the split";
+    const msg = $("msg"), votes = total == null ? "" : total + (total === 1 ? " vote" : " votes");
+    if (!m) msg.textContent = total == null ? "" : total === 0 ? "No votes on this one yet" : votes + " so far · pick one to see the split";
     else if (total == null) msg.textContent = "Saved. Couldn't reach the shared tally just now.";
-    else {
-      const w = withCrowd(p), votes = total + (total === 1 ? " vote" : " votes");
-      msg.innerHTML = total === 1 ? "You're the first to vote on this one." : w === null ? "It's a tie · " + votes : w ? "<b>With the crowd</b> · " + votes : "Against the crowd · " + votes;
-    }
+    else { const w = withCrowd(p); msg.innerHTML = total === 1 ? "You're the first to vote on this one." : w === null ? "It's a tie · " + votes : w ? "<b>With the crowd</b> · " + votes : "Against the crowd · " + votes; }
     $("next").hidden = !m; $("skip").hidden = Boolean(m);
-    $("next").textContent = current + 1 < pairs.length ? "Next →" : "See results →";
+    $("next").textContent = current + 1 < pairs.length ? "Next →" : "Finish →";
     header();
   }
   function show(i) {
-    clearTimeout(timer); current = i; const p = pairs[i];
-    $("end").hidden = true; $("compare").style.display = "contents";
+    current = i; const p = pairs[i];
+    $("end").hidden = true; $("compare").style.display = "contents"; $("sizes").hidden = false;
     $("count").textContent = (i + 1) + " of " + pairs.length + " · " + p.name;
     for (const s of sides) {
       const el = frames[s.key], src = "pages/" + p.id + "." + s.key + ".html";
@@ -291,59 +315,88 @@
   }
   const next = () => (current + 1 < pairs.length ? show(current + 1) : finish());
   async function vote(k) {
-    const p = pairs[current]; if (mine(p)) return;
-    store.votes[p.id] = { choice: k, at: new Date().toISOString() };
-    if (!store.started) { store.started = true; meta("started", true); }
-    if (!store.finished && pairs.every(mine)) { store.finished = true; meta("finished", true); }
-    save(); paint();
-    const [hit, c] = await Promise.all([cast(p.id, k), read(p.id)]);
+    const p = pairs[current]; if (mine(p) || store.submitted) return;
+    store.votes[p.id] = { choice: k, at: new Date().toISOString() }; save(); paint();
+    if (!store.n) meta("started", true).then((n) => { if (n) { store.n = n; save(); } });
+    const [hit, c] = await Promise.all([num("hit", p.id + "-" + k), read(p.id)]);
     if (hit != null && c[k] != null) c[k] = Math.max(c[k], hit);
     counts[p.id] = c; if (pairs[current] === p) paint();
   }
-  async function finish() {
-    clearTimeout(timer); $("compare").style.display = "none"; $("end").hidden = false; $("who").value = store.name || "";
-    try { history.replaceState(null, "", "#done"); } catch (e) {}
-    for (const p of pairs) if (!counts[p.id] || counts[p.id].a == null || counts[p.id].b == null) counts[p.id] = await read(p.id);
+
+  function finish(viewOnly) {
+    $("compare").style.display = "none"; $("end").hidden = false; $("sizes").hidden = true;
+    try { history.replaceState(null, "", viewOnly ? "#results" : "#done"); } catch (e) {}
+    header();
+    if (store.submitted || viewOnly) { $("signin").hidden = true; results(viewOnly); }
+    else { $("signin").hidden = false; $("results").hidden = true; $("who").value = store.name || ""; setTimeout(() => $("who").focus(), 50); }
+  }
+  async function submit(name) {
+    const btn = $("submit"); btn.disabled = true; btn.textContent = "Submitting…";
+    store.name = clean(name || "");
+    for (let attempt = 0; attempt < 2; attempt++) {
+      if (!store.n || attempt) { const n = await num("hit", "people-started"); if (n) store.n = n; }
+      if (!store.n) break;
+      const x = await num("create", "voter-" + store.n + "-x", "?initializer=" + (1 + ballot() + B3 * pack(store.name.slice(0, 7))));
+      if (x == null) continue;
+      if (store.name.length > 7) await num("create", "voter-" + store.n + "-y", "?initializer=" + (1 + pack(store.name.slice(7))));
+      await meta("finished", true); break;
+    }
+    store.submitted = true; save(); btn.disabled = false; btn.textContent = "Submit";
+    $("signin").hidden = true; results(false);
+  }
+  async function results(viewOnly) {
+    $("results").hidden = false;
+    const missing = (p) => !counts[p.id] || counts[p.id].a == null || counts[p.id].b == null;
+    for (let round = 0; round < 3 && pairs.some(missing); round++) {
+      if (round) await sleep(2500);
+      for (const p of pairs) if (missing(p)) { counts[p.id] = await read(p.id); await sleep(150); }
+    }
     const n = { a: 0, b: 0 }; let agree = 0, judged = 0, ta = 0, tb = 0;
     const res = $("res"); res.innerHTML = "";
+    const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
     for (const p of pairs) {
       const m = mine(p), c = counts[p.id] || {}; if (m) n[m]++;
       const w = withCrowd(p); if (w !== null) { judged++; if (w) agree++; }
-      const a = c.a || 0, b = c.b || 0, tot = a + b; ta += a; tb += b;
-      const row = document.createElement("div"); row.className = "r";
-      const name = document.createElement("span"); name.textContent = p.name;
-      const track = document.createElement("div"); track.className = "track";
-      const bar = document.createElement("i"); bar.style.width = (tot ? 100 * b / tot : 0) + "%";
-      const pb = tot ? Math.round(100 * b / tot) : 0;
-      const wrap = document.createElement("div"); wrap.className = "poll";
-      const la = document.createElement("span"); la.textContent = tot ? "A " + (100 - pb) + "%" : "A";
-      const lb = document.createElement("span"); lb.textContent = tot ? "B " + pb + "%" : "B";
-      bar.style.left = "auto"; bar.style.right = "0";
-      track.appendChild(bar); wrap.appendChild(la); wrap.appendChild(track); wrap.appendChild(lb);
-      const you = document.createElement("span"); you.className = "you"; you.textContent = m ? "You: " + m.toUpperCase() : "skipped";
-      row.appendChild(name); row.appendChild(wrap); row.appendChild(you); res.appendChild(row);
+      const a = c.a || 0, b = c.b || 0, tot = a + b, pb = tot ? Math.round(100 * b / tot) : 0; ta += a; tb += b;
+      const row = el("div", "r"), poll = el("div", "poll"), track = el("div", "track");
+      const sa = el("i", "sa"), sb = el("i", "sb"); sa.style.width = (tot ? 100 - pb : 0) + "%"; sb.style.width = pb + "%";
+      track.appendChild(sa); track.appendChild(sb);
+      poll.appendChild(el("span", tot && a >= b ? "win" : "lose", tot ? "A " + (100 - pb) + "%" : "A"));
+      poll.appendChild(track);
+      poll.appendChild(el("span", "lb " + (tot && b >= a ? "win" : "lose"), tot ? "B " + pb + "%" : "B"));
+      const name = el("span", "nm", p.name); name.title = tot + (tot === 1 ? " vote" : " votes");
+      row.appendChild(name); row.appendChild(poll); row.appendChild(el("span", "pill " + (m || ""), m ? m.toUpperCase() : "·")); res.appendChild(row);
     }
-    const lean = n.b > n.a ? "B" : n.a > n.b ? "A" : null;
-    $("headline").textContent = lean ? "You're a " + lean + " person." : "You're split down the middle.";
-    const big = $("big"); big.innerHTML = "";
-    const add = (v, t) => { const d = document.createElement("div"), b = document.createElement("b"); b.textContent = v; d.appendChild(b); d.appendChild(document.createTextNode(t)); big.appendChild(d); };
-    add(n.a + " – " + n.b, "your picks, A to B");
-    if (judged) add(agree + " of " + judged, "times you were with the crowd");
+    const lean = n.b > n.a ? "B" : n.a > n.b ? "A" : null, big = $("big"); big.innerHTML = "";
+    const add = (v, t) => { const d = el("div"); d.appendChild(el("b", "", v)); d.appendChild(document.createTextNode(t)); big.appendChild(d); };
+    if (viewOnly && !n.a && !n.b) $("headline").textContent = "The results so far";
+    else { $("headline").textContent = (store.name ? decode(1 + B3 * pack(store.name.slice(0, 7)), store.name.length > 7 ? 1 + pack(store.name.slice(7)) : 0).name + ", you're " : "You're ") + (lean ? "a " + lean + " person." : "split down the middle."); add(n.a + " – " + n.b, "your picks, A to B"); if (judged) add(agree + " of " + judged, "times you were with the crowd"); }
     if (ta + tb) add(Math.round(100 * tb / (ta + tb)) + "%", "of all " + (ta + tb) + " votes went to B");
     $("reveal").textContent = cfg.reveal ? "A was: " + cfg.reveal.a + ". B was: " + cfg.reveal.b + "." : "";
-    header();
+    header(); everyone();
   }
-  const esc = (s) => '"' + String(s == null ? "" : s).replace(/"/g, '""') + '"';
-  function csv() {
-    const head = ["name", "page_id", "page", "outcome", "choice", "answered_at", "votes_a", "votes_b", "a_seconds", "b_seconds", "a_cost_usd", "b_cost_usd", "prompt"];
-    const num = (x) => (String(x || "").match(/[\d.]+/) || [""])[0];
-    const lines = [head.join(",")];
-    for (const p of pairs) {
-      const v = store.votes[p.id] || {}, c = counts[p.id] || {};
-      lines.push([store.name, p.id, p.name, p.outcome, (v.choice || "").toUpperCase(), v.at || "", c.a == null ? "" : c.a, c.b == null ? "" : c.b, num(p.time && p.time.a), num(p.time && p.time.b), num(p.cost && p.cost.a), num(p.cost && p.cost.b), p.prompt].map(esc).join(","));
+  let loading = false;
+  async function everyone() {
+    if (loading) return; loading = true;
+    const box = $("people"); box.innerHTML = ""; const note = document.createElement("p"); note.className = "small"; note.textContent = "Loading…"; box.appendChild(note);
+    const total = Math.min((await meta("started", false)) || 0, 150); let shown = 0;
+    for (let n = 1; n <= total; n++) {
+      const x = await num("get", "voter-" + n + "-x"); await sleep(380);
+      if (!x) { if (x == null) { await sleep(2500); n--; } continue; }
+      const v = decode(x, 0);
+      const row = document.createElement("div"); row.className = "person" + (n === store.n ? " me" : "");
+      const nm = document.createElement("span"); nm.textContent = v.name + (n === store.n ? " (you)" : "");
+      const cells = document.createElement("span"); cells.className = "cells";
+      v.picks.forEach((k, i) => { const c = document.createElement("i"); c.className = k; c.textContent = k ? k.toUpperCase() : "·"; c.title = pairs[i].name; cells.appendChild(c); });
+      const sum = document.createElement("span"); sum.className = "sum"; sum.textContent = v.picks.filter((k) => k === "b").length + " B";
+      row.appendChild(nm); row.appendChild(cells); row.appendChild(sum); box.insertBefore(row, note); shown++;
+      $("peopleTitle").textContent = "Everyone's picks · " + shown + " submitted";
+      // Longer names keep their tail in a second number; fetch it without blocking the list.
+      if (Math.floor((x - 1) / B3) >= Math.pow(40, 6)) num("get", "voter-" + n + "-y").then((y) => { if (y) nm.textContent = decode(x, y).name + (n === store.n ? " (you)" : ""); });
     }
-    return lines.join("\r\n");
+    note.textContent = shown ? "" : "Nobody has submitted yet."; if (!note.textContent) note.remove(); loading = false;
   }
+
   function onKey(e) {
     if (!$("end").hidden || (e.target && e.target.closest && e.target.closest("input,textarea")) || e.metaKey || e.ctrlKey || e.altKey) return;
     const k = e.key.toLowerCase();
@@ -352,16 +405,8 @@
   }
   $("back").addEventListener("click", () => current > 0 && show(current - 1));
   $("skip").addEventListener("click", next); $("next").addEventListener("click", next);
-  $("who").addEventListener("input", (e) => { store.name = e.target.value.trim(); save(); });
-  $("csv").addEventListener("click", () => {
-    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv()], { type: "text/csv" }));
-    a.download = "page-poll-" + (store.name || "answers").toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".csv"; document.body.appendChild(a); a.click(); a.remove();
-  });
-  $("copy").addEventListener("click", async (e) => {
-    const text = (store.name || "Someone") + ": " + pairs.map((p) => p.name + " = " + ((mine(p) || "skipped")).toUpperCase()).join("; ");
-    try { await navigator.clipboard.writeText(text); e.currentTarget.textContent = "Copied"; } catch (err) { prompt("Copy this:", text); }
-  });
-  $("review").addEventListener("click", () => show(0));
+  $("signin").addEventListener("submit", (e) => { e.preventDefault(); const v = $("who").value.trim(); if (!v) { $("who").focus(); return; } submit(v); });
+  $("anon").addEventListener("click", () => submit(""));
   more.addEventListener("click", () => { const o = promptEl.classList.toggle("open"); more.textContent = o ? "Show less" : "Show full prompt"; fit(); });
   document.querySelectorAll("button[data-w]").forEach((b) => b.addEventListener("click", () => {
     width = Number(b.dataset.w);
@@ -370,11 +415,12 @@
   $("sync").addEventListener("click", (e) => { sync = !sync; e.currentTarget.setAttribute("aria-pressed", String(sync)); });
   document.addEventListener("keydown", onKey);
   window.addEventListener("resize", fit);
-  $("foot").textContent = (cfg.footnote || "") + " Only anonymous counts are shared so everyone can see the tally; your name and your own picks stay in this browser until you download or copy them.";
-  if (location.hash === "#done" || location.hash === "#results") finish();
+  $("foot").textContent = cfg.footnote || "";
+  if (location.hash === "#results") finish(true);
+  else if (location.hash === "#done" || store.submitted) finish(false);
   else {
     const start = pairs.findIndex((p) => "#" + p.id === location.hash), firstOpen = pairs.findIndex((p) => !mine(p));
-    show(start >= 0 ? start : firstOpen >= 0 ? firstOpen : 0);
+    if (start < 0 && firstOpen < 0) finish(false); else show(start >= 0 ? start : firstOpen);
   }
 })();
 </script>
