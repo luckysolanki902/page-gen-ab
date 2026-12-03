@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>We Build Outbound Systems That Put 30+ Qualified Sales Calls On Your Calendar Every Month | Northbound Growth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=IBM%20Plex%20Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#0E1B2C;--secondary:#C9D3DE;--accent:#FF5A1F;--bg:#F4F1EA;--text:#111418;--ink-btn:#111418}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:hidden;max-width:100%;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"IBM Plex Sans",sans-serif;font-size:17px;line-height:1.6}
+h1,h2,h3{font-family:Archivo,sans-serif;margin:0}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(20px,5vw,64px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--accent);color:#111418;font-family:Archivo,sans-serif;font-weight:700;text-decoration:none;border-radius:6px;padding:16px 28px;font-size:1.05rem;transition:transform .2s ease,box-shadow .2s ease;min-height:48px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(255,90,31,.3)}
+.btn.sm{padding:10px 18px;font-size:.95rem;min-height:42px}
+/* header */
+#header{position:sticky;top:0;z-index:50;background:rgba(244,241,234,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(14,27,44,.14)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:16px}
+.logo{font-family:Archivo,sans-serif;font-weight:900;font-size:1.2rem;letter-spacing:-.02em;text-decoration:none;color:var(--primary);white-space:nowrap;display:flex;align-items:center;gap:8px}
+.logo svg{flex:none}
+.links{display:flex;align-items:center;gap:28px;margin-left:auto;margin-right:28px}
+.links a{text-decoration:none;font-weight:500;font-size:.95rem}
+.links a:hover{color:var(--accent)}
+.icon{width:22px;height:22px;display:block}
+@media(max-width:560px){.links{gap:16px;margin-right:12px}.logo span{font-size:1rem}.bar .btn.sm{padding:9px 12px;font-size:.85rem}}
+@media(max-width:400px){.links a.txt{display:none}}
+/* hero */
+#hero{padding:clamp(40px,6vw,80px) 0 clamp(56px,7vw,96px);text-align:center}
+#hero h1{font-weight:900;font-size:clamp(2.3rem,6.2vw,5.4rem);line-height:.98;letter-spacing:-.035em;color:var(--primary);max-width:15ch;margin-inline:auto}
+#hero h1 em{font-style:normal;color:var(--primary);background:linear-gradient(transparent 70%,rgba(255,90,31,.28) 70%)}
+.sub{font-size:clamp(1rem,1.4vw,1.2rem);max-width:58ch;margin:22px auto 0;color:#2c3440}
+.vsl{position:relative;margin:clamp(32px,4vw,52px) auto 0;max-width:980px;aspect-ratio:16/9;background:var(--primary);padding:12px;border-radius:14px;box-shadow:0 30px 60px -20px rgba(14,27,44,.45)}
+.vsl .frame{position:relative;width:100%;height:100%;overflow:hidden;border-radius:6px}
+.vsl img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.vsl .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,27,44,.1),rgba(14,27,44,.65))}
+.play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:2;background:none;border:0;cursor:pointer;color:#fff;font-family:Archivo,sans-serif}
+.disc{width:clamp(64px,9vw,96px);height:clamp(64px,9vw,96px);border-radius:50%;background:var(--accent);display:grid;place-items:center;transition:transform .25s}
+.play:hover .disc{transform:scale(1.07)}
+.lab{background:rgba(14,27,44,.82);padding:6px 14px;border-radius:40px;font-weight:700;font-size:.9rem;letter-spacing:.02em}
+.cta-row{margin-top:36px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.risk{font-size:.9rem;color:#3a4350}
+.proof{margin-top:28px;display:inline-flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;font-family:Archivo,sans-serif;font-weight:700;color:var(--primary);border-top:1px solid rgba(14,27,44,.18);padding-top:18px;font-size:.98rem}
+.proof .dot{color:var(--accent)}
+/* clients */
+#clients{padding:clamp(72px,9vw,128px) 0 0;background:#fff}
+.chead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:44px}
+.chead h2{font-weight:900;font-size:clamp(2rem,4.2vw,3.5rem);line-height:1;letter-spacing:-.03em;color:var(--primary)}
+.chead p{margin:0;color:#3a4350;max-width:46ch}
+.boardwrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:24px}
+.board{background:var(--secondary);border-radius:12px;padding:14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.col{background:rgba(255,255,255,.45);border-radius:8px;padding:10px;min-height:340px}
+.colh{display:flex;justify-content:space-between;align-items:center;font-family:Archivo,sans-serif;font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--primary);padding:4px 4px 10px;border-bottom:2px solid var(--primary);margin-bottom:10px}
+.colh i{font-style:normal;font-weight:400;opacity:.7}
+.col:last-child .colh{border-color:var(--accent)}
+.deal{background:#fff;border-radius:6px;padding:12px;box-shadow:0 1px 2px rgba(14,27,44,.12),0 6px 14px -8px rgba(14,27,44,.25);margin-bottom:10px;font-size:.82rem;line-height:1.45}
+.deal.ghost{background:rgba(255,255,255,.6);box-shadow:none;border:1px dashed rgba(14,27,44,.3);color:#3a4350}
+.deal .co{font-family:Archivo,sans-serif;font-weight:900;font-size:1rem;color:var(--primary)}
+.deal .tag{display:inline-block;font-size:.7rem;background:var(--bg);padding:2px 8px;border-radius:20px;margin:4px 0 8px}
+.deal .metric{font-family:Archivo,sans-serif;font-weight:900;font-size:1.35rem;color:var(--primary);letter-spacing:-.02em;line-height:1.1}
+.deal .ml{font-size:.75rem;color:#4a5361;margin-bottom:6px}
+.deal blockquote{margin:8px 0 0;padding-top:8px;border-top:1px solid #e3e7ec;font-style:italic;color:#2c3440}
+.deal blockquote cite{display:block;font-style:normal;font-size:.72rem;margin-top:4px;color:#4a5361}
+.won{border-left:4px solid var(--accent)}
+.side{display:flex;flex-direction:column;gap:24px}
+.side figure{margin:0}
+.side img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+.side figcaption{font-size:.8rem;color:#4a5361;margin-top:8px}
+@media(max-width:960px){.boardwrap{grid-template-columns:minmax(0,1fr)}.side{flex-direction:row}.side figure{flex:1}.chead{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.col{min-height:0}}
+@media(max-width:440px){.board{grid-template-columns:minmax(0,1fr)}.side{flex-direction:column}}
+.close{margin-top:clamp(72px,9vw,120px);background:var(--primary);color:#fff;padding:clamp(80px,10vw,140px) 0}
+.close .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:end}
+.close h2{font-weight:900;font-size:clamp(2.6rem,7vw,6rem);line-height:.95;letter-spacing:-.04em}
+.close .act{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.close .act span{color:var(--secondary);font-size:.92rem}
+.close p{color:#dfe5ec;margin:0 0 8px;max-width:38ch}
+@media(max-width:820px){.close .wrap{grid-template-columns:minmax(0,1fr)}}
+/* footer */
+#footer{background:var(--bg);border-top:1px solid rgba(14,27,44,.14)}
+.copy{font-size:.8rem;color:#4a5361;padding-bottom:22px}
+.reveal-init{opacity:0;transform:translateY(32px)}
+.reveal-on{opacity:1;transform:none;transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<section id="header">
+  <div class="wrap bar">
+    <a class="logo" href="#hero" aria-label="Northbound Growth home">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 22l8-5 8 5z" fill="#0E1B2C"/><path d="M12 2v15l8 5z" fill="#FF5A1F"/></svg>
+      <span>Northbound Growth</span>
+    </a>
+    <nav class="links" aria-label="Primary">
+      <a class="txt" href="#clients">Clients</a>
+      <a href="https://www.linkedin.com" aria-label="Northbound Growth on LinkedIn"><svg class="icon" viewBox="0 0 24 24" fill="#0E1B2C"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg></a>
+    </nav>
+    <a class="btn sm" href="#book">Book a Call</a>
+  </div>
+</section>
+
+<section id="hero">
+  <div class="wrap">
+    <h1 class="hero-in">We put <em>30+ qualified sales calls</em> on your calendar every month.</h1>
+    <p class="sub hero-in">Northbound Growth builds and runs the outbound system — list, copy, sending infrastructure, follow-up — so your AEs spend their week on calls, not prospecting.</p>
+    <div class="cta-row hero-in">
+      <a class="btn" href="#book" id="book-hero">Book a Sales Call</a>
+      <span class="risk">Free 30-min pipeline audit · No contract to start</span>
+    </div>
+    <div class="vsl hero-in">
+      <div class="frame">
+        <img src="img/video-sales-letter.section.vsl-poster.jpg" alt="Northbound Growth founder explaining the outbound system on camera">
+      </div>
+      <button class="play" type="button" aria-label="Play the 6-minute breakdown video">
+        <span class="disc"><svg width="34" height="34" viewBox="0 0 24 24" fill="#111418" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="lab">6-min breakdown</span>
+      </button>
+    </div>
+    <div class="proof hero-in"><span>4.9★ from 62 clients</span><span class="dot">·</span><span>$41M pipeline generated</span></div>
+  </div>
+</section>
+
+<section id="clients">
+  <div class="wrap">
+    <div class="chead reveal">
+      <h2>The pipeline, as our clients' CRMs see it.</h2>
+      <p>Three Northbound Growth engagements, staged the way they moved: from first booked call to closed-won revenue. Real numbers, 90-day windows.</p>
+    </div>
+    <div class="boardwrap">
+      <div class="board reveal" role="list" aria-label="Case study pipeline board">
+        <div class="col" role="listitem">
+          <div class="colh">Booked <i>→</i></div>
+          <div class="deal">
+            <div class="co">Ledgerly</div><span class="tag">Fintech SaaS</span>
+            <div class="metric">11 → 47</div><div class="ml">qualified calls / month, in 90 days</div>
+            <blockquote>“Our AEs stopped prospecting and started closing.”<cite>Dana Whitfield, VP Sales, Ledgerly</cite></blockquote>
+          </div>
+        </div>
+        <div class="col" role="listitem">
+          <div class="colh">Held <i>→</i></div>
+          <div class="deal">
+            <div class="co">Quarry Logistics</div><span class="tag">Logistics</span>
+            <div class="metric">38%</div><div class="ml">reply-to-meeting rate</div>
+            <blockquote>“Our AEs stopped prospecting and started closing.”<cite>Dana Whitfield, VP Sales, Ledgerly</cite></blockquote>
+          </div>
+        </div>
+        <div class="col" role="listitem">
+          <div class="colh">Proposal <i>→</i></div>
+          <div class="deal">
+            <div class="co">Ledgerly</div><span class="tag">Fintech SaaS</span>
+            <div class="metric">$1.2M</div><div class="ml">pipeline created</div>
+          </div>
+          <div class="deal">
+            <div class="co">Helio Health</div><span class="tag">Healthtech</span>
+            <div class="metric">−52%</div><div class="ml">customer acquisition cost</div>
+            <blockquote>“Our AEs stopped prospecting and started closing.”<cite>Dana Whitfield, VP Sales, Ledgerly</cite></blockquote>
+          </div>
+        </div>
+        <div class="col" role="listitem">
+          <div class="colh">Closed Won <i>✓</i></div>
+          <div class="deal won">
+            <div class="co">Quarry Logistics</div><span class="tag">Q2</span>
+            <div class="metric">$640K</div><div class="ml">closed revenue in Q2</div>
+          </div>
+          <div class="deal ghost">Your next quarter goes here.</div>
+        </div>
+      </div>
+      <div class="side">
+        <figure class="reveal"><img src="img/video-sales-letter.section.case-ledgerly.jpg" alt="Ledgerly sales team working through booked calls"><figcaption>Ledgerly — fintech SaaS</figcaption></figure>
+        <figure class="reveal"><img src="img/video-sales-letter.section.case-quarry.jpg" alt="Quarry Logistics operations floor"><figcaption>Quarry Logistics — freight & logistics</figcaption></figure>
+      </div>
+    </div>
+  </div>
+  <div class="close" id="book">
+    <div class="wrap">
+      <h2 class="reveal">Your pipeline, next quarter.</h2>
+      <div class="act reveal">
+        <p>Thirty minutes. We map your ICP, your current reply rates, and what 30+ calls a month would take.</p>
+        <a class="btn" href="#book">Book a Sales Call</a>
+        <span>Free audit, no obligation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="footer">
+  <div class="wrap bar">
+    <a class="logo" href="#hero"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 22l8-5 8 5z" fill="#0E1B2C"/><path d="M12 2v15l8 5z" fill="#FF5A1F"/></svg><span>Northbound Growth</span></a>
+    <nav class="links" aria-label="Footer">
+      <a class="txt" href="#clients">Clients</a>
+      <a href="https://www.linkedin.com" aria-label="Northbound Growth on LinkedIn"><svg class="icon" viewBox="0 0 24 24" fill="#0E1B2C"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg></a>
+    </nav>
+    <a class="btn sm" href="#book">Book a Call</a>
+  </div>
+  <div class="wrap copy">© 2025 Northbound Growth. All rights reserved.</div>
+</section>
+
+<script>
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+  var hero=document.querySelectorAll('.hero-in');
+  hero.forEach(function(el,i){el.classList.add('reveal-init');setTimeout(function(){el.classList.add('reveal-on');el.classList.remove('reveal-init')},80+i*110)});
+  var els=document.querySelectorAll('.reveal');
+  els.forEach(function(el){el.classList.add('reveal-init')});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target;var d=[].indexOf.call(els,el)%3*120;setTimeout(function(){el.classList.add('reveal-on');el.classList.remove('reveal-init')},d);io.unobserve(el)}})},{threshold:.15});
+  els.forEach(function(el){io.observe(el)});
+  setTimeout(function(){document.querySelectorAll('.reveal-init').forEach(function(el){el.classList.add('reveal-on');el.classList.remove('reveal-init')})},1400);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 2027 Digital Gameplan — a live webinar for financial advisors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=IBM%20Plex%20Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#0E2A23;--secondary:#C9B98F;--accent:#E8622C;--bg:#F4F0E6;--text:#14201C;--serif:'Fraunces',Georgia,serif;--sans:'IBM Plex Sans',sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:hidden;max-width:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.6}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(20px,5vw,64px)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.02em;line-height:1.05}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;border:0;font:600 16px/1 var(--sans);padding:17px 28px;border-radius:3px;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:#d4531f}
+.btn:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* header */
+header{position:absolute;top:0;left:0;right:0;z-index:10;color:var(--bg)}
+.hrow{display:flex;align-items:center;justify-content:space-between;padding-block:18px;gap:24px}
+.brand{font-family:var(--serif);font-weight:700;font-size:19px;text-decoration:none;white-space:nowrap}
+.navl{display:flex;gap:28px;margin-left:auto;margin-right:32px}
+.navl a{text-decoration:none;font-size:14px;opacity:.85}
+.navl a:hover{opacity:1}
+header .btn{padding:12px 20px;font-size:14px}
+@media(max-width:820px){.navl{display:none}.brand{font-size:16px}header .btn{padding:10px 14px;font-size:13px}}
+
+/* hero */
+#hero{position:relative;min-height:100vh;color:var(--bg);display:flex;align-items:center;overflow:hidden}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% center}
+#hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(14,42,35,.94) 0%,rgba(14,42,35,.85) 45%,rgba(14,42,35,.55) 75%,rgba(14,42,35,.4) 100%)}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr);gap:clamp(32px,5vw,80px);align-items:center;padding-block:120px 72px;width:100%}
+.date{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--secondary);margin-bottom:28px}
+#hero h1{font-size:clamp(46px,7.4vw,108px);font-weight:300;letter-spacing:-.035em;line-height:.98}
+#hero h1 em{font-style:italic;color:var(--secondary)}
+.sub{font-size:clamp(17px,1.5vw,20px);max-width:52ch;margin-top:28px;color:#E9E3D4;font-weight:300}
+.card{background:var(--bg);color:var(--text);padding:clamp(24px,3vw,36px);border-radius:4px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.card h2{font-size:26px;margin-bottom:6px}
+.card .lede{font-size:14px;color:#4a5550;margin:0 0 20px}
+label{display:block;font-size:13px;font-weight:500;margin:14px 0 6px}
+input{width:100%;padding:13px 14px;border:1px solid #cfc6ae;background:#fff;border-radius:3px;font:16px var(--sans);color:var(--text)}
+.card .btn{width:100%;margin-top:22px}
+.fine{font-size:13px;text-align:center;margin-top:12px;color:#4a5550}
+@media(max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr);padding-top:100px}}
+
+/* outcomes */
+#outcomes{padding-block:clamp(90px,12vw,160px)}
+.out-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:60px}
+.out-head h2{font-size:clamp(34px,4.4vw,58px)}
+.out-head p{max-width:46ch;color:#3c4843;margin:0}
+.oitem{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) minmax(0,1fr);gap:40px;padding-block:44px;border-top:1px solid #cdbf98;align-items:baseline}
+.oitem:last-child{border-bottom:1px solid #cdbf98}
+.num{font-family:var(--serif);font-weight:300;font-size:clamp(80px,11vw,150px);line-height:.8;color:var(--primary);letter-spacing:-.05em}
+.oitem h3{font-size:clamp(24px,2.4vw,32px);margin-bottom:10px}
+.oitem p{margin:0;color:#3c4843}
+.take{font-size:15px;padding-left:18px;border-left:2px solid var(--accent)}
+.take b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--primary);margin-bottom:4px}
+@media(max-width:820px){.out-head,.oitem{grid-template-columns:minmax(0,1fr);gap:16px}}
+
+/* ledger */
+#playbook-sheet{background:var(--secondary);padding-block:clamp(80px,10vw,140px)}
+.ledger-intro{text-align:center;margin-bottom:48px}
+.ledger-intro h2{font-size:clamp(30px,3.6vw,46px)}
+.ledger-intro p{margin:12px auto 0;max-width:52ch}
+.sheet{max-width:880px;margin-inline:auto;background:#FBF8F0;padding:clamp(24px,5vw,56px);box-shadow:0 1px 0 #b3a477,0 24px 50px -24px rgba(14,42,35,.45);position:relative;transform:rotate(-.4deg)}
+.sheet-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding-bottom:20px;border-bottom:3px double var(--primary)}
+.mono{width:64px;height:64px;border:1.5px solid var(--primary);border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:22px;color:var(--primary);flex:none}
+.sheet-title{font-family:var(--serif);font-size:clamp(20px,2.4vw,28px);color:var(--primary)}
+.sheet-meta{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#5b625c;margin-top:4px}
+.ref{text-align:right;font-size:12px;color:#5b625c;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;margin-top:24px;font-variant-numeric:tabular-nums}
+th{font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-align:right;color:#5b625c;font-weight:500;padding:10px 8px;border-bottom:1px solid var(--primary)}
+th:first-child,td:first-child{text-align:left}
+td{padding:18px 8px;border-bottom:1px solid #d8cfb7;text-align:right;font-size:clamp(14px,1.6vw,17px)}
+td:first-child{font-weight:500}
+td.q4{font-family:var(--serif);font-size:clamp(17px,2vw,22px);color:var(--primary)}
+td.chg{color:var(--primary);font-weight:600}
+tr.total td{border-bottom:3px double var(--primary)}
+.foot{font-size:12px;color:#5b625c;margin-top:18px;font-style:italic}
+.stamp{position:absolute;right:clamp(16px,4vw,48px);bottom:clamp(40px,5vw,60px);font-family:var(--serif);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(14,42,35,.45);border:1px solid rgba(14,42,35,.35);padding:6px 10px;transform:rotate(-6deg)}
+@media(max-width:600px){.stamp{display:none}.sheet{transform:none}th,td{padding-inline:4px}}
+
+/* cases */
+#case-studies{background:var(--primary);color:var(--bg);padding-block:clamp(90px,11vw,150px)}
+.case-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,72px);align-items:stretch}
+.portrait{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:2px}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.case-grid h2{font-size:clamp(32px,4vw,54px);margin-bottom:36px}
+.case-grid h2 em{color:var(--secondary)}
+.ccard{background:#163a31;border-left:2px solid var(--secondary);padding:28px 30px;margin-bottom:20px;transition:transform .3s}
+.ccard:hover{transform:translateX(4px)}
+.cmetric{font-family:var(--serif);font-size:clamp(36px,4vw,52px);color:var(--secondary);line-height:1}
+.ccard p{margin:12px 0 8px;font-size:17px}
+.who{font-size:13px;color:#b9c5bf}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:64px;padding-top:36px;border-top:1px solid rgba(201,185,143,.35)}
+.stat b{font-family:var(--serif);font-weight:300;font-size:clamp(34px,4vw,54px);display:block;line-height:1}
+.stat span{font-size:14px;color:#c8d2cd}
+.comp{font-size:12px;color:#a9b6b0;margin-top:28px}
+@media(max-width:820px){.case-grid{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:minmax(0,1fr)}}
+
+/* host */
+#host{padding-block:clamp(90px,11vw,150px)}
+.host-top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;max-width:960px;margin-bottom:80px}
+.bigmono{width:clamp(110px,14vw,170px);aspect-ratio:1;border-radius:50%;background:var(--primary);color:var(--secondary);display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(44px,6vw,72px)}
+.host-top h2{font-size:clamp(28px,3.4vw,44px);margin-bottom:14px}
+.host-top p{margin:0;color:#3c4843;max-width:60ch}
+.fit{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:0;border:1px solid #cdbf98}
+.fit>div{padding:clamp(28px,4vw,48px)}
+.fit .yes{background:#fff}
+.fit h3{font-size:clamp(24px,2.4vw,32px);margin-bottom:20px}
+.fit ul{list-style:none;padding:0;margin:0}
+.fit li{display:flex;gap:12px;padding:12px 0;border-top:1px solid #e6dfcc}
+.fit svg{flex:none;width:22px;height:22px;margin-top:2px}
+.no h3,.no li{color:#4a5550}
+.mid{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:48px}
+.mid p{font-family:var(--serif);font-size:clamp(20px,2.2vw,28px);margin:0}
+@media(max-width:820px){.fit,.host-top{grid-template-columns:minmax(0,1fr)}}
+
+/* close */
+#close{background:var(--primary);color:var(--bg);padding-block:clamp(90px,11vw,150px)}
+.close-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+#close h2{font-size:clamp(38px,5vw,72px);font-weight:300}
+#close h2 em{color:var(--secondary)}
+#close .note{color:#c8d2cd;margin-top:22px;max-width:44ch}
+@media(max-width:820px){.close-grid{grid-template-columns:minmax(0,1fr)}}
+footer{background:#0a1f1a;color:#a9b6b0;font-size:13px;padding-block:28px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+.rv{transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.pre{opacity:0;transform:translateY(32px)}
+@media(prefers-reduced-motion:reduce){.rv{transition:none}.sheet{transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hrow">
+    <a class="brand" href="#hero">The 2027 Digital Gameplan</a>
+    <nav class="navl" aria-label="Primary">
+      <a href="#outcomes">What you'll learn</a>
+      <a href="#case-studies">Results</a>
+      <a href="#host">Is it for you</a>
+    </nav>
+    <a class="btn" href="#register">Reserve My Seat</a>
+  </div>
+</header>
+
+<main>
+<section id="hero">
+  <img class="hero-img" src="img/advisor-webinar.section.hero.jpg" alt="A financial advisor's desk at dusk, lamp lit, city lights through the office window">
+  <div class="wrap hero-grid">
+    <div class="rv">
+      <div class="date">Live webinar · [Date] · [Time, timezone]</div>
+      <h1>The 2027 <em>Digital</em> Gameplan.</h1>
+      <p class="sub">Discover the digital marketing framework we've used to help financial advisors build their prospecting and production systems.</p>
+    </div>
+    <form class="card rv" id="register" onsubmit="event.preventDefault();this.querySelector('button').textContent='Seat reserved ✓'">
+      <h2>Reserve your seat</h2>
+      <p class="lede">For advisors with $30M–$200M AUM.</p>
+      <label for="n1">Name</label><input id="n1" name="name" autocomplete="name" required>
+      <label for="e1">Email</label><input id="e1" type="email" name="email" autocomplete="email" required>
+      <label for="w1">WhatsApp number (with country code)</label><input id="w1" type="tel" name="whatsapp" placeholder="+1 555 010 0199" required>
+      <button class="btn" type="submit">Reserve My Seat</button>
+      <p class="fine">Free · 60 minutes live · Replay sent to registrants</p>
+    </form>
+  </div>
+</section>
+
+<section id="outcomes">
+  <div class="wrap">
+    <div class="out-head rv">
+      <h2>Three things you'll walk away able to do.</h2>
+      <p>One hour, no theory. Each part maps to a stage of an advisor's pipeline — from who you serve to who shows up on your calendar.</p>
+    </div>
+    <div class="oitem rv"><div class="num">01</div><div><h3>Identify your best audience</h3><p>Isolate the 1–2 client segments that already produce 80% of your fees.</p></div><p class="take"><b>You'll leave with</b>A one-page segment profile you can brief any marketer on.</p></div>
+    <div class="oitem rv"><div class="num">02</div><div><h3>Generate qualified prospects</h3><p>Content and paid channels that pre-filter by investable assets before anyone books.</p></div><p class="take"><b>You'll leave with</b>A channel mix with an asset-qualifying question built in.</p></div>
+    <div class="oitem rv"><div class="num">03</div><div><h3>Convert them into appointments</h3><p>A WhatsApp + email follow-up sequence that turns interest into a booked meeting.</p></div><p class="take"><b>You'll leave with</b>The 7-touch follow-up sequence, ready to adapt.</p></div>
+  </div>
+</section>
+
+<section id="playbook-sheet">
+  <div class="wrap">
+    <div class="ledger-intro rv">
+      <h2>What the system does to a pipeline.</h2>
+      <p>Read it the way you'd read a quarterly production report.</p>
+    </div>
+    <div class="sheet rv" aria-label="Illustrative quarterly pipeline statement">
+      <div class="sheet-top">
+        <div style="display:flex;gap:18px;align-items:center">
+          <div class="mono" aria-hidden="true">DG</div>
+          <div><div class="sheet-title">Pipeline Production Statement</div><div class="sheet-meta">The 2027 Digital Gameplan · Q1 vs. Q4</div></div>
+        </div>
+        <div class="ref">Ref. No. PPS-04<br>Composite · illustrative</div>
+      </div>
+      <table>
+        <thead><tr><th scope="col">Stage</th><th scope="col">Q1</th><th scope="col">Q4</th><th scope="col">Change</th></tr></thead>
+        <tbody>
+          <tr><td>Audience reached</td><td>1,200</td><td class="q4">9,800</td><td class="chg">+717%</td></tr>
+          <tr><td>Qualified leads</td><td>14</td><td class="q4">61</td><td class="chg">+336%</td></tr>
+          <tr><td>Booked appointments</td><td>6</td><td class="q4">27</td><td class="chg">+350%</td></tr>
+          <tr class="total"><td>New AUM</td><td>$2.1M</td><td class="q4">$11.4M</td><td class="chg">+$9.3M</td></tr>
+        </tbody>
+      </table>
+      <p class="foot">Composite of advisor results, illustrative; individual outcomes vary.</p>
+      <div class="stamp" aria-hidden="true">Year-end review</div>
+    </div>
+  </div>
+</section>
+
+<section id="case-studies">
+  <div class="wrap">
+    <div class="case-grid">
+      <div class="portrait rv"><img src="img/advisor-webinar.section.case-advisor.jpg" alt="Independent financial advisor reviewing a client plan in her office"></div>
+      <div>
+        <h2 class="rv">Advisors who stopped waiting on <em>referrals.</em></h2>
+        <div class="ccard rv"><div class="cmetric">38 meetings</div><p>38 booked meetings in 90 days, $6.8M new AUM.</p><div class="who">Daniel R., CFP · independent RIA, 2 staff</div></div>
+        <div class="ccard rv"><div class="cmetric">$410 → $96</div><p>Cost per qualified lead from $410 to $96.</p><div class="who">Priya S. · wealth advisor, dually registered</div></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat rv"><b data-count="140" data-suf="+">140+</b><span>advisors coached</span></div>
+      <div class="stat rv"><b>4.9★</b><span>from 212 webinar attendees</span></div>
+      <div class="stat rv"><b data-count="11" data-suf=" yrs">11 yrs</b><span>in financial-advisor marketing</span></div>
+    </div>
+    <p class="comp">Results not typical and not a guarantee of future performance. Nothing in this webinar is investment advice.</p>
+  </div>
+</section>
+
+<section id="host">
+  <div class="wrap">
+    <div class="host-top rv">
+      <div class="bigmono" aria-hidden="true">DG</div>
+      <div>
+        <h2>Your host has spent 11 years marketing for advisors — only advisors.</h2>
+        <p>The team behind The 2027 Digital Gameplan builds acquisition systems for RIAs and independent practices: segment research, compliant content, paid media and follow-up. This session is the framework, laid out end to end.</p>
+      </div>
+    </div>
+    <div class="fit rv">
+      <div class="yes">
+        <h3>This is for you if</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#0E2A23" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>You own your book of business and make the marketing calls.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#0E2A23" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>You manage $30M+ in AUM and referrals have flattened.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#0E2A23" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>You want predictable appointments, not occasional spikes.</li>
+        </ul>
+      </div>
+      <div class="no">
+        <h3>Not for you if</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#6b726d" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg>You're looking for lead lists to cold-call.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#6b726d" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg>You have no capacity to take on new clients.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="mid rv">
+      <p>Sound like your practice? Save a seat.</p>
+      <a class="btn" href="#register">Reserve My Seat</a>
+    </div>
+  </div>
+</section>
+
+<section id="close">
+  <div class="wrap close-grid">
+    <div class="rv">
+      <h2>Reserve My Seat — <em>free, 60 minutes.</em></h2>
+      <p class="note">We'll only use WhatsApp for your reminder and replay link. Unsubscribe anytime.</p>
+    </div>
+    <form class="card rv" onsubmit="event.preventDefault();this.querySelector('button').textContent='Seat reserved ✓'">
+      <label for="n2">Name</label><input id="n2" name="name" autocomplete="name" required>
+      <label for="e2">Email</label><input id="e2" type="email" name="email" autocomplete="email" required>
+      <label for="w2">WhatsApp number (with country code)</label><input id="w2" type="tel" name="whatsapp" placeholder="+1 555 010 0199" required>
+      <button class="btn" type="submit">Reserve My Seat</button>
+      <p class="fine">Free · 60 minutes live · Replay sent to registrants</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2027 The 2027 Digital Gameplan. All rights reserved.</span><span>Educational content only. Not investment advice.</span></div></footer>
+
+<script>
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+  var els=[].slice.call(document.querySelectorAll('.rv'));
+  var vh=window.innerHeight;
+  els.forEach(function(el){if(el.getBoundingClientRect().top>vh*.9)el.classList.add('pre');});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var sib=[].slice.call(e.target.parentNode.children).indexOf(e.target);e.target.style.transitionDelay=(Math.min(sib,4)*90)+'ms';e.target.classList.remove('pre');io.unobserve(e.target);var c=e.target.querySelector('[data-count]');if(c)count(c);}});},{threshold:.15});
+  els.forEach(function(el){io.observe(el)});
+  setTimeout(function(){els.forEach(function(el){el.classList.remove('pre')})},1500);
+  function count(el){var t=+el.dataset.count,s=el.dataset.suf,st=null;function f(ts){if(!st)st=ts;var p=Math.min((ts-st)/1200,1);el.textContent=Math.round(t*(1-Math.pow(1-p,3)))+s;if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switch IT providers over a weekend. We've done it 340 times. | Northgate IT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=IBM%20Plex%20Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#0e2a3b;--secondary:#5f7f8c;--accent:#ff6a3d;--bg:#f3f0e8;--text:#14202a;--line:rgba(20,32,42,.14);--serif:'Fraunces',Georgia,serif;--sans:'IBM Plex Sans',sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:hidden;max-width:100%}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.02em;line-height:1.08}
+p{margin:0}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(20px,5vw,64px)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#14202a;font-weight:600;font-size:17px;text-decoration:none;padding:16px 26px;border-radius:4px;border:0;cursor:pointer;font-family:var(--sans);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(255,106,61,.35)}
+.btn svg{width:18px;height:18px}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(243,240,232,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding-block:16px;gap:24px}
+.brand{font-family:var(--serif);font-weight:700;font-size:22px;color:var(--primary);text-decoration:none;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.brand i{width:12px;height:12px;background:var(--primary);display:inline-block;transform:rotate(45deg)}
+.links{display:flex;gap:28px;margin-left:auto;margin-right:32px}
+.links a{color:var(--text);text-decoration:none;font-size:15px;font-weight:500}
+.links a:hover{color:var(--secondary)}
+.nav .btn{padding:11px 18px;font-size:15px;white-space:nowrap}
+@media(max-width:860px){.links{display:none}}
+@media(max-width:420px){.nav .btn{font-size:13px;padding:10px 12px}.brand{font-size:19px}}
+
+/* hero */
+#hero{position:relative;min-height:calc(100svh - 70px);display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+#hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+#hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(10,22,32,.82) 0%,rgba(10,22,32,.62) 45%,rgba(10,22,32,.15) 80%),linear-gradient(0deg,rgba(10,22,32,.7) 0%,rgba(10,22,32,0) 55%)}
+#hero .wrap{position:relative;z-index:2;width:100%;padding-block:clamp(64px,10vh,120px)}
+#hero h1{font-size:clamp(42px,6.6vw,96px);font-weight:300;max-width:15ch;letter-spacing:-.035em;line-height:1.02}
+#hero h1 em{font-style:italic;font-weight:400}
+.sub{margin-top:26px;font-family:var(--serif);font-size:clamp(22px,2.4vw,32px);font-weight:300}
+.sub b{font-weight:700}
+.hero-cta{margin-top:34px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.risk{font-size:15px;color:rgba(255,255,255,.88)}
+.rating{display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(255,255,255,.85);margin-top:6px;padding-top:14px;border-top:1px solid rgba(255,255,255,.22)}
+.rating .stars{color:#fff;letter-spacing:2px}
+
+/* fears */
+#fears{padding-block:clamp(90px,12vw,150px)}
+.fears-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,5vw,80px)}
+.fears-intro h2{font-size:clamp(34px,4vw,54px)}
+.fears-intro p{margin-top:20px;color:#3b4a55;max-width:34ch}
+.fears-list{border-top:1px solid var(--text)}
+.frow{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:28px;padding:26px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.frow .worry{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(19px,1.8vw,23px);color:var(--secondary);text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:rgba(95,127,140,.5)}
+.frow .truth{font-size:18px;font-weight:500;color:var(--primary)}
+.colhead{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:28px;font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--secondary);padding-bottom:12px}
+@media(max-width:820px){.fears-grid{grid-template-columns:1fr}.frow,.colhead{grid-template-columns:1fr;gap:6px}.colhead span:last-child{display:none}}
+
+/* runsheet */
+#cutover-runsheet{background:#e7e2d5;padding-block:clamp(90px,11vw,140px);border-block:1px solid var(--line)}
+.rs-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:48px}
+.rs-head h2{font-size:clamp(32px,3.8vw,50px);max-width:18ch}
+.rs-head p{max-width:40ch;color:#3b4a55;font-size:17px}
+.sheet{background:#fbfaf6;border:1px solid #c9c2b2;box-shadow:0 1px 0 #c9c2b2,0 30px 60px -30px rgba(14,42,59,.35);font-family:'IBM Plex Sans',monospace;transform:rotate(-.4deg);max-width:980px;margin-inline:auto;position:relative;background-image:repeating-linear-gradient(0deg,transparent 0 51px,rgba(95,127,140,.12) 51px 52px)}
+.sheet-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 30px;padding:22px 28px;border-bottom:2px solid var(--primary);font-size:13px;letter-spacing:.04em;color:#3b4a55;background:#fbfaf6}
+.sheet-top b{color:var(--primary);font-weight:600}
+.chg{font-variant-numeric:tabular-nums}
+.sheet table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.sheet th{text-align:left;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--secondary);font-weight:600;padding:12px 16px;border-bottom:1px solid #c9c2b2;background:#fbfaf6}
+.sheet td{padding:14px 16px;border-bottom:1px dashed #d6d0c2;vertical-align:top}
+.sheet td.t{white-space:nowrap;font-weight:600;color:var(--primary);width:110px}
+.sheet td.ok{width:40px;color:#2f7a4a;font-weight:700;font-size:18px}
+.sheet td.who{width:60px;font-family:var(--serif);font-style:italic;font-size:17px;color:var(--secondary)}
+.sheet td.note{color:#5b6a74;font-size:13px}
+.sheet tr.last td{background:rgba(255,106,61,.06)}
+.sheet-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:20px 28px;border-top:2px solid var(--primary);background:#fbfaf6}
+.sheet-foot .dt{font-weight:600;color:var(--primary);font-size:17px}
+.sheet-foot .dt span{font-family:var(--serif);font-size:24px}
+.stamp{position:absolute;right:28px;top:72px;border:2px solid #2f7a4a;color:#2f7a4a;font-size:12px;letter-spacing:.18em;font-weight:600;padding:6px 10px;transform:rotate(8deg);opacity:.8;background:rgba(251,250,246,.8)}
+@media(max-width:700px){.sheet{transform:none}.sheet td.note,.sheet th.note{display:none}.sheet td,.sheet th{padding:12px 8px}.sheet td.t{width:auto;font-size:13px}.stamp{display:none}}
+
+/* stats */
+#proof-stats{padding-block:clamp(100px,13vw,170px)}
+.stats{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:end}
+.lead-num{font-family:var(--serif);font-weight:900;font-size:clamp(120px,18vw,250px);line-height:.85;color:var(--primary);letter-spacing:-.05em}
+.lead-lbl{margin-top:18px;font-size:clamp(20px,2vw,26px);font-family:var(--serif);font-weight:300;max-width:22ch}
+.side-stats{display:grid;gap:28px;border-left:1px solid var(--line);padding-left:clamp(24px,3vw,44px)}
+.side-stats .n{font-family:var(--serif);font-size:clamp(46px,5vw,68px);font-weight:400;color:var(--primary);line-height:1}
+.side-stats .l{font-size:16px;color:#3b4a55;margin-top:6px}
+.sectors{margin-top:clamp(70px,8vw,110px);display:flex;align-items:center;gap:24px 40px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:30px}
+.sectors .cap{font-size:13px;color:var(--secondary);letter-spacing:.08em;text-transform:uppercase}
+.sector{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:22px;color:var(--secondary)}
+.sector svg{width:22px;height:22px;stroke:var(--secondary)}
+@media(max-width:760px){.stats{grid-template-columns:1fr}.side-stats{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:28px}}
+
+/* process */
+#process{padding-block:clamp(90px,11vw,140px);background:#fbfaf6}
+.proc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,90px);align-items:stretch}
+.proc-img{position:relative;min-height:420px;border-radius:2px;overflow:hidden}
+.proc-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.proc h2{font-size:clamp(34px,4vw,54px);margin-bottom:40px}
+.step{display:grid;grid-template-columns:64px minmax(0,1fr);gap:20px;padding:24px 0;border-top:1px solid var(--line)}
+.step .num{font-family:var(--serif);font-size:44px;font-weight:300;color:var(--secondary);line-height:1}
+.step h3{font-size:24px;font-weight:700;color:var(--primary)}
+.step .when{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--secondary);margin-top:4px}
+.step p{margin-top:8px;color:#3b4a55;font-size:17px}
+.proc .btn{margin-top:30px}
+@media(max-width:860px){.proc{grid-template-columns:1fr}.proc-img{min-height:auto;aspect-ratio:4/3}}
+
+/* testimonials */
+#testimonials{background:var(--primary);color:#f3f0e8;padding-block:clamp(100px,13vw,170px)}
+.bigq{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(34px,5.2vw,74px);line-height:1.1;letter-spacing:-.025em}
+.bigq::before{content:"“";color:var(--secondary);}
+.attr{margin-top:34px;font-size:14px;color:rgba(243,240,232,.8);letter-spacing:.02em}
+.attr b{color:#fff;font-weight:600;font-size:16px;display:block}
+.smallq{margin-top:clamp(70px,8vw,110px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px)}
+.smallq figure{margin:0;padding-top:26px;border-top:1px solid rgba(243,240,232,.25)}
+.smallq blockquote{margin:0;font-family:var(--serif);font-size:clamp(22px,2.2vw,28px);line-height:1.3}
+.smallq figcaption{margin-top:16px;font-size:14px;color:rgba(243,240,232,.75)}
+@media(max-width:700px){.smallq{grid-template-columns:1fr}}
+
+/* close */
+#close{background:#0a2030;color:#f3f0e8;padding-block:clamp(90px,11vw,140px);border-top:1px solid rgba(255,255,255,.08)}
+.close-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(36px,6vw,90px);align-items:start}
+#close h2{font-size:clamp(38px,5vw,68px);font-weight:300}
+#close .lede{margin-top:22px;color:rgba(243,240,232,.82);max-width:38ch}
+form{background:#f3f0e8;color:var(--text);padding:clamp(24px,3vw,40px);border-radius:4px;display:grid;gap:16px}
+label{font-size:13px;font-weight:600;display:grid;gap:6px;color:var(--primary)}
+input,select{font:inherit;font-size:16px;font-weight:400;padding:13px 14px;border:1px solid #c9c2b2;border-radius:3px;background:#fff;color:var(--text);width:100%}
+input:focus,select:focus{outline:2px solid var(--secondary);outline-offset:1px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+form .btn{justify-content:center;width:100%;margin-top:6px}
+.rr{font-size:14px;color:#3b4a55;text-align:center}
+@media(max-width:860px){.close-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.two{grid-template-columns:1fr}}
+
+footer{background:#0a2030;color:rgba(243,240,232,.7);font-size:13px;padding-block:28px;border-top:1px solid rgba(255,255,255,.1)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+.rv-init{opacity:0;transform:translateY(32px)}
+.rv-on{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+@media(prefers-reduced-motion:reduce){.rv-init{opacity:1;transform:none}*{transition:none!important;animation:none!important}}
+.hero-in{animation:heroIn .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes heroIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#hero"><i aria-hidden="true"></i>Northgate IT</a>
+    <nav class="links" aria-label="Primary">
+      <a href="#fears">Worries</a>
+      <a href="#cutover-runsheet">A real weekend</a>
+      <a href="#process">How it works</a>
+      <a href="#testimonials">Clients</a>
+    </nav>
+    <a class="btn" href="#close">Book your free switch plan</a>
+  </div>
+</header>
+
+<main>
+<section id="hero">
+  <img class="bg" src="img/it-provider.section.hero.jpg" alt="A quiet, fully lit office on a Monday morning with staff arriving and working normally">
+  <div class="wrap">
+    <h1 class="hero-in">Switch IT providers over a weekend. <em>We've done it 340 times.</em></h1>
+    <p class="sub hero-in" style="animation-delay:.12s">Average downtime: <b>11 minutes.</b></p>
+    <div class="hero-cta hero-in" style="animation-delay:.22s">
+      <a class="btn" href="#close">Book your free switch plan
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <p class="risk">No exit fees from us · We deal with your old provider for you.</p>
+      <div class="rating"><span class="stars" aria-hidden="true">★★★★★</span><span><b>4.9★</b> from 212 Google reviews</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="fears">
+  <div class="wrap fears-grid">
+    <div class="fears-intro rv">
+      <h2>The worries are reasonable. Here's what actually happens.</h2>
+      <p>Most people stay with a provider they've outgrown because switching sounds risky. We've made it routine.</p>
+    </div>
+    <div>
+      <div class="colhead"><span>What you're worried about</span><span>What actually happens</span></div>
+      <div class="fears-list">
+        <div class="frow rv"><span class="worry">Losing email for days</span><span class="truth">Mailboxes cut over Saturday night with 0 lost messages</span></div>
+        <div class="frow rv"><span class="worry">Old provider won't hand over passwords</span><span class="truth">We send the formal handover request and chase it</span></div>
+        <div class="frow rv"><span class="worry">Staff retraining</span><span class="truth">Same logins Monday</span></div>
+        <div class="frow rv"><span class="worry">Contract overlap costs</span><span class="truth">We time the go-live to your notice date</span></div>
+        <div class="frow rv"><span class="worry">It'll take months</span><span class="truth">Typical switch takes 21 days from kickoff to go-live</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cutover-runsheet">
+  <div class="wrap">
+    <div class="rs-head rv">
+      <h2>This is what a switch weekend looks like on paper.</h2>
+      <p>The change log from a real cutover for a 64-person firm. Every step signed off by the engineer who did it.</p>
+    </div>
+    <div class="sheet rv" role="group" aria-label="Cutover runsheet">
+      <div class="stamp">SIGNED OFF</div>
+      <div class="sheet-top">
+        <span><b>CUTOVER RUNSHEET</b> · Northgate IT</span>
+        <span class="chg">CHG-0339 · 64 users · 2 sites</span>
+        <span>Window: Fri 18:00 → Mon 09:00</span>
+      </div>
+      <table>
+        <thead><tr><th>Time</th><th>Step</th><th class="note">Note</th><th>✓</th><th>By</th></tr></thead>
+        <tbody>
+          <tr><td class="t">Fri 18:00</td><td>Freeze changes</td><td class="note">Old provider notified, change window open</td><td class="ok">✓</td><td class="who">MK</td></tr>
+          <tr><td class="t">Fri 19:30</td><td>DNS TTL lowered</td><td class="note">300s on MX, autodiscover</td><td class="ok">✓</td><td class="who">JS</td></tr>
+          <tr><td class="t">Sat 22:00</td><td>M365 tenant cutover</td><td class="note">Final delta sync, 0 messages queued</td><td class="ok">✓</td><td class="who">MK</td></tr>
+          <tr><td class="t">Sat 23:40</td><td>MFA re-enrolled for 64 users</td><td class="note">Same usernames retained</td><td class="ok">✓</td><td class="who">AR</td></tr>
+          <tr><td class="t">Sun 10:00</td><td>Printers and VPN tested</td><td class="note">Both sites, 9 printers</td><td class="ok">✓</td><td class="who">JS</td></tr>
+          <tr><td class="t">Mon 07:45</td><td>Helpdesk staffed on site</td><td class="note">2 engineers at reception</td><td class="ok">✓</td><td class="who">AR</td></tr>
+          <tr class="last"><td class="t">Mon 09:11</td><td>First ticket: ‘wallpaper changed?’</td><td class="note">Resolved 09:14</td><td class="ok">✓</td><td class="who">MK</td></tr>
+        </tbody>
+      </table>
+      <div class="sheet-foot">
+        <span class="dt">Total user-facing downtime: <span>11 min</span></span>
+        <span style="font-size:13px;color:#5b6a74">Status: closed · no rollback required</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proof-stats">
+  <div class="wrap">
+    <div class="stats">
+      <div class="rv">
+        <div class="lead-num"><span class="count" data-to="340">340</span></div>
+        <p class="lead-lbl">switches completed since 2014</p>
+      </div>
+      <div class="side-stats rv">
+        <div><div class="n"><span class="count" data-to="11">11</span> min</div><div class="l">average downtime</div></div>
+        <div><div class="n"><span class="count" data-to="98">98</span>%</div><div class="l">of clients still with us after year one</div></div>
+      </div>
+    </div>
+    <div class="sectors rv">
+      <span class="cap">Past clients include</span>
+      <span class="sector"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 3v18M5 7h14M7 7l-3 7h6zM17 7l-3 7h6z"/></svg>Law firms</span>
+      <span class="sector"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg>Clinics</span>
+      <span class="sector"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>Architects</span>
+      <span class="sector"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="2" y="7" width="13" height="10"/><path d="M15 10h4l3 3v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>Logistics</span>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap proc">
+    <div class="proc-img rv"><img src="img/it-provider.section.engineer-onsite.jpg" alt="A Northgate IT engineer working hands-on at a client's desk"></div>
+    <div>
+      <h2 class="rv">Three steps. One quiet weekend.</h2>
+      <div class="step rv"><span class="num">1</span><div><h3>30-min call and audit</h3><div class="when">Week 1</div><p>We map your users, devices, licences and notice dates.</p></div></div>
+      <div class="step rv"><span class="num">2</span><div><h3>Handover and documentation</h3><div class="when">Weeks 2–3</div><p>Captured from the old provider. We do the chasing, not you.</p></div></div>
+      <div class="step rv"><span class="num">3</span><div><h3>Weekend go-live</h3><div class="when">Go-live weekend</div><p>Cutover runs Friday to Sunday, with on-site Monday support.</p></div></div>
+      <a class="btn" href="#close">Book your free switch plan</a>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <div class="wrap">
+    <figure style="margin:0" class="rv">
+      <blockquote class="bigq" style="margin:0">We closed Friday on the old provider and opened Monday on Northgate. Nobody noticed except me.”</blockquote>
+      <figcaption class="attr"><b>Helen Marsh</b>Practice Manager, Brookfield Dental · 42 staff · switched to Northgate IT</figcaption>
+    </figure>
+    <div class="smallq">
+      <figure class="rv"><blockquote>“Moved 118 users and 3 sites with zero lost email.”</blockquote><figcaption>Raj Patel · COO, Kestrel Freight</figcaption></figure>
+      <figure class="rv"><blockquote>“They got our admin passwords out of the old MSP in 4 days.”</blockquote><figcaption>Dana Okafor · Partner, Okafor &amp; Lowe Law</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="close">
+  <div class="wrap close-grid">
+    <div class="rv">
+      <h2>Your next IT provider should be your last switch.</h2>
+      <p class="lede">Tell us a little about your setup. We'll come back with a dated, step-by-step plan for your switch.</p>
+    </div>
+    <form onsubmit="event.preventDefault();this.querySelector('.rr').textContent='Thanks. A Northgate IT engineer will reply within 1 business day.';">
+      <label>Name<input type="text" name="name" autocomplete="name" required></label>
+      <label>Work email<input type="email" name="email" autocomplete="email" required></label>
+      <div class="two">
+        <label>Company size
+          <select name="size" required><option value="">Select</option><option>20–50</option><option>51–100</option><option>101–200</option><option>200+</option></select></label>
+        <label>Current provider end date<input type="date" name="enddate"></label>
+      </div>
+      <button class="btn" type="submit">Book your free switch plan</button>
+      <p class="rr">Free plan, no obligation, and a reply within 1 business day.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2025 Northgate IT. All rights reserved.</span><span>Managed IT for 20–200 person businesses</span></div>
+</footer>
+
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els=[].slice.call(document.querySelectorAll('.rv'));
+  if(!reduce && 'IntersectionObserver' in window){
+    els.forEach(function(e){var r=e.getBoundingClientRect();if(r.top>window.innerHeight)e.classList.add('rv-init');});
+    var io=new IntersectionObserver(function(en){
+      en.forEach(function(x){if(x.isIntersecting){var e=x.target,sib=[].slice.call(e.parentNode.querySelectorAll(':scope > .rv')),i=Math.max(0,sib.indexOf(e));
+        e.style.transitionDelay=(i*0.09)+'s';e.classList.add('rv-on');e.classList.remove('rv-init');io.unobserve(e);}});
+    },{threshold:.12});
+    els.forEach(function(e){io.observe(e)});
+    setTimeout(function(){els.forEach(function(e){e.classList.remove('rv-init')})},2500);
+  }
+  var counts=document.querySelectorAll('.count');
+  if(!reduce && 'IntersectionObserver' in window){
+    var co=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){
+      var el=x.target,to=+el.dataset.to,t0=null;
+      function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/1200,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);}
+      requestAnimationFrame(step);co.unobserve(el);}})},{threshold:.5});
+    counts.forEach(function(c){co.observe(c)});
+  }
+})();
+</script>
+</body>
+</html>
