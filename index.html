@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Which page is better?</title>
+<title>A or B?</title>
 <style>
   :root {
     --bg:#f3f2ee; --panel:#ffffff; --ink:#15171a; --muted:#666c74; --line:#dedcd5; --soft:#ebe9e3;
-    --accent:#2b59c3; --accent-ink:#ffffff; --chip:#eef1f6; --chip-ink:#2a3550; --good:#1e7f4f;
-    --deleted:#c0392b; --published:#1e7f4f; --unpublished:#a8690a;
+    --accent:#2b59c3; --accent-ink:#ffffff; --fill:#dbe5fb; --fill-mine:#b9cdf8; --chip:#eef1f6; --chip-ink:#2a3550;
+    --deleted:#c0392b; --published:#1e7f4f; --unpublished:#a8690a; --win:#1e7f4f;
   }
   @media (prefers-color-scheme: dark) {
     :root { --bg:#121315; --panel:#1b1d20; --ink:#eceef0; --muted:#9aa0a8; --line:#2b2e33; --soft:#202327;
-      --accent:#8fb0ff; --accent-ink:#0f1420; --chip:#232830; --chip-ink:#c9d4ea; --good:#5fd39a;
-      --deleted:#ff8a7a; --published:#5fd39a; --unpublished:#f0b455; }
+      --accent:#8fb0ff; --accent-ink:#0f1420; --fill:#26324d; --fill-mine:#34487a; --chip:#232830; --chip-ink:#c9d4ea;
+      --deleted:#ff8a7a; --published:#5fd39a; --unpublished:#f0b455; --win:#5fd39a; }
   }
   * { box-sizing: border-box; }
   html, body { height: 100%; margin: 0; }
@@ -25,141 +25,171 @@
   [hidden] { display: none !important; }
 
   .top { background: var(--panel); border-bottom: 1px solid var(--line); }
-  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 10px 20px; }
-  .title { font-weight: 700; font-size: 15px; }
-  .step { color: var(--muted); font-weight: 600; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 20px; }
+  .title { font-weight: 800; font-size: 16px; }
+  .dots { display: flex; gap: 5px; }
+  .dots i { width: 22px; height: 6px; border-radius: 3px; background: var(--soft); }
+  .dots i.done { background: var(--accent); } .dots i.now { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .score { color: var(--muted); font-weight: 600; }
   .spacer { flex: 1; }
   .seg { display: inline-flex; background: var(--soft); border-radius: 8px; padding: 3px; gap: 2px; }
   .seg button { border: 0; background: transparent; border-radius: 6px; padding: 5px 12px; color: var(--muted); font-weight: 600; }
   .seg button[aria-pressed="true"] { background: var(--panel); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
-  .progress { height: 3px; background: var(--soft); }
-  .progress i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .25s ease; }
 
   .brief { padding: 12px 20px; border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
   .k { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: flex; gap: 10px; align-items: center; }
   .outcome { font-weight: 700; letter-spacing: 0; text-transform: none; font-size: 12px; }
   .outcome::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: currentColor; margin-right: 5px; vertical-align: 1px; }
   .outcome.deleted { color: var(--deleted); } .outcome.published { color: var(--published); } .outcome.left-unpublished { color: var(--unpublished); }
-  blockquote { margin: 0; padding: 2px 0 2px 14px; border-left: 3px solid var(--accent); font-size: 16px; line-height: 1.5; max-width: 110ch; white-space: pre-line; max-height: 4.6em; overflow: hidden; }
+  blockquote { margin: 0; padding: 2px 0 2px 14px; border-left: 3px solid var(--accent); font-size: 16px; line-height: 1.5; max-width: 110ch; white-space: pre-line; max-height: 3.1em; overflow: hidden; }
   blockquote.open { max-height: none; }
   .more { justify-self: start; border: 0; background: none; padding: 0; color: var(--accent); font-size: 13px; }
 
   main { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 12px; }
-  .pane { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; }
-  .pane.picked { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
-  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px 14px; border-bottom: 1px solid var(--line); }
-  .name { font-weight: 800; font-size: 18px; }
+  .pane { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; }
+  .pane.mine { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
   .chip { background: var(--chip); color: var(--chip-ink); border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 600; white-space: nowrap; }
   .head a { margin-left: auto; color: var(--muted); font-size: 13px; text-decoration: none; white-space: nowrap; }
   .head a:hover { color: var(--ink); text-decoration: underline; }
   .stage { flex: 1; min-height: 0; position: relative; overflow: hidden; background: var(--soft); }
   iframe { position: absolute; top: 0; left: 0; border: 0; background: #fff; transform-origin: 0 0; }
 
-  .ask { background: var(--panel); border-top: 1px solid var(--line); padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; }
-  .ask .q { font-weight: 700; font-size: 16px; margin-right: 6px; }
-  .choice { border: 1.5px solid var(--line); background: var(--panel); border-radius: 10px; padding: 10px 22px; font-weight: 700; font-size: 15px; min-width: 132px; }
-  .choice:hover { border-color: var(--accent); }
-  .choice[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-  .choice kbd { font: inherit; font-weight: 600; opacity: .55; margin-left: 8px; font-size: 12px; }
-  .nav { border: 0; background: none; color: var(--muted); padding: 8px 6px; font-weight: 600; }
-  .nav:hover { color: var(--ink); }
-  .nav:disabled { opacity: .35; cursor: default; }
+  /* The pick button turns into the poll bar once you have voted. */
+  .pick { position: relative; overflow: hidden; margin: 10px 12px 12px; border: 1.5px solid var(--accent); background: var(--panel); color: var(--accent); border-radius: 999px; padding: 11px 18px; font-weight: 800; font-size: 16px; display: flex; align-items: center; gap: 10px; text-align: left; }
+  .pick:hover:not(:disabled) { background: var(--accent); color: var(--accent-ink); }
+  .pick kbd { font: inherit; font-size: 12px; font-weight: 600; opacity: .6; margin-left: auto; }
+  .pick .fill { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--fill); transition: width .6s cubic-bezier(.2,.7,.2,1); }
+  .pick .txt, .pick .pct, .pick kbd, .pick .tick { position: relative; }
+  .pick .pct { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .pick .tick { display: none; }
+  .pick.voted { cursor: default; border-color: var(--line); color: var(--ink); border-radius: 10px; }
+  .pick.voted kbd { display: none; }
+  .pick.voted.mine .fill { background: var(--fill-mine); }
+  .pick.voted.mine .tick { display: inline; }
+  .pick.voted.lead .txt { font-weight: 900; }
 
-  .end { flex: 1; overflow: auto; padding: 32px 20px 48px; }
-  .card { max-width: 720px; margin: 0 auto; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 28px; display: grid; gap: 18px; }
-  .card h1 { margin: 0; font-size: 26px; letter-spacing: -0.01em; }
+  .status { background: var(--panel); border-top: 1px solid var(--line); padding: 10px 20px; display: flex; align-items: center; gap: 14px; min-height: 52px; }
+  .status .msg { flex: 1; text-align: center; font-weight: 600; }
+  .status .msg b { color: var(--win); }
+  .nav { border: 0; background: none; color: var(--muted); padding: 8px 6px; font-weight: 600; }
+  .nav:hover { color: var(--ink); } .nav:disabled { opacity: .35; cursor: default; }
+  .go { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 999px; padding: 9px 20px; font-weight: 700; }
+
+  .end { flex: 1; overflow: auto; padding: 28px 20px 48px; }
+  .card { max-width: 760px; margin: 0 auto; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 28px; display: grid; gap: 18px; }
+  .card h1 { margin: 0; font-size: 28px; letter-spacing: -0.015em; }
   .card p { margin: 0; color: var(--muted); }
+  .big { display: flex; flex-wrap: wrap; gap: 10px; }
+  .big div { flex: 1; min-width: 150px; background: var(--soft); border-radius: 12px; padding: 14px 16px; }
+  .big b { display: block; font-size: 30px; letter-spacing: -0.02em; }
   .field { display: grid; gap: 6px; }
   .field label { font-weight: 700; }
   .field input { padding: 11px 12px; border: 1.5px solid var(--line); border-radius: 9px; background: var(--bg); font-size: 16px; }
-  .tally { display: flex; flex-wrap: wrap; gap: 10px; }
-  .tally div { flex: 1; min-width: 120px; background: var(--soft); border-radius: 10px; padding: 12px 14px; }
-  .tally b { display: block; font-size: 26px; }
-  table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); }
-  th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  .res { display: grid; gap: 8px; }
+  .res .poll { display: grid; grid-template-columns: 52px minmax(0, 1fr) 52px; gap: 8px; align-items: center; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .res .poll span:last-child { text-align: right; }
+  .res .r { display: grid; grid-template-columns: minmax(0, 1fr) 280px 64px; gap: 10px; align-items: center; font-size: 14px; }
+  .res .track { height: 22px; border-radius: 6px; background: var(--soft); overflow: hidden; position: relative; }
+  .res .track i { position: absolute; inset: 0 auto 0 0; background: var(--accent); }
+  .res .you { font-weight: 700; text-align: right; }
   .actions { display: flex; flex-wrap: wrap; gap: 10px; }
   .primary { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 10px; padding: 11px 20px; font-weight: 700; }
   .ghost { background: none; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 18px; font-weight: 600; }
   .small { font-size: 12px; color: var(--muted); }
-  .foot { padding: 0 20px 8px; color: var(--muted); font-size: 12px; background: var(--panel); }
   @media (max-width: 760px) {
     body { height: auto; min-height: 100%; }
-    main { grid-template-columns: 1fr; grid-auto-rows: 78vh; }
-    .ask { position: sticky; bottom: 0; }
+    main { grid-template-columns: 1fr; grid-auto-rows: 80vh; }
+    .status { position: sticky; bottom: 0; }
     .sync { display: none; }
+    .res .r { grid-template-columns: 1fr; gap: 4px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+    .res .you { text-align: left; }
   }
+  @media (prefers-reduced-motion: reduce) { .pick .fill { transition: none; } }
 </style>
 </head>
 <body>
 <div class="top">
   <div class="bar">
-    <span class="title">Which page is better?</span>
-    <span class="step" id="step"></span>
+    <span class="title">A or B?</span>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <span class="score" id="score"></span>
     <div class="spacer"></div>
     <div class="seg" role="group" aria-label="Screen size">
       <button data-w="1440" aria-pressed="true">Desktop</button><button data-w="390" aria-pressed="false">Phone</button></div>
     <div class="seg sync"><button id="sync" aria-pressed="true" title="Scroll both pages together">Scroll together</button></div>
   </div>
-  <div class="progress"><i id="bar"></i></div>
 </div>
 
 <div id="compare" style="display:contents">
   <div class="brief">
-    <span class="k">Prompt <span class="outcome" id="outcome" hidden></span></span>
+    <span class="k"><span id="count"></span> <span class="outcome" id="outcome" hidden></span></span>
     <blockquote id="prompt"></blockquote>
     <button class="more" id="more" hidden>Show full prompt</button>
   </div>
   <main id="panes"></main>
-  <div class="ask">
+  <div class="status">
     <button class="nav" id="back">← Back</button>
-    <span class="q">Which page is better?</span>
-    <button class="choice" data-v="A">A <kbd>1</kbd></button>
-    <button class="choice" data-v="Same">About the same <kbd>2</kbd></button>
-    <button class="choice" data-v="B">B <kbd>3</kbd></button>
+    <div class="msg" id="msg" aria-live="polite"></div>
+    <button class="go" id="next" hidden>Next →</button>
     <button class="nav" id="skip">Skip →</button>
   </div>
-  <div class="foot" id="foot"></div>
 </div>
 
 <div class="end" id="end" hidden>
   <div class="card">
-    <h1>That's all of them. Thank you.</h1>
+    <h1 id="headline"></h1>
+    <div class="big" id="big"></div>
+    <p id="reveal"></p>
     <div class="field">
       <label for="who">Your name</label>
-      <input id="who" autocomplete="name" placeholder="So we know whose answers these are">
+      <input id="who" autocomplete="name" placeholder="Add it so your answers can be told apart">
     </div>
-    <div class="tally" id="tally"></div>
-    <p id="reveal"></p>
-    <table><thead><tr><th>Page</th><th>What happened to it</th><th>Your pick</th></tr></thead><tbody id="rows"></tbody></table>
+    <div class="res" id="res"></div>
     <div class="actions">
       <button class="primary" id="csv">Download my answers (CSV)</button>
       <button class="ghost" id="copy">Copy as text</button>
-      <button class="ghost" id="review">Change an answer</button>
-      <button class="ghost" id="reset">Start over</button>
+      <button class="ghost" id="review">Look again</button>
     </div>
-    <p class="small">Your answers are kept only in this browser. Nothing is sent anywhere, so download the file or copy the text and send it on.</p>
+    <p class="small" id="foot"></p>
   </div>
 </div>
 
 <script>
 (async function () {
   const cfg = await (await fetch("pairs.json")).json();
-  const pairs = cfg.pairs, sides = cfg.sides, KEY = "page-compare-votes-v2";
+  const pairs = cfg.pairs, sides = cfg.sides, KEY = "page-poll-" + cfg.poll;
+  const API = "https://abacus.jasoncameron.dev";
   const $ = (id) => document.getElementById(id);
   const main = $("panes"), promptEl = $("prompt"), more = $("more");
-  $("foot").textContent = cfg.footnote || "";
   let store = { name: "", votes: {} };
   try { store = Object.assign(store, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
-  let width = 1440, sync = true, current = 0, driver = null;
-  const frames = {};
+  let width = 1440, sync = true, current = 0, driver = null, timer = null;
+  const frames = {}, counts = {};
 
+  // Shared tallies: one anonymous counter per page and choice. No names are sent.
+  const key = (id, k) => cfg.poll + "/" + id + "-" + k;
+  async function read(id) {
+    const out = {};
+    await Promise.all(sides.map(async (s) => {
+      try { const r = await fetch(API + "/get/" + key(id, s.key)); out[s.key] = r.ok ? (await r.json()).value || 0 : 0; } catch (e) { out[s.key] = null; }
+    }));
+    return out;
+  }
+  async function cast(id, k) {
+    try { const r = await fetch(API + "/hit/" + key(id, k)); if (r.ok) return (await r.json()).value; } catch (e) {}
+    return null;
+  }
+
+  $("dots").innerHTML = pairs.map(() => "<i></i>").join("");
   for (const s of sides) {
     const sec = document.createElement("section"); sec.className = "pane";
-    sec.innerHTML = '<div class="head"><span class="name"></span><span class="chip" data-k="time" hidden></span><span class="chip" data-k="cost" hidden></span><a target="_blank" rel="noopener">Open full page ↗</a></div><div class="stage"><iframe></iframe></div>';
-    sec.querySelector(".name").textContent = s.label;
+    sec.innerHTML = '<div class="head"><span class="chip" data-k="time" hidden></span><span class="chip" data-k="cost" hidden></span><a target="_blank" rel="noopener">Open full page ↗</a></div><div class="stage"><iframe></iframe></div>' +
+      '<button class="pick"><span class="fill"></span><span class="txt"></span><span class="tick">✓</span><span class="pct"></span><kbd></kbd></button>';
     main.appendChild(sec); frames[s.key] = sec;
+    sec.querySelector(".pick kbd").textContent = "press " + s.label;
+    sec.querySelector(".pick").addEventListener("click", () => vote(s.key));
     const f = sec.querySelector("iframe"); f.title = "Page " + s.label;
     sec.addEventListener("pointerenter", () => { driver = s.key; });
     sec.addEventListener("touchstart", () => { driver = s.key; }, { passive: true });
@@ -189,17 +219,45 @@
       f.style.transform = "scale(" + scale + ")"; f.style.left = Math.max(0, (sw - width * scale) / 2) + "px";
     }
   }
-  function mark() {
-    const v = store.votes[pairs[current].id] && store.votes[pairs[current].id].choice;
-    document.querySelectorAll(".choice").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === v)));
-    for (const s of sides) frames[s.key].classList.toggle("picked", v === s.label);
-    const done = pairs.filter((p) => store.votes[p.id]).length;
-    $("bar").style.width = (100 * done / pairs.length) + "%";
+  const mine = (p) => store.votes[p.id] && store.votes[p.id].choice;
+  function withCrowd(p) {
+    const c = counts[p.id], m = mine(p); if (!c || !m || c.a == null || c.b == null) return null;
+    const other = m === "a" ? "b" : "a"; return c[m] === c[other] ? null : c[m] > c[other];
+  }
+  function header() {
+    const done = pairs.filter(mine).length, agree = pairs.filter((p) => withCrowd(p) === true).length;
+    [...$("dots").children].forEach((d, i) => { d.className = (mine(pairs[i]) ? "done" : "") + (i === current && $("end").hidden ? " now" : ""); });
+    $("score").textContent = done ? done + " of " + pairs.length + " answered" + (agree ? " · with the crowd on " + agree : "") : "Pick the page you'd rather publish";
+  }
+  function paint() {
+    const p = pairs[current], m = mine(p), c = counts[p.id];
+    const total = c && c.a != null && c.b != null ? c.a + c.b : null;
+    for (const s of sides) {
+      const el = frames[s.key], b = el.querySelector(".pick");
+      el.classList.toggle("mine", m === s.key);
+      b.classList.toggle("voted", Boolean(m)); b.classList.toggle("mine", m === s.key); b.disabled = Boolean(m);
+      if (!m) { b.querySelector(".txt").textContent = "Pick " + s.label; b.querySelector(".pct").textContent = ""; b.querySelector(".fill").style.width = "0"; b.classList.remove("lead"); continue; }
+      const pct = total ? Math.round(100 * c[s.key] / total) : null;
+      b.querySelector(".txt").textContent = s.label;
+      b.querySelector(".pct").textContent = pct == null ? (m === s.key ? "your pick" : "") : pct + "%";
+      b.classList.toggle("lead", total != null && c[s.key] >= c[s.key === "a" ? "b" : "a"]);
+      requestAnimationFrame(() => { b.querySelector(".fill").style.width = (pct == null ? (m === s.key ? 100 : 0) : pct) + "%"; });
+    }
+    const msg = $("msg");
+    if (!m) msg.textContent = "";
+    else if (total == null) msg.textContent = "Saved. Couldn't reach the shared tally just now.";
+    else {
+      const w = withCrowd(p), votes = total + (total === 1 ? " vote" : " votes");
+      msg.innerHTML = total === 1 ? "You're the first to vote on this one." : w === null ? "It's a tie · " + votes : w ? "<b>With the crowd</b> · " + votes : "Against the crowd · " + votes;
+    }
+    $("next").hidden = !m; $("skip").hidden = Boolean(m);
+    $("next").textContent = current + 1 < pairs.length ? "Next →" : "See results →";
+    header();
   }
   function show(i) {
-    current = i; const p = pairs[i];
+    clearTimeout(timer); current = i; const p = pairs[i];
     $("end").hidden = true; $("compare").style.display = "contents";
-    $("step").textContent = (i + 1) + " of " + pairs.length + " · " + p.name;
+    $("count").textContent = (i + 1) + " of " + pairs.length + " · " + p.name;
     for (const s of sides) {
       const el = frames[s.key], src = "pages/" + p.id + "." + s.key + ".html";
       el.querySelector("iframe").src = src; el.querySelector("a").href = src;
@@ -212,62 +270,79 @@
     more.hidden = promptEl.scrollHeight <= promptEl.clientHeight + 2; more.textContent = "Show full prompt";
     $("back").disabled = i === 0;
     try { history.replaceState(null, "", "#" + p.id); } catch (e) {}
-    mark(); fit();
+    paint(); fit();
+    if (mine(p) && !counts[p.id]) read(p.id).then((c) => { counts[p.id] = c; if (current === i) paint(); });
   }
-  function next() { if (current + 1 < pairs.length) show(current + 1); else finish(); }
-  function vote(v) {
-    store.votes[pairs[current].id] = { choice: v, at: new Date().toISOString() }; save(); mark();
-    setTimeout(next, 350);
+  const next = () => (current + 1 < pairs.length ? show(current + 1) : finish());
+  async function vote(k) {
+    const p = pairs[current]; if (mine(p)) return;
+    store.votes[p.id] = { choice: k, at: new Date().toISOString() }; save(); paint();
+    const [hit, c] = await Promise.all([cast(p.id, k), read(p.id)]);
+    if (hit != null && c[k] != null) c[k] = Math.max(c[k], hit);
+    counts[p.id] = c; if (pairs[current] === p) paint();
   }
-  function finish() {
-    $("compare").style.display = "none"; $("end").hidden = false;
-    $("step").textContent = "Done"; $("bar").style.width = "100%"; $("who").value = store.name || "";
-    const n = { A: 0, B: 0, Same: 0, None: 0 };
-    $("rows").innerHTML = "";
-    for (const p of pairs) {
-      const v = store.votes[p.id] ? store.votes[p.id].choice : "None"; n[v]++;
-      const tr = document.createElement("tr");
-      for (const t of [p.name, p.outcome || "", v === "None" ? "Skipped" : v === "Same" ? "About the same" : v]) { const td = document.createElement("td"); td.textContent = t; tr.appendChild(td); }
-      $("rows").appendChild(tr);
-    }
-    $("tally").innerHTML = "";
-    for (const [k, label] of [["A", "A"], ["B", "B"], ["Same", "About the same"], ["None", "Skipped"]]) {
-      if (k === "None" && !n.None) continue;
-      const d = document.createElement("div"); const b = document.createElement("b"); b.textContent = n[k]; d.appendChild(b); d.appendChild(document.createTextNode(label)); $("tally").appendChild(d);
-    }
-    $("reveal").textContent = cfg.reveal ? "A was: " + cfg.reveal.a + ". B was: " + cfg.reveal.b + "." : "";
+  async function finish() {
+    clearTimeout(timer); $("compare").style.display = "none"; $("end").hidden = false; $("who").value = store.name || "";
     try { history.replaceState(null, "", "#done"); } catch (e) {}
+    for (const p of pairs) if (!counts[p.id] || counts[p.id].a == null || counts[p.id].b == null) counts[p.id] = await read(p.id);
+    const n = { a: 0, b: 0 }; let agree = 0, judged = 0, ta = 0, tb = 0;
+    const res = $("res"); res.innerHTML = "";
+    for (const p of pairs) {
+      const m = mine(p), c = counts[p.id] || {}; if (m) n[m]++;
+      const w = withCrowd(p); if (w !== null) { judged++; if (w) agree++; }
+      const a = c.a || 0, b = c.b || 0, tot = a + b; ta += a; tb += b;
+      const row = document.createElement("div"); row.className = "r";
+      const name = document.createElement("span"); name.textContent = p.name;
+      const track = document.createElement("div"); track.className = "track";
+      const bar = document.createElement("i"); bar.style.width = (tot ? 100 * b / tot : 0) + "%";
+      const pb = tot ? Math.round(100 * b / tot) : 0;
+      const wrap = document.createElement("div"); wrap.className = "poll";
+      const la = document.createElement("span"); la.textContent = tot ? "A " + (100 - pb) + "%" : "A";
+      const lb = document.createElement("span"); lb.textContent = tot ? "B " + pb + "%" : "B";
+      bar.style.left = "auto"; bar.style.right = "0";
+      track.appendChild(bar); wrap.appendChild(la); wrap.appendChild(track); wrap.appendChild(lb);
+      const you = document.createElement("span"); you.className = "you"; you.textContent = m ? "You: " + m.toUpperCase() : "skipped";
+      row.appendChild(name); row.appendChild(wrap); row.appendChild(you); res.appendChild(row);
+    }
+    const lean = n.b > n.a ? "B" : n.a > n.b ? "A" : null;
+    $("headline").textContent = lean ? "You're a " + lean + " person." : "You're split down the middle.";
+    const big = $("big"); big.innerHTML = "";
+    const add = (v, t) => { const d = document.createElement("div"), b = document.createElement("b"); b.textContent = v; d.appendChild(b); d.appendChild(document.createTextNode(t)); big.appendChild(d); };
+    add(n.a + " – " + n.b, "your picks, A to B");
+    if (judged) add(agree + " of " + judged, "times you were with the crowd");
+    if (ta + tb) add(Math.round(100 * tb / (ta + tb)) + "%", "of all " + (ta + tb) + " votes went to B");
+    $("reveal").textContent = cfg.reveal ? "A was: " + cfg.reveal.a + ". B was: " + cfg.reveal.b + "." : "";
+    header();
   }
   const esc = (s) => '"' + String(s == null ? "" : s).replace(/"/g, '""') + '"';
   function csv() {
-    const head = ["name", "page_id", "page", "outcome", "choice", "answered_at", "a_seconds", "b_seconds", "a_cost_usd", "b_cost_usd", "prompt"];
+    const head = ["name", "page_id", "page", "outcome", "choice", "answered_at", "votes_a", "votes_b", "a_seconds", "b_seconds", "a_cost_usd", "b_cost_usd", "prompt"];
     const num = (x) => (String(x || "").match(/[\d.]+/) || [""])[0];
     const lines = [head.join(",")];
     for (const p of pairs) {
-      const v = store.votes[p.id] || {};
-      lines.push([store.name, p.id, p.name, p.outcome, v.choice || "", v.at || "", num(p.time && p.time.a), num(p.time && p.time.b), num(p.cost && p.cost.a), num(p.cost && p.cost.b), p.prompt].map(esc).join(","));
+      const v = store.votes[p.id] || {}, c = counts[p.id] || {};
+      lines.push([store.name, p.id, p.name, p.outcome, (v.choice || "").toUpperCase(), v.at || "", c.a == null ? "" : c.a, c.b == null ? "" : c.b, num(p.time && p.time.a), num(p.time && p.time.b), num(p.cost && p.cost.a), num(p.cost && p.cost.b), p.prompt].map(esc).join(","));
     }
     return lines.join("\r\n");
   }
   function onKey(e) {
-    if (!$("end").hidden || (e.target && e.target.closest && e.target.closest("input,textarea"))) return;
-    if (e.key === "1") vote("A"); else if (e.key === "2") vote("Same"); else if (e.key === "3") vote("B");
-    else if (e.key === "ArrowRight") next(); else if (e.key === "ArrowLeft" && current > 0) show(current - 1);
+    if (!$("end").hidden || (e.target && e.target.closest && e.target.closest("input,textarea")) || e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key.toLowerCase();
+    if (k === "a" || k === "1") vote("a"); else if (k === "b" || k === "2") vote("b");
+    else if (k === "arrowright" || k === "enter") next(); else if (k === "arrowleft" && current > 0) show(current - 1);
   }
-  document.querySelectorAll(".choice").forEach((b) => b.addEventListener("click", () => vote(b.dataset.v)));
   $("back").addEventListener("click", () => current > 0 && show(current - 1));
-  $("skip").addEventListener("click", next);
+  $("skip").addEventListener("click", next); $("next").addEventListener("click", next);
   $("who").addEventListener("input", (e) => { store.name = e.target.value.trim(); save(); });
   $("csv").addEventListener("click", () => {
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv()], { type: "text/csv" }));
-    a.download = "page-comparison-" + (store.name || "answers").toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".csv"; document.body.appendChild(a); a.click(); a.remove();
+    a.download = "page-poll-" + (store.name || "answers").toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".csv"; document.body.appendChild(a); a.click(); a.remove();
   });
   $("copy").addEventListener("click", async (e) => {
-    const text = (store.name || "Someone") + ": " + pairs.map((p) => p.name + " = " + ((store.votes[p.id] || {}).choice || "skipped")).join("; ");
+    const text = (store.name || "Someone") + ": " + pairs.map((p) => p.name + " = " + ((mine(p) || "skipped")).toUpperCase()).join("; ");
     try { await navigator.clipboard.writeText(text); e.currentTarget.textContent = "Copied"; } catch (err) { prompt("Copy this:", text); }
   });
   $("review").addEventListener("click", () => show(0));
-  $("reset").addEventListener("click", () => { if (confirm("Clear your answers and start again?")) { store = { name: "", votes: {} }; save(); show(0); } });
   more.addEventListener("click", () => { const o = promptEl.classList.toggle("open"); more.textContent = o ? "Show less" : "Show full prompt"; fit(); });
   document.querySelectorAll("button[data-w]").forEach((b) => b.addEventListener("click", () => {
     width = Number(b.dataset.w);
@@ -276,10 +351,10 @@
   $("sync").addEventListener("click", (e) => { sync = !sync; e.currentTarget.setAttribute("aria-pressed", String(sync)); });
   document.addEventListener("keydown", onKey);
   window.addEventListener("resize", fit);
+  $("foot").textContent = (cfg.footnote || "") + " Only anonymous counts are shared so everyone can see the tally; your name and your own picks stay in this browser until you download or copy them.";
   if (location.hash === "#done") finish();
   else {
-    const start = pairs.findIndex((p) => "#" + p.id === location.hash);
-    const firstOpen = pairs.findIndex((p) => !store.votes[p.id]);
+    const start = pairs.findIndex((p) => "#" + p.id === location.hash), firstOpen = pairs.findIndex((p) => !mine(p));
     show(start >= 0 ? start : firstOpen >= 0 ? firstOpen : 0);
   }
 })();

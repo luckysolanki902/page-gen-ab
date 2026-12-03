@@ -143,5 +143,6 @@
  "reveal": {
   "a": "Current prompts",
   "b": "Current prompts plus one idea carried through the page"
- }
+ },
+ "poll": "pgab-ec315d6020ad"
 }
