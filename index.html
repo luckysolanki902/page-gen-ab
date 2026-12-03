@@ -108,7 +108,7 @@
         }, { passive: true });
       } catch (e) {}
     });
-    const t = document.createElement("button"); t.textContent = s.key.toUpperCase(); t.title = s.label; t.setAttribute("aria-pressed", "true");
+    const t = document.createElement("button"); t.textContent = s.short || s.key.toUpperCase(); t.title = s.label; t.setAttribute("aria-pressed", "true");
     t.addEventListener("click", () => {
       if (shown.has(s.key)) { if (shown.size > 1) shown.delete(s.key); } else shown.add(s.key);
       t.setAttribute("aria-pressed", String(shown.has(s.key))); layout();

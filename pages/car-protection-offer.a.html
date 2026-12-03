@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Armor the Paint. Keep 5% — Plus a Free Windshield Coating &amp; 2-Week Checkup.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo%20Black:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=IBM%20Plex%20Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#0e1114;--secondary:#2b3138;--accent:#ff5a1f;--bg:#f2f0eb;--text:#15181b;--wrap:1240px;--gut:clamp(20px,5vw,64px)}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:hidden;max-width:100%;margin:0}
+body{font-family:"IBM Plex Sans",sans-serif;font-size:17px;line-height:1.6;color:var(--text);background:var(--bg)}
+h1,h2,h3,.disp{font-family:"Archivo Black",sans-serif;font-weight:400;margin:0;letter-spacing:-.02em;line-height:1.02}
+p{margin:0}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#14100e;font-weight:600;font-size:16px;border:0;border-radius:3px;padding:16px 24px;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s;min-height:52px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(255,90,31,.3)}
+.btn:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* header */
+.site-head{position:absolute;top:0;left:0;right:0;z-index:5}
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:18px;gap:24px}
+.brand{font-family:"Archivo Black";color:#fff;font-size:19px;letter-spacing:-.01em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{width:10px;height:10px;background:var(--accent);display:inline-block;transform:rotate(45deg)}
+.head-nav{display:flex;gap:28px}
+.head-nav a{color:rgba(255,255,255,.82);text-decoration:none;font-size:14px}
+.head-cta{color:#fff;font-size:14px;font-weight:600;text-decoration:none;border:1px solid rgba(255,255,255,.4);padding:9px 16px;border-radius:3px}
+@media(max-width:720px){.head-nav{display:none}}
+
+/* hero */
+#hero{position:relative;min-height:100vh;min-height:100svh;color:#fff;display:flex;align-items:flex-end;background:var(--primary);overflow:hidden}
+#hero .bg{position:absolute;inset:0}
+#hero .bg img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+#hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(14,17,20,.9) 0%,rgba(14,17,20,.72) 45%,rgba(14,17,20,.55) 100%),linear-gradient(0deg,rgba(14,17,20,.85),rgba(14,17,20,0) 55%)}
+.hero-in{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end;padding-top:120px;padding-bottom:clamp(48px,8vh,96px)}
+#hero h1{font-size:clamp(40px,6.4vw,92px);line-height:.96}
+#hero h1 span{display:block;color:#fff;opacity:.62}
+.hero-sub{margin-top:24px;font-size:clamp(17px,1.5vw,20px);max-width:52ch;color:rgba(255,255,255,.9)}
+.form-card{background:rgba(14,17,20,.86);border:1px solid rgba(255,255,255,.14);padding:28px;border-radius:4px}
+.form-card h2{font-size:20px;margin-bottom:6px}
+.form-card .fine{font-size:13px;color:rgba(255,255,255,.72);margin-top:12px}
+.form-card .lead{font-size:14px;color:rgba(255,255,255,.75);margin-bottom:18px}
+label{display:block;font-size:13px;font-weight:500;margin:0 0 6px;letter-spacing:.02em}
+input{width:100%;font:inherit;font-size:16px;padding:14px;border-radius:3px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;margin-bottom:14px}
+input::placeholder{color:rgba(255,255,255,.5)}
+form .btn{width:100%}
+.ok{display:none;font-weight:600;margin-top:12px;color:#fff}
+@media(max-width:880px){.hero-in{grid-template-columns:minmax(0,1fr);align-items:start}}
+
+/* offer */
+#offer{padding:clamp(80px,11vw,150px) 0}
+.offer-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,72px);align-items:center}
+.ticket{background:#fff;border-top:6px solid var(--accent);padding:clamp(28px,4vw,48px);position:relative;box-shadow:0 30px 60px -30px rgba(14,17,20,.25)}
+.ticket::before,.ticket::after{content:"";position:absolute;top:calc(100% - 92px);width:28px;height:28px;border-radius:50%;background:var(--bg)}
+.ticket::before{left:-14px}.ticket::after{right:-14px}
+.ticket h2{font-size:clamp(28px,3.4vw,44px)}
+.ticket .kick{font-size:14px;color:var(--secondary);margin:10px 0 28px}
+.line{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:18px 0;border-bottom:1px solid #dcd8cf}
+.line .n{font-family:"Archivo Black";font-size:13px;color:var(--secondary)}
+.line strong{font-weight:600;font-size:17px}
+.line .v{font-family:"Archivo Black";font-size:15px;white-space:nowrap}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding-top:26px;margin-top:22px;border-top:2px dashed #c9c4b8;gap:12px;flex-wrap:wrap}
+.total span{font-size:14px;text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+.total b{font-family:"Archivo Black";font-weight:400;font-size:clamp(32px,4vw,52px)}
+.offer-img{aspect-ratio:4/3;overflow:hidden}
+.offer-img img{width:100%;height:100%;object-fit:cover}
+.cap{font-size:13px;color:var(--secondary);margin-top:12px}
+@media(max-width:880px){.offer-grid{grid-template-columns:minmax(0,1fr)}.line{grid-template-columns:minmax(0,1fr) auto}.line .n{display:none}}
+
+/* value */
+#value{background:var(--secondary);color:#fff;padding:clamp(80px,11vw,150px) 0}
+.v-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;margin-bottom:clamp(48px,7vw,96px)}
+.v-head h2{grid-column:1/9;font-size:clamp(34px,4.6vw,64px)}
+.v-head p{grid-column:9/13;align-self:end;color:rgba(255,255,255,.78)}
+.v-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(24px,3vw,40px) 24px}
+.v{border-top:1px solid rgba(255,255,255,.22);padding-top:22px}
+.v .num{font-family:"Archivo Black";font-size:clamp(48px,6vw,88px);line-height:1;color:rgba(255,255,255,.18);display:block;margin-bottom:14px}
+.v h3{font-size:clamp(21px,2vw,28px);margin-bottom:10px}
+.v p{color:rgba(255,255,255,.78);max-width:46ch}
+.v1{grid-column:1/8}.v2{grid-column:9/13;margin-top:80px}.v3{grid-column:2/7}.v4{grid-column:7/13;margin-top:40px}
+.v1 .num{font-size:clamp(80px,11vw,160px);color:var(--bg);opacity:.9}
+.v1 h3{font-size:clamp(28px,3vw,40px)}
+@media(max-width:880px){.v-head h2,.v-head p,.v1,.v2,.v3,.v4{grid-column:1/-1;margin-top:0}}
+
+/* proof */
+#proof{background:var(--primary);color:#fff;padding:clamp(80px,11vw,150px) 0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.2);border-bottom:1px solid rgba(255,255,255,.2)}
+.stat{padding:28px 20px 28px 0}
+.stat+.stat{padding-left:24px;border-left:1px solid rgba(255,255,255,.2)}
+.stat b{font-family:"Archivo Black";font-weight:400;font-size:clamp(32px,4vw,56px);display:block;line-height:1.1}
+.stat span{font-size:14px;color:rgba(255,255,255,.72)}
+.big-q{margin:clamp(72px,10vw,140px) 0 clamp(64px,8vw,110px)}
+.big-q blockquote{margin:0;font-family:"Archivo Black";font-size:clamp(34px,5.6vw,84px);line-height:1.02;letter-spacing:-.03em}
+.big-q blockquote::before{content:"“";color:var(--accent);display:block;font-size:1.4em;line-height:.6;margin-bottom:.2em}
+.big-q cite{display:block;margin-top:28px;font-style:normal;font-size:14px;color:rgba(255,255,255,.75)}
+.big-q cite b{color:#fff;font-weight:600}
+.p-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:center}
+.p-img{aspect-ratio:3/4;overflow:hidden}
+.p-img img{width:100%;height:100%;object-fit:cover}
+.small-q{padding:28px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+.small-q p{font-size:clamp(19px,1.8vw,24px);line-height:1.45}
+.small-q cite{display:block;font-style:normal;font-size:13px;color:rgba(255,255,255,.7);margin-top:12px}
+.stars{display:flex;gap:3px;margin-bottom:12px}
+.stars svg{width:16px;height:16px;fill:#fff}
+.mid-cta{margin-top:36px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.mid-cta span{font-size:14px;color:rgba(255,255,255,.72)}
+@media(max-width:880px){.p-grid{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:minmax(0,1fr)}.stat+.stat{padding-left:0;border-left:0;border-top:1px solid rgba(255,255,255,.2)}}
+
+/* close */
+#close{background:var(--secondary);color:#fff;padding:clamp(90px,12vw,160px) 0 0}
+.c-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+#close h2{font-size:clamp(36px,5vw,72px)}
+#close .c-sub{margin-top:20px;color:rgba(255,255,255,.82);max-width:46ch}
+#close .form-card{background:var(--primary)}
+.risk{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-top:14px;color:rgba(255,255,255,.8)}
+.risk svg{flex:none;width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;margin-top:2px}
+footer{margin-top:clamp(80px,10vw,130px);border-top:1px solid rgba(255,255,255,.16)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:26px;font-size:13px;color:rgba(255,255,255,.7)}
+footer a{color:#fff}
+@media(max-width:880px){.c-grid{grid-template-columns:minmax(0,1fr)}}
+
+.rv-init{opacity:0;transform:translateY(32px)}
+.rv-in{opacity:1;transform:none;transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1)}
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){#hero h1,.hero-sub{animation:up .8s cubic-bezier(.2,.7,.2,1) both}.hero-sub{animation-delay:.12s}}
+@media(prefers-reduced-motion:reduce){.rv-init{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#hero"><i></i>Clearline PPF</a>
+    <nav class="head-nav" aria-label="Page">
+      <a href="#offer">The offer</a><a href="#value">Why film</a><a href="#proof">Reviews</a>
+    </nav>
+    <a class="head-cta" href="#close">Claim 5%</a>
+  </div>
+</header>
+
+<main>
+<section id="hero">
+  <div class="bg"><img src="img/car-protection-offer.a.hero.jpg" alt="Installer squeegeeing clear paint protection film across a glossy black car hood under raking studio light"></div>
+  <div class="wrap hero-in">
+    <div>
+      <h1>Stop the Next Rock Chip. <span>Save 5% on Any PPF Package.</span></h1>
+      <p class="hero-sub">One highway pebble costs $400+ to repaint — film costs less and lasts 10 years.</p>
+    </div>
+    <div class="form-card">
+      <h2>Get your code</h2>
+      <p class="lead">5% off, plus a free windshield coating and 2-week checkup.</p>
+      <form class="lead-form" novalidate>
+        <label for="n1">Name</label><input id="n1" name="name" autocomplete="name" placeholder="First name" required>
+        <label for="e1">Email</label><input id="e1" name="email" type="email" autocomplete="email" placeholder="you@email.com" required>
+        <button class="btn" type="submit">Claim My 5% + Free Coating</button>
+        <p class="ok" role="status">Check your inbox — your code is on its way.</p>
+        <p class="fine">No spam. One email with your code. Unsubscribe anytime.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="offer">
+  <div class="wrap offer-grid">
+    <div class="ticket rv">
+      <h2>What your email gets you</h2>
+      <p class="kick">Three things, written on one code. Use it on any package.</p>
+      <div class="line"><span class="n">A</span><strong>5% off any PPF package</strong><span class="v">≈$90–$350</span></div>
+      <div class="line"><span class="n">B</span><strong>Complimentary windshield ceramic coating</strong><span class="v">$149</span></div>
+      <div class="line"><span class="n">C</span><strong>Complimentary two-week post-install checkup &amp; edge inspection</strong><span class="v">$75</span></div>
+      <div class="total"><span>Total value</span><b>up to $574</b></div>
+    </div>
+    <figure class="rv" style="margin:0">
+      <div class="offer-img"><img src="img/car-protection-offer.a.windshield-coating.jpg" alt="Rain beading into tight droplets on a ceramic-coated windshield"></div>
+      <figcaption class="cap">Ceramic-coated glass at 40 mph: water sheets off before the wipers move.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="value">
+  <div class="wrap">
+    <div class="v-head">
+      <h2 class="rv">Film that does its job and gets out of the way.</h2>
+      <p class="rv">Four reasons owners stop worrying about the left lane behind a gravel truck.</p>
+    </div>
+    <div class="v-grid">
+      <div class="v v1 rv"><span class="num">01</span><h3>Self-healing 8-mil film</h3><p>Swirl marks and light scuffs close up on their own with sun heat. Park it in the driveway; the film resets.</p></div>
+      <div class="v v2 rv"><span class="num">02</span><h3>10-year warranty</h3><p>Manufacturer-backed against yellowing and peeling.</p></div>
+      <div class="v v3 rv"><span class="num">03</span><h3>No blades on your paint</h3><p>Computer-cut patterns for your exact model. Nothing gets trimmed on the panel.</p></div>
+      <div class="v v4 rv"><span class="num">04</span><h3>In and out in 1–3 days</h3><p>Loaner-friendly scheduling, so the car is gone only as long as the cure needs.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="proof">
+  <div class="wrap">
+    <div class="stats rv">
+      <div class="stat"><b>4.9★</b><span>from 612 Google reviews</span></div>
+      <div class="stat"><b><span class="count" data-to="3100">3,100</span>+</b><span>cars filmed</span></div>
+      <div class="stat"><b>0</b><span>warranty claims denied</span></div>
+    </div>
+    <figure class="big-q rv" style="margin-inline:0">
+      <blockquote>Took 40 chips' worth of gravel on I-70 my first month. Peeled back nothing — paint is perfect.</blockquote>
+      <cite><b>Daniel R.</b> · Tesla Model Y owner</cite>
+    </figure>
+    <div class="p-grid">
+      <div class="p-img rv"><img src="img/car-protection-offer.a.installer-at-work.jpg" alt="Clearline PPF installer aligning film along a fender edge by hand"></div>
+      <div>
+        <div class="small-q rv">
+          <div class="stars" aria-label="5 stars"><svg viewBox="0 0 20 20"><path d="M10 1l2.7 6 6.3.6-4.8 4.2 1.5 6.2L10 14.8 4.3 18l1.5-6.2L1 7.6l6.3-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.7 6 6.3.6-4.8 4.2 1.5 6.2L10 14.8 4.3 18l1.5-6.2L1 7.6l6.3-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.7 6 6.3.6-4.8 4.2 1.5 6.2L10 14.8 4.3 18l1.5-6.2L1 7.6l6.3-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.7 6 6.3.6-4.8 4.2 1.5 6.2L10 14.8 4.3 18l1.5-6.2L1 7.6l6.3-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.7 6 6.3.6-4.8 4.2 1.5 6.2L10 14.8 4.3 18l1.5-6.2L1 7.6l6.3-.6z"/></svg></div>
+          <p>I couldn't find an edge line on the hood, and I looked hard. The two-week checkup caught one lifted corner I'd never have noticed.</p>
+          <cite>Priya S. · Porsche Macan owner</cite>
+        </div>
+        <div class="small-q rv">
+          <div class="stars" aria-label="5 stars"><svg viewBox="0 0 20 20"><path d="M10 1l2.7 6 6.3.6-4.8 4.2 1.5 6.2L10 14.8 4.3 18l1.5-6.2L1 7.6l6.3-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.7 6 6.3.6-4.8 4.2 1.5 6.2L10 14.8 4.3 18l1.5-6.2L1 7.6l6.3-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.7 6 6.3.6-4.8 4.2 1.5 6.2L10 14.8 4.3 18l1.5-6.2L1 7.6l6.3-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.7 6 6.3.6-4.8 4.2 1.5 6.2L10 14.8 4.3 18l1.5-6.2L1 7.6l6.3-.6z"/></svg><svg viewBox="0 0 20 20"><path d="M10 1l2.7 6 6.3.6-4.8 4.2 1.5 6.2L10 14.8 4.3 18l1.5-6.2L1 7.6l6.3-.6z"/></svg></div>
+          <p>Trail dust, branches, gravel roads. Clearline PPF quoted it straight and the Bronco still looks like it left the lot yesterday.</p>
+          <cite>Marcus T. · Ford Bronco owner</cite>
+        </div>
+        <div class="mid-cta rv"><a class="btn" href="#close">Claim My 5% + Free Coating</a><span>Code arrives in one email.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="close">
+  <div class="wrap c-grid">
+    <div class="rv">
+      <h2>Film it before the highway does.</h2>
+      <p class="c-sub">Your code covers 5% off, a windshield ceramic coating, and a two-week edge inspection — up to $574 in value.</p>
+    </div>
+    <div class="form-card rv">
+      <form class="lead-form" novalidate>
+        <label for="n2">Name</label><input id="n2" name="name" autocomplete="name" placeholder="First name" required>
+        <label for="e2">Email</label><input id="e2" name="email" type="email" autocomplete="email" placeholder="you@email.com" required>
+        <button class="btn" type="submit">Claim My 5% + Free Coating</button>
+        <p class="ok" role="status">Check your inbox — your code is on its way.</p>
+        <p class="risk"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Code is valid on any package; no booking required to claim.</p>
+      </form>
+    </div>
+  </div>
+  <footer>
+    <div class="wrap">
+      <span>© <span id="yr">2025</span> Clearline PPF · 1480 Industrial Way, Bay 4, Denver, CO 80216</span>
+      <a href="#privacy">Privacy policy</a>
+    </div>
+  </footer>
+</section>
+</main>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+document.querySelectorAll('.lead-form').forEach(function(f){
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var em=f.querySelector('input[type=email]');
+    if(!em.value||!/^\S+@\S+\.\S+$/.test(em.value)){em.focus();em.style.borderColor='#ff5a1f';return;}
+    f.querySelector('.ok').style.display='block';
+    f.querySelector('button').textContent='Code sent ✓';
+  });
+});
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+  var els=[].slice.call(document.querySelectorAll('.rv'));
+  els.forEach(function(el){if(el.getBoundingClientRect().top>innerHeight)el.classList.add('rv-init');});
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){if(en.isIntersecting){
+      var sibs=[].slice.call(en.target.parentNode.children).filter(function(s){return s.classList.contains('rv')});
+      en.target.style.transitionDelay=(Math.max(0,sibs.indexOf(en.target))*90)+'ms';
+      en.target.classList.add('rv-in');en.target.classList.remove('rv-init');io.unobserve(en.target);
+      var c=en.target.querySelector('.count');if(c)count(c);
+    }});
+  },{threshold:.15});
+  els.forEach(function(el){io.observe(el)});
+  setTimeout(function(){els.forEach(function(el){el.classList.remove('rv-init');el.classList.add('rv-in')})},2500);
+  function count(c){var to=+c.dataset.to,t0=null;function s(t){t0=t0||t;var p=Math.min(1,(t-t0)/1200);c.textContent=Math.round(to*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(s)}requestAnimationFrame(s)}
+})();
+</script>
+</body>
+</html>

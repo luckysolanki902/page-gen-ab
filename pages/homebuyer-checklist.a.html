@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Your Free Austin Homebuyer Checklist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=Work%20Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#1f3a2e;--secondary:#c9b79c;--accent:#d9622b;--bg:#f6f1e7;--text:#1c1a17;--wrap:1240px;--gut:clamp(20px,5vw,64px)}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:hidden;max-width:100%;margin:0}
+body{background:var(--bg);color:var(--text);font-family:"Work Sans",sans-serif;font-size:18px;line-height:1.6}
+h1,h2,h3{font-family:Fraunces,serif;margin:0}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;border:0;border-radius:4px;padding:16px 26px;font:600 16px "Work Sans",sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:#c2531f}
+header{position:absolute;top:0;left:0;right:0;z-index:10;color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:18px;gap:24px}
+.brand{font-family:Fraunces,serif;font-weight:700;font-size:19px;color:#fff;text-decoration:none}
+.links{display:flex;gap:28px;margin-left:auto;margin-right:32px}
+.links a{color:#fff;text-decoration:none;font-size:15px;opacity:.9}
+header .btn{padding:11px 18px;font-size:14px}
+@media(max-width:760px){.links{display:none}header .btn{padding:9px 14px}}
+#hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+#hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% center}
+#hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(20,26,22,.82) 0%,rgba(20,26,22,.6) 50%,rgba(20,26,22,.1) 100%),linear-gradient(0deg,rgba(20,26,22,.6),transparent 50%)}
+#hero .wrap{position:relative;z-index:2;width:100%;padding-block:140px 80px}
+#hero h1{font-weight:400;font-size:clamp(44px,7.4vw,104px);line-height:.98;letter-spacing:-.025em;max-width:13ch}
+#hero h1 em{font-style:italic;font-weight:300}
+.sub{font-size:clamp(17px,1.6vw,20px);max-width:52ch;margin:26px 0 30px;color:#f1ebe0}
+form.cap{display:flex;gap:10px;max-width:540px;flex-wrap:wrap}
+form.cap input{flex:1 1 240px;min-width:0;padding:16px 18px;border-radius:4px;border:1px solid rgba(255,255,255,.5);background:#fff;color:var(--text);font:16px "Work Sans",sans-serif}
+.micro{font-size:13px;margin-top:12px;opacity:.88;letter-spacing:.02em}
+#inside{padding:clamp(80px,12vw,150px) 0}
+.ins{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(40px,6vw,96px)}
+.ins aside{position:sticky;top:40px;align-self:start}
+.ins h2{font-size:clamp(34px,4.2vw,56px);font-weight:400;line-height:1.05;letter-spacing:-.02em}
+.ins aside p{margin:20px 0 28px;max-width:38ch}
+.tally{font-family:Fraunces,serif;font-size:22px;border-top:1px solid var(--secondary);padding-top:16px;margin-bottom:28px}
+.tally b{color:var(--primary);font-weight:900}
+ol.list{list-style:none;margin:0;padding:0}
+ol.list li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;padding:26px 0;border-bottom:1px solid rgba(28,26,23,.14)}
+ol.list li:first-child{border-top:1px solid rgba(28,26,23,.14)}
+.n{font-family:Fraunces,serif;font-style:italic;font-weight:300;font-size:40px;line-height:1;color:var(--primary)}
+ol.list h3{font-size:clamp(21px,2vw,26px);font-weight:700;letter-spacing:-.01em}
+ol.list p{margin:6px 0 0;font-size:16px;color:#4a453d}
+@media(max-width:860px){.ins{grid-template-columns:1fr}.ins aside{position:static}}
+#proof{background:var(--primary);color:#f6f1e7;padding:clamp(80px,11vw,140px) 0}
+.stats{display:flex;flex-wrap:wrap;gap:16px 48px;align-items:baseline;border-bottom:1px solid rgba(201,183,156,.35);padding-bottom:36px}
+.stat b{font-family:Fraunces,serif;font-weight:900;font-size:clamp(40px,5vw,64px);color:var(--secondary);letter-spacing:-.02em}
+.stat span{display:block;font-size:14px;opacity:.85}
+.quotes{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,72px);margin-top:56px;align-items:end}
+blockquote{margin:0}
+blockquote p{font-family:Fraunces,serif;font-style:italic;font-weight:300;line-height:1.08;letter-spacing:-.015em;margin:0}
+.q1 p{font-size:clamp(36px,5vw,68px)}
+.q2 p{font-size:clamp(26px,2.8vw,36px)}
+cite{display:block;margin-top:20px;font-style:normal;font-size:14px;color:var(--secondary)}
+@media(max-width:760px){.quotes{grid-template-columns:1fr}}
+#final-cta{background:var(--primary);color:#fff;padding:clamp(90px,13vw,170px) 0;border-top:6px solid var(--secondary)}
+#final-cta .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:end}
+#final-cta h2{font-size:clamp(40px,6vw,84px);font-weight:400;line-height:1;letter-spacing:-.025em}
+@media(max-width:860px){#final-cta .wrap{grid-template-columns:1fr}}
+footer{padding:28px 0;font-size:13px;color:#5b554b}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.rv{transition:opacity .65s ease-out,transform .65s ease-out}
+.rv.pre{opacity:0;transform:translateY(32px)}
+@media(prefers-reduced-motion:reduce){.rv{transition:none}.rv.pre{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="#hero">Austin Homebuyer Checklist</a>
+<nav class="links"><a href="#inside">What's inside</a><a href="#proof">Reviews</a></nav>
+<a class="btn" href="#final-cta">Send Me the Checklist</a>
+</div></header>
+<main>
+<section id="hero">
+<img class="bg" src="img/homebuyer-checklist.a.hero-austin-home.jpg" alt="A limestone-and-wood Austin bungalow with a deep front porch in warm late-afternoon light">
+<div class="wrap">
+<h1>Get Your Free <em>Austin Homebuyer</em> Checklist.</h1>
+<p class="sub">Buying a home in Austin? Get a checklist of what to look for and what to ask before you make an offer.</p>
+<form class="cap" onsubmit="event.preventDefault();this.querySelector('button').textContent='Check your inbox ✓'">
+<label for="e1" style="position:absolute;left:-9999px">Email address</label>
+<input id="e1" type="email" required placeholder="you@email.com" autocomplete="email">
+<button class="btn" type="submit">Send Me the Checklist</button>
+</form>
+<p class="micro">Free PDF · No spam · Unsubscribe anytime.</p>
+</div>
+</section>
+
+<section id="inside"><div class="wrap ins">
+<aside class="rv">
+<h2>What a local agent checks before you write an offer.</h2>
+<p>Austin homes fail in Austin-specific ways. The Austin Homebuyer Checklist walks you through each one, room by room and question by question.</p>
+<div class="tally"><b>4</b> pages · <b>47</b> checkpoints</div>
+<a class="btn" href="#final-cta">Send Me the Checklist</a>
+</aside>
+<ol class="list">
+<li class="rv"><span class="n">01</span><div><h3>Foundation &amp; slab cracks</h3><p>Our expansive clay soil swells and shrinks. Where to look, and which cracks matter.</p></div></li>
+<li class="rv"><span class="n">02</span><div><h3>Roof &amp; hail history</h3><p>How to ask about past claims and spot hail damage from the ground.</p></div></li>
+<li class="rv"><span class="n">03</span><div><h3>HVAC age for 100°F summers</h3><p>Reading the data plate, and what an aging unit costs you in August.</p></div></li>
+<li class="rv"><span class="n">04</span><div><h3>Flood zone &amp; MUD/PID taxes</h3><p>The line items that quietly add thousands a year to your payment.</p></div></li>
+<li class="rv"><span class="n">05</span><div><h3>HOA rules</h3><p>Fences, rentals, parking, paint: what to read before you're bound by it.</p></div></li>
+<li class="rv"><span class="n">06</span><div><h3>12 questions to ask the seller's agent</h3><p>Plainspoken questions that surface what the listing doesn't say.</p></div></li>
+</ol>
+</div></section>
+
+<section id="proof"><div class="wrap">
+<div class="stats rv">
+<div class="stat"><b><span class="cu" data-to="1800" style="display:inline;font-size:inherit;opacity:1">1,800</span>+</b><span>Austin buyers downloaded</span></div>
+<div class="stat"><b>4.8★</b><span>from 210 reviews</span></div>
+</div>
+<div class="quotes">
+<blockquote class="q1 rv"><p>“The MUD tax question saved us ~$3,100/yr.”</p><cite>Priya R., bought in Pflugerville</cite></blockquote>
+<blockquote class="q2 rv"><p>“Caught foundation shifting before we offered.”</p><cite>Marcus T., bought in East Austin</cite></blockquote>
+</div>
+</div></section>
+
+<section id="final-cta"><div class="wrap">
+<h2 class="rv">Walk into your next showing prepared.</h2>
+<div>
+<form class="cap" onsubmit="event.preventDefault();this.querySelector('button').textContent='Check your inbox ✓'">
+<label for="e2" style="position:absolute;left:-9999px">Email address</label>
+<input id="e2" type="email" required placeholder="you@email.com" autocomplete="email">
+<button class="btn" type="submit">Send Me the Checklist</button>
+</form>
+<p class="micro">Free. Arrives in your inbox in under a minute.</p>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2025 Austin Homebuyer Checklist</span><span>Made for buyers touring Austin homes.</span></div></footer>
+<script>
+(function(){
+var els=[].slice.call(document.querySelectorAll('.rv'));
+var showAll=function(){els.forEach(function(e){e.classList.remove('pre')})};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+els.forEach(function(e,i){if(e.getBoundingClientRect().top>innerHeight){e.classList.add('pre');e.style.transitionDelay=(i%4)*90+'ms'}});
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.remove('pre');io.unobserve(x.target)}})},{threshold:.15});
+els.forEach(function(e){io.observe(e)});
+setTimeout(showAll,1200);
+var c=document.querySelector('.cu');
+var co=new IntersectionObserver(function(en){if(en[0].isIntersecting){co.disconnect();var t0=performance.now();(function f(t){var p=Math.min((t-t0)/1200,1);c.textContent=Math.round(1800*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(f)})(t0)}});
+co.observe(c);
+})();
+</script>
+</body>
+</html>

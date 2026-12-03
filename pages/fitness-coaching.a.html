@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12 Weeks to a Measurably Stronger You — Coached 1:1, Programmed Weekly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=DM%20Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#111111;--secondary:#2b2b2b;--accent:#d7ff3a;--bg:#f2efe8;--text:#141414;--h:'Anton',Impact,sans-serif;--b:'DM Sans',sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:hidden;max-width:100%;margin:0}
+body{font-family:var(--b);font-size:18px;line-height:1.6;color:var(--text);background:var(--bg)}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--h);font-weight:400;text-transform:uppercase;margin:0;line-height:.95;letter-spacing:.005em}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(20px,5vw,64px)}
+section{padding-block:clamp(72px,10vw,128px)}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--primary);font-weight:600;text-decoration:none;padding:18px 28px;border-radius:2px;font-size:17px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.btn.dark{background:var(--primary);color:var(--accent)}
+.micro{font-size:13px;letter-spacing:.04em}
+
+header{position:absolute;top:0;left:0;right:0;z-index:10;color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:18px;gap:24px}
+.logo{font-family:var(--h);font-size:24px;letter-spacing:.04em;text-decoration:none;text-transform:uppercase}
+nav{display:flex;gap:28px;margin-left:auto;margin-right:32px}
+nav a{text-decoration:none;font-size:15px;opacity:.85}
+nav a:hover{opacity:1}
+header .btn{padding:11px 18px;font-size:14px}
+@media(max-width:820px){nav{display:none}}
+
+#hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding-block:120px 64px;color:#fff;background:var(--primary)}
+#hero .bg{position:absolute;inset:0}
+#hero .bg img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+#hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.88) 0%,rgba(10,10,10,.7) 50%,rgba(10,10,10,.35) 100%),linear-gradient(0deg,rgba(10,10,10,.75),transparent 55%)}
+#hero .wrap{position:relative;width:100%}
+.chip{display:inline-block;border:1px solid rgba(255,255,255,.45);padding:7px 14px;border-radius:40px;font-size:14px;margin-bottom:26px;background:rgba(17,17,17,.6)}
+#hero h1{font-size:clamp(52px,9vw,138px);max-width:15ch;line-height:.9}
+#hero h1 span{display:block;color:#fff;opacity:.72}
+.sub{font-size:clamp(18px,1.6vw,22px);margin:24px 0 32px;max-width:40ch}
+.trust{margin-top:16px;font-size:14px;opacity:.85}
+
+#proof-stats{background:var(--primary);color:#fff;padding-block:64px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #333}
+.stat{padding:28px 24px 8px 0;border-right:1px solid #333}
+.stat+.stat{padding-left:28px}.stat:last-child{border:0}
+.stat b{font-family:var(--h);font-weight:400;font-size:clamp(48px,6vw,84px);line-height:1;display:block}
+.stat span{color:#bbb;font-size:15px}
+.press{margin-top:44px;display:flex;flex-wrap:wrap;gap:12px 36px;align-items:baseline;color:#9a9a9a}
+.press strong{font-family:var(--h);font-weight:400;color:#e8e8e8;font-size:clamp(20px,2vw,28px);text-transform:uppercase;letter-spacing:.03em}
+@media(max-width:700px){.stats{grid-template-columns:1fr}.stat,.stat+.stat{border-right:0;border-bottom:1px solid #333;padding:22px 0}}
+
+.hiw{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:start}
+.hiw h2{font-size:clamp(44px,6vw,88px)}
+.hiw .lede{margin:20px 0 32px;max-width:38ch}
+.hiw figure{margin:0;aspect-ratio:4/3;overflow:hidden}
+.hiw figure img{width:100%;height:100%;object-fit:cover}
+.hiw figcaption{font-size:13px;margin-top:10px;color:#555}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;padding:28px 0;border-top:2px solid var(--primary)}
+.steps li:nth-child(even){margin-left:clamp(0px,4vw,56px)}
+.steps .n{font-family:var(--h);font-size:64px;line-height:.9}
+.steps h3{font-size:30px;margin-bottom:6px}
+.steps p{margin:0;color:#3a3a3a}
+.effort{margin-top:28px;background:var(--secondary);color:#fff;padding:22px 26px;font-size:16px}
+.effort b{font-family:var(--h);font-weight:400;font-size:22px;letter-spacing:.03em;text-transform:uppercase;margin-right:10px}
+@media(max-width:860px){.hiw{grid-template-columns:1fr}.steps li{grid-template-columns:72px 1fr}.steps .n{font-size:46px}}
+
+#before-after{background:#e7e3da}
+#before-after h2{font-size:clamp(40px,5.5vw,76px);margin-bottom:48px;max-width:16ch}
+.split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr) minmax(0,3fr);gap:0;align-items:stretch}
+.side{padding:36px}
+.alone{background:#d9d4c9;color:#3b3b3b}
+.withf{background:var(--primary);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:28px}
+.withf img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
+.side h3{font-size:34px;margin-bottom:20px}
+.side ul{list-style:none;padding:0;margin:0}
+.side li{padding:14px 0;border-top:1px solid rgba(128,128,128,.35);display:flex;gap:12px}
+.side li svg{flex:none;margin-top:4px}
+.side small{display:block;opacity:.7;font-size:14px}
+.notfor{background:var(--bg);padding:36px;border-left:4px solid var(--primary)}
+.notfor h3{font-size:26px;margin-bottom:14px}
+.notfor li{padding:8px 0;font-size:16px}
+@media(max-width:980px){.split{grid-template-columns:1fr}.withf{grid-template-columns:1fr}}
+
+#reviews{background:var(--primary);color:#fff}
+.quote{font-family:var(--h);font-size:clamp(46px,7.5vw,118px);line-height:.95;text-transform:uppercase;margin:0 0 20px}
+.quote em{font-style:normal;color:#8d8d8d}
+.attr{font-size:14px;color:#aaa;margin-bottom:64px}
+.rgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:20px}
+.card{background:var(--secondary);padding:28px;border-radius:4px;transition:transform .25s}
+.card:hover{transform:translateY(-4px)}
+.card .who{display:flex;gap:14px;align-items:center;margin-top:20px}
+.card .who img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+.card .big{font-family:var(--h);font-size:clamp(38px,4vw,56px);line-height:1;color:#fff;display:block;margin-bottom:10px}
+.card p{margin:0;color:#d6d6d6;font-size:16px}
+.card.lead{grid-row:span 1;background:#1d1d1d;border:1px solid #3a3a3a}
+.card.lead .portrait{aspect-ratio:1/1;overflow:hidden;margin:-28px -28px 24px}
+.card.lead .portrait img{width:100%;height:100%;object-fit:cover}
+.stars{color:#fff;letter-spacing:.1em}
+.rating{margin-top:36px;font-size:15px;color:#bbb}
+@media(max-width:900px){.rgrid{grid-template-columns:1fr}}
+
+#pricing h2{font-size:clamp(44px,6vw,84px)}
+.ptop{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:20px;margin-bottom:48px}
+.ptop p{max-width:38ch;margin:0}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.tier{background:#fff;padding:34px;border-radius:4px;display:flex;flex-direction:column;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.tier h3{font-size:34px}
+.price{font-family:var(--h);font-size:64px;line-height:1;margin:18px 0 4px}
+.price small{font-family:var(--b);font-size:16px}
+.pif{font-size:14px;color:#555;margin-bottom:20px}
+.tier ul{list-style:none;padding:0;margin:0 0 28px;flex:1}
+.tier li{padding:9px 0;border-top:1px solid #e3dfd6;font-size:16px}
+.tier .btn{justify-content:center}
+.tier.hot{background:var(--accent);transform:translateY(-12px);box-shadow:0 20px 40px rgba(0,0,0,.15)}
+.tier.hot .pif{color:#2b2b2b}
+.tier.hot li{border-color:rgba(0,0,0,.15)}
+.tag{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:var(--primary);color:var(--accent);padding:5px 10px;align-self:flex-start;margin-bottom:14px}
+.assure{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;font-size:15px}
+.assure div{display:flex;gap:12px}
+@media(max-width:900px){.tiers,.assure{grid-template-columns:1fr}.tier.hot{transform:none}}
+
+#final-cta{background:var(--accent);text-align:left;padding-block:clamp(96px,14vw,180px)}
+#final-cta h2{font-size:clamp(56px,10vw,160px);line-height:.88}
+#final-cta p{font-size:20px;margin:28px 0 36px}
+footer{background:var(--primary);color:#9a9a9a;padding:36px 0}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px}
+footer b{font-family:var(--h);font-weight:400;color:#fff;font-size:18px;letter-spacing:.04em;text-transform:uppercase}
+
+.rv-on{opacity:0;transform:translateY(32px);transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1)}
+.rv-on.in{opacity:1;transform:none}
+@keyframes rise{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+#hero h1{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv-on{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<a class="logo" href="#hero">Forge Performance</a>
+<nav aria-label="Primary"><a href="#how-it-works">Method</a><a href="#reviews">Results</a><a href="#pricing">Pricing</a></nav>
+<a class="btn" href="#pricing">Start Your 12 Weeks</a>
+</div>
+</header>
+<main>
+<section id="hero">
+<div class="bg"><img src="img/fitness-coaching.a.hero.jpg" alt="Athlete gripping a loaded barbell in a dim, chalk-dusted gym"></div>
+<div class="wrap">
+<div class="chip">March cohort: 14 of 40 spots left — enrollment closes March 1</div>
+<h1>Stronger in 12 Weeks. <span>Or We Coach You Free Until You Are.</span></h1>
+<p class="sub">Custom programming + weekly 1:1 video check-ins.</p>
+<a class="btn" href="#pricing">Buy Now — Start Your 12 Weeks</a>
+<p class="trust">4.9★ from 1,180 clients · 30-day money-back</p>
+</div>
+</section>
+
+<section id="proof-stats">
+<div class="wrap">
+<div class="stats">
+<div class="stat rv"><b data-count="22" data-pre="+" data-suf="%">+22%</b><span>avg squat 1RM in 12 wks</span></div>
+<div class="stat rv"><b>-4.1%</b><span>avg body fat</span></div>
+<div class="stat rv"><b data-count="91" data-suf="%">91%</b><span>still training at 6 months</span></div>
+</div>
+<div class="press"><span class="micro">As seen in</span><strong>Men's Health</strong><strong>Runner's World</strong><strong>Well+Good</strong></div>
+</div>
+</section>
+
+<section id="how-it-works">
+<div class="wrap hiw">
+<div class="rv">
+<h2>Four steps. No guesswork.</h2>
+<p class="lede">You show up and lift. We write the plan, watch the reps, and change what isn't working — every week.</p>
+<figure><img src="img/fitness-coaching.a.coach-session.jpg" alt="Coach reviewing a client's squat on a video call"><figcaption>Weekly form review, live with your coach.</figcaption></figure>
+</div>
+<div>
+<ol class="steps">
+<li class="rv"><span class="n">01</span><div><h3>Assessment call</h3><p>45 minutes. Training history, injuries, schedule, current numbers.</p></div></li>
+<li class="rv"><span class="n">02</span><div><h3>Custom program in app</h3><p>Built for you and live by day 3. Every set, rep and rest period.</p></div></li>
+<li class="rv"><span class="n">03</span><div><h3>Weekly video review</h3><p>Upload your lifts. Get form fixes and load adjustments within the week.</p></div></li>
+<li class="rv"><span class="n">04</span><div><h3>Monthly retest</h3><p>Measured strength and body comp. The numbers decide the next block.</p></div></li>
+</ol>
+<div class="effort rv"><b>Effort</b>3–5 sessions/week · 45–60 min · home or gym</div>
+</div>
+</div>
+</section>
+
+<section id="before-after">
+<div class="wrap">
+<h2 class="rv">8 months stalled vs. 12 weeks measured.</h2>
+<div class="split">
+<div class="side alone rv">
+<h3>Training alone</h3>
+<ul>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg><div>Random programs<small>New plan every 3 weeks</small></div></li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg><div>Stalled 8 months<small>Same squat since last spring</small></div></li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg><div>No form feedback<small>Nobody watching the reps</small></div></li>
+</ul>
+</div>
+<div class="side withf rv">
+<div>
+<h3>With Forge</h3>
+<ul>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d7ff3a" stroke-width="2.5"><path d="M4 12l5 5L20 6"/></svg><div>Progressive plan<small>Loads rise on schedule, week by week</small></div></li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d7ff3a" stroke-width="2.5"><path d="M4 12l5 5L20 6"/></svg><div>24h message reply<small>A coach answers, not a bot</small></div></li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d7ff3a" stroke-width="2.5"><path d="M4 12l5 5L20 6"/></svg><div>Retest every 4 weeks<small>Proof, not vibes</small></div></li>
+</ul>
+</div>
+<img src="img/fitness-coaching.a.client-home-training.jpg" alt="Client training with dumbbells in a home garage gym">
+</div>
+<div class="notfor rv">
+<h3>Not for you if</h3>
+<ul style="padding-left:18px;margin:0">
+<li>You want a 30-day shred.</li>
+<li>You won't log your workouts.</li>
+</ul>
+<p style="font-size:15px;margin:16px 0 0;color:#444">We'd rather tell you now.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="reviews">
+<div class="wrap">
+<p class="quote rv">"Seventy pounds on my deadlift. <em>Around night shifts.</em>"</p>
+<p class="attr">Priya S., ER nurse · Forge Performance client</p>
+<div class="rgrid">
+<article class="card lead rv">
+<div class="portrait"><img src="img/fitness-coaching.a.review-portrait.jpg" alt="Portrait of Priya S., Forge Performance client"></div>
+<span class="big">185→255 lb</span>
+<p>Deadlift in 12 weeks around night shifts.</p>
+<div class="who"><div><b>Priya S.</b><br><span class="micro">ER nurse</span></div></div>
+</article>
+<article class="card rv">
+<span class="big">−19 lb</span>
+<p>Lost 19 lb and did his first pull-up at 41.</p>
+<div class="who"><img src="img/fitness-coaching.a.review-portrait.jpg" alt="Marcus T."><div><b>Marcus T.</b><br><span class="micro">Software lead</span></div></div>
+</article>
+<article class="card rv">
+<span class="big">−11 min</span>
+<p>Cut 11 minutes off her marathon PR.</p>
+<div class="who"><img src="img/fitness-coaching.a.review-portrait.jpg" alt="Dana R."><div><b>Dana R.</b><br><span class="micro">Marathoner</span></div></div>
+</article>
+</div>
+<p class="rating"><span class="stars">★★★★★</span> 4.9★ from 1,180 reviews</p>
+</div>
+</section>
+
+<section id="pricing">
+<div class="wrap">
+<div class="ptop"><h2>Pick your coaching load.</h2><p>Pay the full 12 weeks up front and save 15%. Cancel anytime on monthly.</p></div>
+<div class="tiers">
+<div class="tier rv"><h3>Program</h3><div class="price">$149<small>/mo</small></div><div class="pif">$380 for 12 weeks paid in full</div><ul><li>Custom plan in app</li><li>Monthly check-in</li><li>Monthly retest</li></ul><a class="btn dark" href="#final-cta">Buy Now</a></div>
+<div class="tier hot rv"><span class="tag">Most chosen</span><h3>Coached</h3><div class="price">$249<small>/mo</small></div><div class="pif">$635 for 12 weeks paid in full</div><ul><li>Weekly 1:1 video check-in</li><li>Video form reviews</li><li>24h message reply</li><li>Retest every 4 weeks</li></ul><a class="btn dark" href="#final-cta">Buy Now</a></div>
+<div class="tier rv"><h3>Elite</h3><div class="price">$449<small>/mo</small></div><div class="pif">$1,145 for 12 weeks paid in full</div><ul><li>2 coach calls per week</li><li>Nutrition coaching</li><li>Everything in Coached</li></ul><a class="btn dark" href="#final-cta">Buy Now</a></div>
+</div>
+<div class="assure">
+<div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg><span><b>30-day money-back.</b> Full refund, no interrogation.</span></div>
+<div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><span><b>Cancel anytime</b> on monthly plans.</span></div>
+<div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Honest note:</b> March cohort is capped at 40 — that's the coaching load our team can handle well.</span></div>
+</div>
+</div>
+</section>
+
+<section id="final-cta">
+<div class="wrap">
+<h2 class="rv">14 spots left.<br>Enrollment closes March 1.</h2>
+<p>12 weeks. Measured start, measured finish.</p>
+<a class="btn dark" href="#pricing">Buy Now — Start Your 12 Weeks</a>
+<p class="micro" style="margin-top:16px;font-size:14px">30-day money-back guarantee</p>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><b>Forge Performance</b><span>© 2025 Forge Performance. All rights reserved.</span></div></footer>
+<script>
+(function(){
+var els=[].slice.call(document.querySelectorAll('.rv'));
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function count(el){var t=+el.dataset.count,p=el.dataset.pre||'',s=el.dataset.suf||'',st=null;
+function f(ts){if(!st)st=ts;var k=Math.min((ts-st)/1100,1);el.textContent=p+Math.round(t*(1-Math.pow(1-k,3)))+s;if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+if(reduce||!('IntersectionObserver' in window))return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');var c=e.target.querySelector('[data-count]');if(c)count(c);io.unobserve(e.target)}})},{threshold:.15});
+els.forEach(function(el){var sib=[].slice.call(el.parentNode.children).filter(function(x){return x.classList.contains('rv')});el.style.transitionDelay=(sib.indexOf(el)*0.1)+'s';el.classList.add('rv-on');io.observe(el)});
+setTimeout(function(){els.forEach(function(el){el.classList.add('in')})},1600);
+})();
+</script>
+</body>
+</html>

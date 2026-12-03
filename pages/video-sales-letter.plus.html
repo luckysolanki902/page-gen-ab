@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch how we'd grow your pipeline — then book the call | Northbound Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=DM%20Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#14213D;--secondary:#C9C2B2;--accent:#FF5A1F;--bg:#F4F1EA;--text:#111111;--wrap:1240px;--gut:clamp(20px,5vw,64px)}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:hidden;max-width:100%;margin:0}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:clamp(16px,1.1vw,18px);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gut)}
+h1,h2,h3{font-family:'Fraunces',serif;margin:0;font-weight:400}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#111;text-decoration:none;font-weight:600;font-size:15px;padding:14px 24px;border-radius:2px;transition:transform .25s ease,box-shadow .25s ease;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(255,90,31,.3)}
+.btn.lg{font-size:17px;padding:18px 32px}
+.btn svg{width:16px;height:16px}
+/* header */
+#header{border-bottom:1px solid rgba(20,33,61,.18);background:var(--bg);position:sticky;top:0;z-index:20}
+.bar{display:flex;align-items:center;justify-content:space-between;padding-block:16px;gap:24px}
+.mark{font-family:'Fraunces',serif;font-weight:700;font-size:21px;letter-spacing:-.02em;text-decoration:none;color:var(--primary)}
+.links{display:flex;align-items:center;gap:28px;margin-left:auto;margin-right:28px}
+.links a{text-decoration:none;font-weight:500;font-size:15px}
+.links a:hover{color:var(--accent)}
+.li svg{width:20px;height:20px;display:block;fill:var(--primary)}
+/* hero */
+#hero{padding-block:clamp(48px,7vw,96px) clamp(72px,9vw,120px);text-align:center}
+#hero h1{font-size:clamp(38px,6.4vw,92px);line-height:1.02;letter-spacing:-.035em;color:var(--primary);font-weight:400}
+#hero h1 em{font-style:italic;font-weight:300}
+.sub{font-size:clamp(17px,1.4vw,20px);margin:22px auto 0;max-width:60ch;color:#333}
+.vsl{position:relative;margin:clamp(36px,5vw,56px) auto 0;max-width:1040px;aspect-ratio:16/9;background:var(--primary);border-radius:4px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(20,33,61,.55);cursor:pointer;border:0;padding:0;width:100%;display:block}
+.vsl img{width:100%;height:100%;object-fit:cover;opacity:.78}
+.vsl::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,33,61,.1),rgba(20,33,61,.55))}
+.play{position:absolute;inset:0;margin:auto;width:clamp(72px,10vw,112px);height:clamp(72px,10vw,112px);border-radius:50%;background:var(--accent);display:grid;place-items:center;z-index:2;transition:transform .3s ease;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.vsl:hover .play{transform:scale(1.07)}
+.play svg{width:34%;height:34%;fill:#111;margin-left:6%}
+.vsl .cap{position:absolute;left:24px;bottom:18px;z-index:2;color:#fff;font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+.cta-row{margin-top:40px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.fine{font-size:14px;color:#444}
+/* fit memo — the signature from this world */
+.memo{background:var(--secondary);padding-block:clamp(80px,10vw,140px)}
+.memo-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
+.memo h2{font-size:clamp(32px,4vw,56px);line-height:1.05;letter-spacing:-.025em;color:var(--primary)}
+.memo p.lede{margin-top:20px;max-width:42ch}
+.brief{background:var(--bg);border-top:6px solid var(--primary);padding:clamp(24px,3.5vw,44px);box-shadow:0 20px 40px -28px rgba(20,33,61,.5)}
+.brief .hd{display:flex;justify-content:space-between;font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:#555;border-bottom:1px solid rgba(17,17,17,.15);padding-bottom:14px;margin-bottom:8px}
+.brief dl{margin:0}
+.brief .r{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:20px;padding:18px 0;border-bottom:1px dashed rgba(17,17,17,.2)}
+.brief .r:last-child{border-bottom:0}
+.brief dt{font-family:'Fraunces',serif;font-style:italic;color:var(--primary);font-size:18px}
+.brief dd{margin:0;font-size:16px}
+.brief .no dd{color:#555}
+/* case studies */
+#case-studies{padding-top:clamp(96px,11vw,160px)}
+.cs-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(48px,6vw,80px)}
+.cs-head h2{font-size:clamp(48px,8vw,120px);letter-spacing:-.045em;line-height:.9;color:var(--primary)}
+.cs-head h2 em{font-weight:300}
+.cs-head p{max-width:40ch;margin:0}
+.dossier{position:relative;margin-top:56px;margin-bottom:clamp(56px,7vw,96px)}
+.tab{position:absolute;top:-38px;left:0;background:var(--primary);color:var(--bg);padding:9px 22px 10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;border-radius:6px 6px 0 0}
+.dossier:nth-of-type(even) .tab{left:auto;right:0}
+.file{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:#fff;border-top:3px solid var(--primary);box-shadow:0 24px 48px -32px rgba(20,33,61,.45);transition:transform .35s ease}
+.file:hover{transform:translateY(-4px)}
+.dossier:nth-of-type(even) .file{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.dossier:nth-of-type(even) .pic{order:2}
+.pic{aspect-ratio:4/3;overflow:hidden;background:var(--primary)}
+.pic img{width:100%;height:100%;object-fit:cover}
+.txt{padding:clamp(28px,3.5vw,48px)}
+.sector{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#555}
+.txt h3{font-size:clamp(26px,2.6vw,38px);line-height:1.1;letter-spacing:-.02em;color:var(--primary);margin:10px 0 22px}
+.field{border-top:1px solid rgba(17,17,17,.14);padding-top:14px;margin-top:14px}
+.field b{display:block;font-family:'Fraunces',serif;font-style:italic;font-weight:400;font-size:17px;color:var(--primary);margin-bottom:4px}
+.field p{margin:0;font-size:16px}
+.strip{background:var(--primary);color:var(--bg);margin-top:clamp(40px,6vw,80px)}
+.strip .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-block:clamp(56px,7vw,96px)}
+.strip h2{font-size:clamp(32px,4.4vw,64px);letter-spacing:-.03em;line-height:1}
+.strip h2 em{font-weight:300;color:var(--secondary)}
+.strip p{margin:12px 0 0;color:#d8d3c8;font-size:15px}
+/* footer */
+#footer{border-top:1px solid rgba(20,33,61,.18)}
+#footer .bar{padding-block:28px}
+.copy{font-size:13px;color:#555;padding-bottom:28px}
+@media (max-width:820px){
+ .memo-grid,.file,.dossier:nth-of-type(even) .file{grid-template-columns:minmax(0,1fr)}
+ .dossier:nth-of-type(even) .pic{order:0}
+ .brief .r{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+@media (max-width:560px){
+ .links{gap:16px;margin-right:12px}
+ .links .t{display:none}
+ .bar .btn{padding:11px 16px;font-size:14px}
+ .mark{font-size:18px}
+}
+.rv{transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1)}
+.rv.pre{opacity:0;transform:translateY(32px)}
+@media (prefers-reduced-motion:reduce){.rv,.rv.pre{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<section id="header">
+ <div class="wrap bar">
+  <a class="mark" href="#hero">Northbound Studio</a>
+  <nav class="links" aria-label="Primary">
+   <a class="t" href="#case-studies">Clients</a>
+   <a class="li" href="https://www.linkedin.com" aria-label="Northbound Studio on LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.2 21 14.5V21h-4v-5.8c0-1.4 0-3.2-1.95-3.2S12.8 13.5 12.8 15.1V21H9z"/></svg></a>
+  </nav>
+  <a class="btn" href="#book">Book a Call</a>
+ </div>
+</section>
+
+<main>
+<section id="hero">
+ <div class="wrap">
+  <h1 class="hx">Watch how we'd grow your pipeline — <em>then book the call.</em></h1>
+  <p class="sub hx">A short walkthrough of how we work, what we deliver, and who we're a fit for.</p>
+  <button class="vsl hx" type="button" aria-label="Play the Northbound Studio walkthrough video">
+   <img src="img/video-sales-letter.plus.vsl-poster.jpg" alt="Poster frame for the sales video">
+   <span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
+   <span class="cap">The walkthrough · how we'd approach your pipeline</span>
+  </button>
+  <div class="cta-row hx" id="book">
+   <a class="btn lg" href="#book">Book a Sales Call <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+   <span class="fine">Free call. No obligation. You leave with a plan either way.</span>
+  </div>
+ </div>
+</section>
+
+<section class="memo" aria-labelledby="memo-h">
+ <div class="wrap memo-grid">
+  <div class="rv">
+   <h2 id="memo-h">Read this before the call.</h2>
+   <p class="lede">Every engagement at Northbound Studio starts with the same working brief. Here's the one we'd open for you — so you know exactly what the conversation covers.</p>
+  </div>
+  <article class="brief rv" aria-label="Northbound Studio pre-call brief">
+   <div class="hd"><span>Pre-call brief</span><span>Northbound Studio</span></div>
+   <dl>
+    <div class="r"><dt>We'll ask</dt><dd>Where your pipeline comes from today, where it stalls, and what a good quarter looks like to you.</dd></div>
+    <div class="r"><dt>We'll show</dt><dd>How we'd approach it — positioning, paid acquisition, or sales video — and which one we'd do first.</dd></div>
+    <div class="r"><dt>You leave with</dt><dd>A written plan you can run with us, with someone else, or on your own.</dd></div>
+    <div class="r"><dt>A fit if</dt><dd>You're a founder or marketing lead ready to bring in an outside growth partner.</dd></div>
+    <div class="r no"><dt>Not a fit if</dt><dd>You're after a one-off quick fix with no appetite to change how buyers find you.</dd></div>
+   </dl>
+  </article>
+ </div>
+</section>
+
+<section id="case-studies">
+ <div class="wrap">
+  <div class="cs-head rv">
+   <h2>Previous <em>work</em></h2>
+   <p>Three kinds of project we take on, opened up — the problem we walked into and what we put into the world.</p>
+  </div>
+
+  <article class="dossier rv">
+   <span class="tab">Project 01</span>
+   <div class="file">
+    <div class="pic"><img src="img/video-sales-letter.plus.case-1.jpg" alt="Positioning and landing page project"></div>
+    <div class="txt">
+     <span class="sector">B2B services</span>
+     <h3>Positioning &amp; landing page rebuild</h3>
+     <div class="field"><b>The challenge</b><p>A strong offer explained in a way only the team understood. Visitors arrived and left without knowing why it mattered to them.</p></div>
+     <div class="field"><b>What we shipped</b><p>A sharpened positioning statement, rewritten messaging and a rebuilt landing page structured around a single conversion path.</p></div>
+    </div>
+   </div>
+  </article>
+
+  <article class="dossier rv">
+   <span class="tab">Project 02</span>
+   <div class="file">
+    <div class="pic"><img src="img/video-sales-letter.plus.case-2.jpg" alt="Paid acquisition funnel project"></div>
+    <div class="txt">
+     <span class="sector">Software</span>
+     <h3>Paid acquisition funnel</h3>
+     <div class="field"><b>The challenge</b><p>Ad spend running without a clear path from click to conversation, and no shared view of which steps leaked.</p></div>
+     <div class="field"><b>What we shipped</b><p>Campaign structure, ad creative, dedicated landing pages and tracking that connects each stage of the funnel to booked calls.</p></div>
+    </div>
+   </div>
+  </article>
+
+  <article class="dossier rv">
+   <span class="tab">Project 03</span>
+   <div class="file">
+    <div class="pic"><img src="img/video-sales-letter.plus.case-3.jpg" alt="Sales video production project"></div>
+    <div class="txt">
+     <span class="sector">Professional services</span>
+     <h3>Outbound sales video</h3>
+     <div class="field"><b>The challenge</b><p>Sales calls spent re-explaining the basics, so the first conversation never got to the real problem.</p></div>
+     <div class="field"><b>What we shipped</b><p>A scripted, produced sales video that does the explaining up front — used in outbound, on the site and before every call.</p></div>
+    </div>
+   </div>
+  </article>
+ </div>
+
+ <div class="strip">
+  <div class="wrap">
+   <div>
+    <h2>Seen enough? <em>Book a Sales Call.</em></h2>
+    <p>Free call. No obligation. You leave with a plan either way.</p>
+   </div>
+   <a class="btn lg" href="#book">Book a Sales Call</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<section id="footer">
+ <div class="wrap bar">
+  <a class="mark" href="#hero">Northbound Studio</a>
+  <nav class="links" aria-label="Footer">
+   <a class="t" href="#case-studies">Clients</a>
+   <a class="li" href="https://www.linkedin.com" aria-label="Northbound Studio on LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.2 21 14.5V21h-4v-5.8c0-1.4 0-3.2-1.95-3.2S12.8 13.5 12.8 15.1V21H9z"/></svg></a>
+  </nav>
+  <a class="btn" href="#book">Book a Call</a>
+ </div>
+ <div class="wrap copy">© <span id="yr">2025</span> Northbound Studio. All rights reserved.</div>
+</section>
+
+<script>
+(function(){
+ document.getElementById('yr').textContent=new Date().getFullYear();
+ var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduce)return;
+ // hero entrance
+ var hx=document.querySelectorAll('.hx');
+ if(hx[0]&&hx[0].animate){hx.forEach(function(el,i){el.animate([{opacity:0,transform:'translateY(28px)'},{opacity:1,transform:'none'}],{duration:700,delay:i*110,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});});}
+ if(!('IntersectionObserver' in window))return;
+ var els=[].slice.call(document.querySelectorAll('.rv'));
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var d=els.indexOf(e.target)%3*120;setTimeout(function(){e.target.classList.remove('pre')},d);io.unobserve(e.target);}});},{threshold:.12});
+ els.forEach(function(el){if(el.getBoundingClientRect().top>window.innerHeight){el.classList.add('pre');io.observe(el);}});
+ setTimeout(function(){els.forEach(function(el){el.classList.remove('pre')})},2500);
+})();
+</script>
+</body>
+</html>

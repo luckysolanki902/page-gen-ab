@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switch IT providers without the downtime. We've done hundreds. | Switchover IT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space%20Grotesk:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=IBM%20Plex%20Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#0E2A2F;--secondary:#5E8C7F;--accent:#FF6B2C;--bg:#F3F1EA;--text:#14201F;--h:'Space Grotesk',sans-serif;--b:'IBM Plex Sans',sans-serif;--mono:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:hidden;max-width:100%;margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--b);font-size:18px;line-height:1.6}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--h);margin:0;letter-spacing:-.02em}
+p{margin:0}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(20px,5vw,64px)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#14201F;font-family:var(--h);font-weight:700;font-size:1.02rem;padding:16px 26px;border-radius:4px;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(255,107,44,.3)}
+.btn svg{width:18px;height:18px}
+/* header */
+header{position:absolute;top:0;left:0;right:0;z-index:10;color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;padding-block:18px;gap:24px}
+.brand{font-family:var(--h);font-weight:700;font-size:1.25rem;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{width:12px;height:12px;border:2px solid #fff;border-radius:2px;display:block;position:relative}
+.brand i::after{content:"";position:absolute;inset:2px;background:var(--accent)}
+.links{display:flex;gap:28px;margin-left:auto;margin-right:32px}
+.links a{color:rgba(255,255,255,.88);text-decoration:none;font-size:.95rem}
+.links a:hover{color:#fff}
+.nav .btn{padding:11px 18px;font-size:.9rem}
+@media(max-width:860px){.links{display:none}.nav .btn{padding:10px 14px;font-size:.82rem}}
+/* hero */
+#hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+#hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+#hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,22,25,.86) 0%,rgba(9,22,25,.68) 45%,rgba(9,22,25,.2) 100%),linear-gradient(0deg,rgba(9,22,25,.7),transparent 55%);z-index:1}
+#hero .wrap{position:relative;z-index:2;width:100%;padding-top:140px;padding-bottom:clamp(56px,10vh,110px)}
+#hero h1{font-size:clamp(2.6rem,6.6vw,5.6rem);font-weight:700;line-height:1;letter-spacing:-.035em;max-width:13ch}
+#hero .sub{font-size:clamp(1.1rem,1.6vw,1.35rem);max-width:40ch;margin:28px 0 36px;color:rgba(255,255,255,.9);font-weight:300}
+#hero .note{margin-top:16px;font-size:.88rem;color:rgba(255,255,255,.8)}
+/* fears */
+#fears{padding-block:clamp(90px,12vw,150px)}
+.fears-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);margin-bottom:56px;align-items:end}
+.fears-head h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.05}
+.fears-head p{color:#3a4746;max-width:52ch}
+.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);padding:30px 0;border-top:1px solid rgba(20,32,31,.15)}
+.row:last-child{border-bottom:1px solid rgba(20,32,31,.15)}
+.worry{font-family:var(--h);font-size:clamp(1.25rem,2vw,1.6rem);color:#55615f;font-weight:400;font-style:italic}
+.actual{display:flex;gap:16px}
+.actual svg{flex:none;width:22px;height:22px;color:var(--secondary);margin-top:4px}
+.actual b{font-family:var(--h);font-size:1.2rem;display:block;margin-bottom:4px}
+.actual span{color:#3a4746}
+.colhead{font-size:.8rem;text-transform:uppercase;letter-spacing:.14em;font-weight:600;color:#55615f}
+@media(max-width:720px){.fears-head,.row{grid-template-columns:1fr;gap:12px}.colhead.r{display:none}}
+/* runbook */
+#cutover-runbook{padding-block:clamp(80px,10vw,130px);background:#E8E5DB}
+.rb-intro{display:flex;justify-content:space-between;gap:40px;align-items:end;margin-bottom:40px;flex-wrap:wrap}
+.rb-intro h2{font-size:clamp(1.9rem,3.6vw,2.9rem);max-width:18ch;line-height:1.05}
+.rb-intro p{max-width:42ch;color:#3a4746}
+.ticket{background:var(--primary);color:#D6E3DE;font-family:var(--mono);font-size:.92rem;line-height:1.7;border-radius:6px;box-shadow:0 30px 60px -30px rgba(14,42,47,.6);overflow:hidden}
+.t-top{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px dashed rgba(214,227,222,.25)}
+.t-top div{padding:18px 24px;border-right:1px dashed rgba(214,227,222,.25)}
+.t-top div:last-child{border-right:0}
+.t-top small{display:block;color:#8FB0A6;font-size:.72rem;text-transform:uppercase;letter-spacing:.12em}
+.t-top strong{color:#fff;font-weight:500}
+.phase{display:grid;grid-template-columns:44px minmax(0,220px) minmax(0,1fr) auto;gap:20px;padding:22px 24px;border-bottom:1px dashed rgba(214,227,222,.18);align-items:start}
+.phase:last-child{border-bottom:0}
+.box{width:22px;height:22px;border:1.5px solid #8FB0A6;border-radius:3px;display:grid;place-items:center;margin-top:2px}
+.box svg{width:14px;height:14px;color:#9FE0C6}
+.ph-name{color:#fff;font-weight:600}
+.ph-id{color:#8FB0A6;font-size:.78rem;display:block}
+.ph-steps{margin:0;padding:0;list-style:none}
+.ph-steps li::before{content:"— ";color:#5E8C7F}
+.st{font-size:.74rem;padding:3px 8px;border:1px solid rgba(159,224,198,.4);color:#9FE0C6;border-radius:3px;white-space:nowrap}
+.st.hold{border-color:rgba(255,107,44,.6);color:#FFB08C}
+.t-foot{padding:16px 24px;background:rgba(0,0,0,.18);color:#8FB0A6;font-size:.8rem}
+@media(max-width:800px){.t-top{grid-template-columns:1fr 1fr}.t-top div:nth-child(2){border-right:0}.phase{grid-template-columns:32px minmax(0,1fr)}.phase .ph-steps,.phase .st{grid-column:2}.st{justify-self:start}}
+/* proof */
+#proof{background:var(--secondary);color:#0B1C1F;padding-block:clamp(100px,13vw,170px)}
+#proof h2{font-size:clamp(2.4rem,5.6vw,4.8rem);font-weight:700;line-height:1;letter-spacing:-.035em;max-width:16ch}
+.pts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:0;margin-top:72px;border-top:2px solid #0B1C1F}
+.pts div{padding:28px 28px 0 0}
+.pts .n{font-family:var(--h);font-weight:300;font-size:1rem}
+.pts h3{font-size:1.45rem;margin:10px 0 8px}
+.pts p{font-size:1rem}
+@media(max-width:760px){.pts{grid-template-columns:1fr}}
+/* team image */
+#team-image{position:relative;min-height:88vh;display:flex;align-items:flex-end;color:#fff;background-image:url(img/it-provider.plus.monday-morning.jpg);background-size:cover;background-position:center}
+#team-image::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(9,22,25,.85) 0%,rgba(9,22,25,.5) 40%,rgba(9,22,25,0) 75%)}
+#team-image .wrap{position:relative;width:100%;padding-block:80px}
+#team-image p.cap{font-family:var(--h);font-size:clamp(1.8rem,3.8vw,3.2rem);line-height:1.08;max-width:22ch;margin-bottom:32px;letter-spacing:-.02em}
+/* fit */
+#fit{padding-block:clamp(90px,12vw,150px)}
+#fit h2{font-size:clamp(1.8rem,3.4vw,2.6rem);margin-bottom:48px;max-width:20ch}
+.fit-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px)}
+.fit-yes{background:#fff;border-radius:6px;padding:40px;box-shadow:0 20px 40px -28px rgba(14,42,47,.35)}
+.fit-no{padding:40px;border:1px solid rgba(20,32,31,.2);border-radius:6px}
+.fit-grid h3{font-size:1.3rem;margin-bottom:20px}
+.fit-grid ul{list-style:none;margin:0;padding:0}
+.fit-grid li{display:flex;gap:14px;padding:12px 0;border-top:1px solid rgba(20,32,31,.1)}
+.fit-grid li svg{flex:none;width:20px;height:20px;margin-top:5px}
+.fit-yes svg{color:var(--secondary)}
+.fit-no svg{color:#7a8684}
+@media(max-width:760px){.fit-grid{grid-template-columns:1fr}.fit-yes,.fit-no{padding:28px}}
+/* close */
+#close{background:var(--primary);color:#E8EFEC;padding-block:clamp(90px,12vw,150px)}
+.close-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,90px);align-items:start}
+#close h2{font-size:clamp(2rem,4.2vw,3.4rem);color:#fff;line-height:1.05}
+#close .lede{margin-top:22px;color:#B9CCC6;max-width:40ch}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+label{display:flex;flex-direction:column;gap:7px;font-size:.88rem;color:#B9CCC6}
+label.full{grid-column:1/-1}
+input,select{font:inherit;font-size:1rem;padding:14px 14px;border-radius:4px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff}
+select option{color:#14201F}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+form .btn{grid-column:1/-1;justify-content:center;margin-top:8px}
+.fine{grid-column:1/-1;font-size:.88rem;color:#B9CCC6;text-align:center}
+@media(max-width:760px){.close-grid,form{grid-template-columns:1fr}}
+footer{background:#0A1F23;color:#8FB0A6;font-size:.85rem;padding-block:28px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+/* motion */
+.js .rv{opacity:0;transform:translateY(32px);transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@keyframes heroIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+#hero h1{animation:heroIn .8s cubic-bezier(.2,.7,.2,1) both}
+#hero .sub{animation:heroIn .8s .12s cubic-bezier(.2,.7,.2,1) both}
+@keyframes zoom{from{transform:scale(1.06)}to{transform:scale(1)}}
+#hero .bgimg{animation:zoom 2.4s ease-out both}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#hero"><i></i>Switchover IT</a>
+    <nav class="links" aria-label="Primary">
+      <a href="#fears">Concerns</a>
+      <a href="#cutover-runbook">The runbook</a>
+      <a href="#fit">Who it's for</a>
+    </nav>
+    <a class="btn" href="#close">Book a free switch consultation</a>
+  </div>
+</header>
+
+<main>
+<section id="hero">
+  <img class="bgimg" src="img/it-provider.plus.hero.jpg" alt="A calm, softly lit office after hours with a technician quietly working at a desk">
+  <div class="wrap">
+    <h1>Switch IT providers without the downtime.</h1>
+    <p class="sub">We've moved hundreds of businesses. Your team won't notice the day it happens.</p>
+    <a class="btn" href="#close">Book a free switch consultation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="note">No obligation. We handle your outgoing provider for you.</p>
+  </div>
+</section>
+
+<section id="fears">
+  <div class="wrap">
+    <div class="fears-head rv">
+      <h2>The move you've been putting off, taken apart.</h2>
+      <p>Most businesses stay with a provider they've outgrown because switching sounds risky. Here is each worry, and the specific step that removes it.</p>
+    </div>
+    <div class="row rv" style="border-top:0;padding-bottom:10px"><span class="colhead">What you're worried about</span><span class="colhead r">What actually happens</span></div>
+    <div class="row rv"><p class="worry">"We'll lose data."</p><div class="actual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><div><b>Full backup, verified before anything moves.</b><span>We restore-test the backup first. Nothing is touched until it's confirmed good.</span></div></div></div>
+    <div class="row rv"><p class="worry">"We'll be down for days."</p><div class="actual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><div><b>Cutover scheduled out of hours.</b><span>The switch happens when your office is empty, not while people are working.</span></div></div></div>
+    <div class="row rv"><p class="worry">"The handover will be awkward."</p><div class="actual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><div><b>We contact your old provider and collect credentials.</b><span>You don't have the difficult conversation. We do, and we chase what's needed.</span></div></div></div>
+    <div class="row rv"><p class="worry">"My staff will be disrupted."</p><div class="actual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><div><b>Logins work Monday morning.</b><span>Your team arrives, signs in, and gets on with the week.</span></div></div></div>
+    <div class="row rv"><p class="worry">"We're tied into a contract."</p><div class="actual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><div><b>We review your notice period first.</b><span>The plan is timed around your contract, so you don't pay twice or miss a deadline.</span></div></div></div>
+  </div>
+</section>
+
+<section id="cutover-runbook">
+  <div class="wrap">
+    <div class="rb-intro rv">
+      <h2>The cutover runbook we work from.</h2>
+      <p>Every switch follows the same change plan. This is its shape: six phases, each signed off before the next begins.</p>
+    </div>
+    <div class="ticket rv" role="img" aria-label="Cutover runbook document listing six migration phases">
+      <div class="t-top">
+        <div><small>Change type</small><strong>Provider migration</strong></div>
+        <div><small>Owner</small><strong>Your named contact</strong></div>
+        <div><small>Window</small><strong>Out of hours</strong></div>
+        <div><small>Rollback</small><strong>Verified backup</strong></div>
+      </div>
+      <div class="phase"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><div><span class="ph-id">PHASE 01</span><span class="ph-name">Discovery &amp; audit</span></div><ul class="ph-steps"><li>Inventory users, devices, licences, systems</li><li>Review notice period on current contract</li></ul><span class="st">SIGNED OFF</span></div>
+      <div class="phase"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><div><span class="ph-id">PHASE 02</span><span class="ph-name">Credential and asset handover</span></div><ul class="ph-steps"><li>Contact outgoing provider on your behalf</li><li>Collect admin credentials, domains, documentation</li></ul><span class="st">SIGNED OFF</span></div>
+      <div class="phase"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><div><span class="ph-id">PHASE 03</span><span class="ph-name">Backup verified</span></div><ul class="ph-steps"><li>Full backup taken</li><li>Restore tested before any change proceeds</li></ul><span class="st">GATE PASSED</span></div>
+      <div class="phase"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><div><span class="ph-id">PHASE 04</span><span class="ph-name">Out-of-hours cutover window</span></div><ul class="ph-steps"><li>Switch performed while office is closed</li><li>Logins and core services checked end to end</li></ul><span class="st">SIGNED OFF</span></div>
+      <div class="phase"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><div><span class="ph-id">PHASE 05</span><span class="ph-name">Monday-morning on-site check</span></div><ul class="ph-steps"><li>Engineer on site as staff arrive</li><li>Any sign-in issue resolved at the desk</li></ul><span class="st">SIGNED OFF</span></div>
+      <div class="phase"><span class="box"></span><div><span class="ph-id">PHASE 06</span><span class="ph-name">Hypercare</span></div><ul class="ph-steps"><li>Close follow-up after the switch</li><li>Same named contact, then into ongoing support</li></ul><span class="st hold">IN PROGRESS</span></div>
+      <div class="t-foot"># Each phase requires sign-off before the next begins. No phase is skipped.</div>
+    </div>
+  </div>
+</section>
+
+<section id="proof">
+  <div class="wrap">
+    <h2 class="rv">Hundreds of switches. Same calm process every time.</h2>
+    <div class="pts">
+      <div class="rv"><span class="n">i.</span><h3>Done out of hours</h3><p>Every cutover is scheduled for when your office is closed.</p></div>
+      <div class="rv"><span class="n">ii.</span><h3>Old provider handled by us</h3><p>We make contact, request access, and collect what's yours.</p></div>
+      <div class="rv"><span class="n">iii.</span><h3>One named contact</h3><p>The same person from first audit through to hypercare.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="team-image" aria-label="A technician greeting office staff on a Monday morning">
+  <div class="wrap">
+    <p class="cap rv">Monday morning: everyone logs in. That's the whole point.</p>
+    <a class="btn" href="#close">Book a free switch consultation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+
+<section id="fit">
+  <div class="wrap">
+    <h2 class="rv">Who Switchover IT is right for.</h2>
+    <div class="fit-grid">
+      <div class="fit-yes rv"><h3>Right for you if</h3><ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>Your current provider is slow to respond.</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>You've outgrown them.</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>You're unsure what you're actually paying for.</li>
+      </ul></div>
+      <div class="fit-no rv"><h3>Not for you if</h3><ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6 6 18"/></svg>You want a one-off fix with no ongoing support.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="close">
+  <div class="wrap close-grid">
+    <div class="rv">
+      <h2>Tell us who you're with now. We'll plan the rest.</h2>
+      <p class="lede">A few details let us look at your notice period and outline a cutover plan before we speak.</p>
+    </div>
+    <form class="rv" onsubmit="event.preventDefault();this.querySelector('.fine').textContent='Thank you. We reply within one working day.';">
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Company<input name="company" autocomplete="organization" required></label>
+      <label class="full">Email<input type="email" name="email" autocomplete="email" required></label>
+      <label>Staff count<select name="staff" required><option value="">Select</option><option>10–25</option><option>26–50</option><option>51–100</option><option>101–200</option></select></label>
+      <label>Current provider renewal month<select name="renewal" required><option value="">Select</option><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option><option>Not sure</option></select></label>
+      <button class="btn" type="submit">Book a free switch consultation</button>
+      <p class="fine">Free, no obligation. We reply within one working day.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© Switchover IT. Provider switches without the downtime.</span><span>Out-of-hours cutovers · One named contact</span></div></footer>
+
+<script>
+(function(){
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  document.documentElement.classList.add('js');
+  var els=[].slice.call(document.querySelectorAll('.rv'));
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var sib=[].slice.call(e.target.parentNode.querySelectorAll(':scope > .rv'));e.target.style.transitionDelay=(Math.max(0,sib.indexOf(e.target))*90)+'ms';e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+  els.forEach(function(el){io.observe(el)});
+  setTimeout(function(){els.forEach(function(el){el.classList.add('in')})},1400);
+})();
+</script>
+</body>
+</html>

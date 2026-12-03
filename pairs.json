@@ -2,99 +2,134 @@
  "sides": [
   {
    "key": "a",
-   "label": "A \u00b7 Current"
+   "short": "A",
+   "label": "A \u00b7 Current prompts"
   },
   {
-   "key": "c",
-   "label": "C \u00b7 One idea per page"
+   "key": "plus",
+   "short": "A+",
+   "label": "A+ \u00b7 Current prompts with two additions"
   }
  ],
  "pairs": [
   {
-   "id": "plumber",
-   "prompt": "A landing page for a family-run emergency plumbing company in Leeds. 24-hour call-out, fixed prices, been trading since 1998. Main goal: get people to call.",
-   "name": "Plumber",
-   "time": {
-    "a": "40 s",
-    "c": "34 s"
-   },
-   "cost": {
-    "a": "about $0.46",
-    "c": "about $0.40"
-   }
-  },
-  {
-   "id": "dentist",
-   "prompt": "A page for a small dental practice welcoming new patients. Nervous patients are a focus. Goal: book a first check-up online.",
-   "name": "Dentist",
-   "time": {
-    "a": "39 s",
-    "c": "37 s"
-   },
-   "cost": {
-    "a": "about $0.48",
-    "c": "about $0.41"
-   }
-  },
-  {
-   "id": "exec-coach",
-   "prompt": "A sales page for a leadership coach who works with first-time managers in tech. Six-month one-to-one programme. Goal: book an intro call.",
-   "name": "Leadership coach",
-   "time": {
-    "a": "34 s",
-    "c": "36 s"
-   },
-   "cost": {
-    "a": "about $0.44",
-    "c": "about $0.44"
-   }
-  },
-  {
-   "id": "yoga-studio",
-   "prompt": "A page for a neighbourhood yoga studio's four-week beginners course starting next month. Goal: reserve a place.",
-   "name": "Yoga studio",
+   "id": "fitness-coaching",
+   "name": "Fitness coaching \u00b7 deleted",
+   "prompt": "Create a service sales page with images, pricing, reviews, urgency, and a Buy Now button. My service is online fitness/performance coaching",
    "time": {
     "a": "35 s",
-    "c": "37 s"
+    "plus": "36 s"
    },
    "cost": {
-    "a": "about $0.45",
-    "c": "about $0.42"
+    "a": "$0.42",
+    "plus": "$0.40"
    }
   },
   {
-   "id": "webinar",
-   "prompt": "A registration page for a free 45-minute webinar on pricing for freelance designers, held live on Zoom. Goal: register.",
-   "name": "Webinar",
+   "id": "video-sales-letter",
+   "name": "Video sales page \u00b7 deleted",
+   "prompt": "Create me a landing page it should consist of 2 sections, the first section should be a Heading in the middle with a VSL below it with a button below that saying \" Book a Sales Call \". The second section should previous work / case studies. The footer and header should have the logo on the left and on the right side should have a menu saying Clients | (Linkedin icon) next to it button Book a Call.",
    "time": {
-    "a": "38 s",
-    "c": "46 s"
+    "a": "27 s",
+    "plus": "28 s"
    },
    "cost": {
-    "a": "about $0.46",
-    "c": "about $0.42"
+    "a": "$0.34",
+    "plus": "$0.36"
    }
   },
   {
-   "id": "yoga-test",
-   "name": "Yoga \u00b7 small additions to A",
-   "prompt": "A page for a neighbourhood yoga studio's four-week beginners course starting next month. Goal: reserve a place.",
-   "a": "pages/yoga-studio.truth.html",
-   "c": "pages/yoga-studio.section.html",
-   "labels": {
-    "a": "A + invent nothing",
-    "c": "A + one section from the subject"
-   },
-   "note": "A one-page test. Left: today's prompts plus one instruction, \"invent nothing\". Right: today's prompts plus \"build one section from the subject's own world\". Compare both with A on the Yoga studio tab.",
+   "id": "car-protection-offer",
+   "name": "Car paint protection offer \u00b7 deleted",
+   "prompt": "Create a lead generation page focused on capturing email signups. Include a strong headline promising a specific benefit, a subheadline that addresses the visitor's pain point, a lead magnet section (what they get in exchange for their email), 3-4 bullet points of value, social proof, and a clean form asking for name and email only. Keep it focused \u2014 one goal, one CTA, no navigation. The offer is 5% off any PPF package. Complementary windshield coating, complementary two week checkup.",
    "time": {
-    "a": "Time not recorded",
-    "c": "Time not recorded"
+    "a": "36 s",
+    "plus": "28 s"
    },
    "cost": {
-    "a": "about $0.50",
-    "c": "about $0.51"
+    "a": "$0.41",
+    "plus": "$0.35"
+   }
+  },
+  {
+   "id": "homebuyer-checklist",
+   "name": "Homebuyer checklist \u00b7 published",
+   "prompt": "Create a simple signup page titled \u201cGet Your Free Austin Homebuyer Checklist.\u201d Add one required field for the visitor\u2019s email address and a button that says \u201cSend Me the Checklist.\u201d Include this line: \u201cBuying a home in Austin? Get a checklist of what to look for and what to ask before you make an offer.\u201d I already have the PDF and will connect it after the page is built.",
+   "time": {
+    "a": "22 s",
+    "plus": "26 s"
+   },
+   "cost": {
+    "a": "$0.27",
+    "plus": "$0.32"
+   }
+  },
+  {
+   "id": "recognition-wall",
+   "name": "Staff recognition form \u00b7 published",
+   "prompt": "I need a landing page that will be used to collect form submissions. Employees will submit information about what military branch they've served in. we will collect that information to make a recognition wall in the office.",
+   "time": {
+    "a": "33 s",
+    "plus": "32 s"
+   },
+   "cost": {
+    "a": "$0.39",
+    "plus": "$0.37"
+   }
+  },
+  {
+   "id": "advisor-webinar",
+   "name": "Adviser webinar \u00b7 published",
+   "prompt": "I want to create a landing page for my upcoming webinar\n\nHeadline: The 2027 Digital Gameplan.\n\nSubheadline: Discover the digital marketing framework we've used to help financial advisors build their prospecting and production systems.\n\nThree learning outcomes: How to identify your best audience, generate qualified prospects and convert them into appointments.\n\nCredibility: Your actual FA case studies and experience, with appropriate context.\n\nRegistration form: Name, email and WhatsApp number, followed by a clear \"Reserve My Seat\" CTA.",
+   "time": {
+    "a": "37 s",
+    "plus": "32 s"
+   },
+   "cost": {
+    "a": "$0.42",
+    "plus": "$0.37"
+   }
+  },
+  {
+   "id": "activity-book",
+   "name": "Children's activity book \u00b7 left unpublished",
+   "prompt": "Create a product sales page with images, pricing, reviews, urgency, and a Buy Now button. My product is\n\nChildren book activity",
+   "time": {
+    "a": "34 s",
+    "plus": "36 s"
+   },
+   "cost": {
+    "a": "$0.39",
+    "plus": "$0.41"
+   }
+  },
+  {
+   "id": "it-provider",
+   "name": "IT provider switch \u00b7 left unpublished",
+   "prompt": "Create a landing page that generates leads around changing IT provider, reinforce that it is easy, painless and we have done 100\u2019s of them. Minimal downtime or hassle.",
+   "time": {
+    "a": "35 s",
+    "plus": "37 s"
+   },
+   "cost": {
+    "a": "$0.41",
+    "plus": "$0.41"
+   }
+  },
+  {
+   "id": "mortgage-webinar",
+   "name": "Mortgage webinar \u00b7 left unpublished",
+   "prompt": "i'm hosting a webinar on 11/11/26 2 7pm called buying at 7% what next. i want to connect a landing page for fb ads that will funnel to get response. can you assist me with setting up a landing page for the webinar",
+   "time": {
+    "a": "31 s",
+    "plus": "31 s"
+   },
+   "cost": {
+    "a": "$0.36",
+    "plus": "$0.36"
    }
   }
  ],
- "footnote": "Time is the plan and HTML steps in the trial script, with images generated alongside; it leaves out the rest of the production pipeline. Cost is an estimate: measured HTML output tokens, an assumed 22,000 input and 3,600 plan output tokens, Opus at $5 and $25 per million tokens, and about $0.01 per image."
+ "intro": "",
+ "footnote": "Prompts are real requests with names and other identifying details removed or changed; the label after each name says what the person did with the page they got. Both versions were generated fresh for this comparison on the same model. Time covers the plan and HTML steps with images generated alongside, not the full production pipeline. Cost is from token counts at $5 and $25 per million tokens plus about $0.01 per image."
 }
