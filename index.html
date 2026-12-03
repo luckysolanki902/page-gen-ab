@@ -4,99 +4,162 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>A / B</title>
+<title>Page comparison</title>
 <style>
-  :root { --bg:#f4f4f2; --panel:#fff; --ink:#16181b; --muted:#6b7077; --line:#dcdcd7; --on:#16181b; --on-ink:#fff; }
+  :root {
+    --bg:#f3f2ee; --panel:#ffffff; --ink:#15171a; --muted:#666c74; --line:#dedcd5; --soft:#ebe9e3;
+    --accent:#2b59c3; --chip:#eef1f6; --chip-ink:#2a3550;
+  }
   @media (prefers-color-scheme: dark) {
-    :root { --bg:#131416; --panel:#1c1e21; --ink:#eceef0; --muted:#9aa0a8; --line:#2c2f34; --on:#eceef0; --on-ink:#131416; }
+    :root { --bg:#121315; --panel:#1b1d20; --ink:#eceef0; --muted:#9aa0a8; --line:#2b2e33; --soft:#202327;
+      --accent:#8fb0ff; --chip:#232830; --chip-ink:#c9d4ea; }
   }
   * { box-sizing: border-box; }
   html, body { height: 100%; margin: 0; }
-  body { background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; display: flex; flex-direction: column; }
-  header { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--line); }
-  .group { display: flex; flex-wrap: wrap; gap: 4px; }
+  body { background: var(--bg); color: var(--ink); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; display: flex; flex-direction: column; }
+  button { font: inherit; color: var(--ink); cursor: pointer; }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .top { background: var(--panel); border-bottom: 1px solid var(--line); padding: 12px 20px 0; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
+  .title { font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
   .spacer { flex: 1; }
-  button { font: inherit; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
-  button[aria-pressed="true"] { background: var(--on); color: var(--on-ink); border-color: var(--on); }
-  button:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; }
-  #prompt { padding: 8px 16px; color: var(--muted); border-bottom: 1px solid var(--line); min-height: 36px; }
-  main { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); }
-  .pane { background: var(--bg); display: flex; flex-direction: column; min-width: 0; min-height: 0; }
-  .label { padding: 6px 16px; font-weight: 700; font-size: 16px; display: flex; justify-content: space-between; align-items: center; }
-  .label a { font-weight: 400; font-size: 13px; color: var(--muted); }
-  .stage { flex: 1; min-height: 0; position: relative; overflow: hidden; }
+  .seg { display: inline-flex; background: var(--soft); border-radius: 8px; padding: 3px; gap: 2px; }
+  .seg button { border: 0; background: transparent; border-radius: 6px; padding: 5px 12px; color: var(--muted); font-weight: 600; }
+  .seg button[aria-pressed="true"] { background: var(--panel); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+  .ctl { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
+  .tabs { display: flex; gap: 4px; margin-top: 12px; overflow-x: auto; scrollbar-width: thin; }
+  .tabs button { border: 0; background: transparent; padding: 9px 14px; color: var(--muted); font-weight: 600; white-space: nowrap; border-bottom: 2px solid transparent; }
+  .tabs button:hover { color: var(--ink); }
+  .tabs button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+
+  .brief { padding: 14px 20px; border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
+  .brief .k { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  blockquote { margin: 0; padding: 2px 0 2px 14px; border-left: 3px solid var(--accent); font-size: 16px; line-height: 1.5; max-width: 110ch; white-space: pre-line; max-height: 4.6em; overflow: hidden; }
+  blockquote.open { max-height: none; }
+  .more { justify-self: start; border: 0; background: none; padding: 0; color: var(--accent); font-size: 13px; }
+  .note { color: var(--muted); font-size: 13px; max-width: 110ch; }
+
+  main { flex: 1; min-height: 0; display: grid; gap: 12px; padding: 12px; }
+  .pane { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; }
+  .head { display: flex; align-items: center; gap: 10px; padding: 9px 14px; border-bottom: 1px solid var(--line); }
+  .head .name { font-weight: 700; font-size: 15px; }
+  .chip { background: var(--chip); color: var(--chip-ink); border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .head a { margin-left: auto; color: var(--muted); font-size: 13px; text-decoration: none; white-space: nowrap; }
+  .head a:hover { color: var(--ink); text-decoration: underline; }
+  .stage { flex: 1; min-height: 0; position: relative; overflow: hidden; background: var(--soft); }
   iframe { position: absolute; top: 0; left: 0; border: 0; background: #fff; transform-origin: 0 0; }
+  .foot { padding: 0 20px 10px; color: var(--muted); font-size: 12px; }
   @media (max-width: 760px) {
-    main { grid-template-columns: 1fr; grid-auto-rows: 80vh; overflow: auto; }
     body { height: auto; min-height: 100%; }
+    main { grid-template-columns: 1fr !important; grid-auto-rows: 82vh; }
+    .ctl.sync { display: none; }
   }
 </style>
 </head>
 <body>
-<header>
-  <div class="group" id="tabs" role="group" aria-label="Page"></div>
-  <div class="spacer"></div>
-  <div class="group" id="show" role="group" aria-label="Versions shown"></div>
-  <div class="group" role="group" aria-label="Screen size">
-    <button data-w="1440" aria-pressed="true">Desktop</button>
-    <button data-w="390" aria-pressed="false">Phone</button>
+<div class="top">
+  <div class="bar">
+    <span class="title">Page comparison</span>
+    <div class="spacer"></div>
+    <div class="ctl"><span>Show</span><div class="seg" id="show" role="group" aria-label="Versions shown"></div></div>
+    <div class="ctl"><span>Screen</span><div class="seg" role="group" aria-label="Screen size">
+      <button data-w="1440" aria-pressed="true">Desktop</button><button data-w="390" aria-pressed="false">Phone</button></div></div>
+    <div class="ctl sync"><div class="seg"><button id="sync" aria-pressed="true" title="Scroll all versions together">Scroll together</button></div></div>
   </div>
-</header>
-<div id="prompt"></div>
+  <div class="tabs" id="tabs" role="group" aria-label="Page"></div>
+</div>
+<div class="brief">
+  <span class="k">Prompt</span>
+  <blockquote id="prompt"></blockquote>
+  <button class="more" id="more" hidden>Show full prompt</button>
+  <div class="note" id="note" hidden></div>
+</div>
 <main id="panes"></main>
+<div class="foot" id="foot"></div>
 <script>
 (async function () {
   const cfg = await (await fetch("pairs.json")).json();
-  const pairs = Array.isArray(cfg) ? cfg : cfg.pairs;
-  const sides = (cfg.sides || [{ key: "a", label: "A · Current" }, { key: "b", label: "B · With the new skill set" }]);
-  const tabs = document.getElementById("tabs"), prompt = document.getElementById("prompt"), main = document.getElementById("panes");
-  let width = 1440, shown = new Set(sides.filter((s) => s.on !== false).map((s) => s.key));
-  const frames = {};
-  const showBar = document.getElementById("show");
+  const pairs = cfg.pairs, sides = cfg.sides;
+  const $ = (id) => document.getElementById(id);
+  const tabs = $("tabs"), main = $("panes"), promptEl = $("prompt"), more = $("more"), note = $("note");
+  $("foot").textContent = cfg.footnote || "";
+  let width = 1440, sync = true, current = 0, lock = false;
+  const shown = new Set(sides.map((s) => s.key)), frames = {};
+
   for (const s of sides) {
     const sec = document.createElement("section"); sec.className = "pane";
-    sec.innerHTML = '<div class="label"><span></span><a target="_blank" rel="noopener">Open full page</a></div><div class="stage"><iframe></iframe></div>';
-    sec.querySelector("span").textContent = s.label; sec.querySelector("iframe").title = s.label;
+    sec.innerHTML = '<div class="head"><span class="name"></span><span class="chip" hidden></span><a target="_blank" rel="noopener">Open full page ↗</a></div><div class="stage"><iframe></iframe></div>';
     main.appendChild(sec); frames[s.key] = sec;
-    const t = document.createElement("button"); t.textContent = s.key.toUpperCase(); t.setAttribute("aria-pressed", String(shown.has(s.key)));
-    t.addEventListener("click", () => { shown.has(s.key) ? shown.size > 1 && shown.delete(s.key) : shown.add(s.key); t.setAttribute("aria-pressed", String(shown.has(s.key))); layout(); });
-    showBar.appendChild(t);
+    const f = sec.querySelector("iframe"); f.title = s.label;
+    f.addEventListener("load", () => {
+      try {
+        f.contentWindow.addEventListener("scroll", () => {
+          if (!sync || lock) return;
+          const d = f.contentDocument.documentElement, max = d.scrollHeight - f.contentWindow.innerHeight;
+          const ratio = max > 0 ? f.contentWindow.scrollY / max : 0;
+          lock = true;
+          for (const o of sides) {
+            if (o.key === s.key || !shown.has(o.key)) continue;
+            const w = frames[o.key].querySelector("iframe").contentWindow, od = w.document.documentElement;
+            w.scrollTo(0, ratio * (od.scrollHeight - w.innerHeight));
+          }
+          requestAnimationFrame(() => requestAnimationFrame(() => { lock = false; }));
+        }, { passive: true });
+      } catch (e) {}
+    });
+    const t = document.createElement("button"); t.textContent = s.key.toUpperCase(); t.title = s.label; t.setAttribute("aria-pressed", "true");
+    t.addEventListener("click", () => {
+      if (shown.has(s.key)) { if (shown.size > 1) shown.delete(s.key); } else shown.add(s.key);
+      t.setAttribute("aria-pressed", String(shown.has(s.key))); layout();
+    });
+    $("show").appendChild(t);
   }
   function layout() {
     for (const s of sides) frames[s.key].style.display = shown.has(s.key) ? "" : "none";
-    if (matchMedia("(min-width: 761px)").matches) main.style.gridTemplateColumns = "repeat(" + shown.size + ", minmax(0, 1fr))"; else main.style.gridTemplateColumns = "";
+    main.style.gridTemplateColumns = "repeat(" + shown.size + ", minmax(0, 1fr))";
     fit();
   }
   function fit() {
     for (const s of sides) {
-      const f = frames[s.key].querySelector("iframe"), stage = f.parentElement;
-      const sw = stage.clientWidth, sh = stage.clientHeight; if (!sw) continue;
+      const f = frames[s.key].querySelector("iframe"), stage = f.parentElement, sw = stage.clientWidth, sh = stage.clientHeight;
+      if (!sw) continue;
       const scale = Math.min(1, sw / width);
       f.style.width = width + "px"; f.style.height = Math.ceil(sh / scale) + "px";
       f.style.transform = "scale(" + scale + ")"; f.style.left = Math.max(0, (sw - width * scale) / 2) + "px";
     }
   }
   function show(i) {
-    const p = pairs[i];
+    current = i; const p = pairs[i];
     for (const s of sides) {
-      const src = p[s.key] || "pages/" + p.id + "." + s.key + ".html";
-      frames[s.key].querySelector("iframe").src = src; frames[s.key].querySelector("a").href = src;
+      const el = frames[s.key], src = p[s.key] || "pages/" + p.id + "." + s.key + ".html";
+      el.querySelector("iframe").src = src; el.querySelector("a").href = src;
+      el.querySelector(".name").textContent = (p.labels && p.labels[s.key]) || s.label;
+      const chip = el.querySelector(".chip"), t = p.time && p.time[s.key];
+      chip.hidden = !t; chip.textContent = !t ? "" : /^\d/.test(t) ? "Generated in " + t : t;
     }
-    for (const s of sides) frames[s.key].querySelector("span").textContent = (p.labels && p.labels[s.key]) || s.label;
-    prompt.textContent = p.prompt;
+    promptEl.textContent = p.prompt; promptEl.classList.remove("open");
+    more.hidden = promptEl.scrollHeight <= promptEl.clientHeight + 2; more.textContent = "Show full prompt";
+    note.hidden = !p.note; note.textContent = p.note || "";
     [...tabs.children].forEach((b, n) => b.setAttribute("aria-pressed", String(n === i)));
     try { history.replaceState(null, "", "#" + p.id); } catch (e) {}
+    fit();
   }
+  more.addEventListener("click", () => { const o = promptEl.classList.toggle("open"); more.textContent = o ? "Show less" : "Show full prompt"; fit(); });
   pairs.forEach((p, i) => { const b = document.createElement("button"); b.textContent = p.name; b.addEventListener("click", () => show(i)); tabs.appendChild(b); });
   document.querySelectorAll("button[data-w]").forEach((b) => b.addEventListener("click", () => {
     width = Number(b.dataset.w);
     document.querySelectorAll("button[data-w]").forEach((o) => o.setAttribute("aria-pressed", String(o === b))); fit();
   }));
-  window.addEventListener("resize", layout);
+  $("sync").addEventListener("click", (e) => { sync = !sync; e.currentTarget.setAttribute("aria-pressed", String(sync)); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") show((current + 1) % pairs.length);
+    if (e.key === "ArrowLeft") show((current - 1 + pairs.length) % pairs.length);
+  });
+  window.addEventListener("resize", fit);
   const start = pairs.findIndex((p) => "#" + p.id === location.hash);
-  show(start < 0 ? 0 : start); layout();
+  layout(); show(start < 0 ? 0 : start);
 })();
 </script>
-
 </body>
 </html>

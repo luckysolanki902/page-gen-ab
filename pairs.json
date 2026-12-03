@@ -13,38 +13,64 @@
   {
    "id": "plumber",
    "prompt": "A landing page for a family-run emergency plumbing company in Leeds. 24-hour call-out, fixed prices, been trading since 1998. Main goal: get people to call.",
-   "name": "Plumber"
+   "name": "Plumber",
+   "time": {
+    "a": "40 s",
+    "c": "34 s"
+   }
   },
   {
    "id": "dentist",
    "prompt": "A page for a small dental practice welcoming new patients. Nervous patients are a focus. Goal: book a first check-up online.",
-   "name": "Dentist"
+   "name": "Dentist",
+   "time": {
+    "a": "39 s",
+    "c": "37 s"
+   }
   },
   {
    "id": "exec-coach",
    "prompt": "A sales page for a leadership coach who works with first-time managers in tech. Six-month one-to-one programme. Goal: book an intro call.",
-   "name": "Leadership coach"
+   "name": "Leadership coach",
+   "time": {
+    "a": "34 s",
+    "c": "36 s"
+   }
   },
   {
    "id": "yoga-studio",
    "prompt": "A page for a neighbourhood yoga studio's four-week beginners course starting next month. Goal: reserve a place.",
-   "name": "Yoga studio"
+   "name": "Yoga studio",
+   "time": {
+    "a": "35 s",
+    "c": "37 s"
+   }
   },
   {
    "id": "webinar",
    "prompt": "A registration page for a free 45-minute webinar on pricing for freelance designers, held live on Zoom. Goal: register.",
-   "name": "Webinar"
+   "name": "Webinar",
+   "time": {
+    "a": "38 s",
+    "c": "46 s"
+   }
   },
   {
    "id": "yoga-test",
    "name": "Yoga \u00b7 small additions to A",
-   "prompt": "A page for a neighbourhood yoga studio's four-week beginners course starting next month. Goal: reserve a place.  (Left: today's prompts plus \"invent nothing\". Right: today's prompts plus \"one section from the subject's world\". Compare with A on the Yoga studio tab.)",
+   "prompt": "A page for a neighbourhood yoga studio's four-week beginners course starting next month. Goal: reserve a place.",
    "a": "pages/yoga-studio.truth.html",
    "c": "pages/yoga-studio.section.html",
    "labels": {
     "a": "A + invent nothing",
     "c": "A + one section from the subject"
+   },
+   "note": "A one-page test. Left: today's prompts plus one instruction, \"invent nothing\". Right: today's prompts plus \"build one section from the subject's own world\". Compare both with A on the Yoga studio tab.",
+   "time": {
+    "a": "Time not recorded",
+    "c": "Time not recorded"
    }
   }
- ]
+ ],
+ "footnote": "Times are the plan and HTML steps in the trial script, with images generated alongside. They leave out the rest of the production pipeline, so compare them with each other, not with production."
 }
