@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four Mondays. Twelve Mats. Your First Real Yoga Practice. — Hollow Oak Yoga</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=Work%20Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#2F4A3A;--secondary:#C9A27E;--accent:#D9532B;--bg:#F4EEE3;--text:#1F1B16;--accent-ink:#B8401C}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:hidden;max-width:100%;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Work Sans",sans-serif;font-size:clamp(16px,1.1vw,18px);line-height:1.6}
+h1,h2,h3{font-family:Fraunces,serif;margin:0;font-weight:400;letter-spacing:-.02em;line-height:1.05}
+p{margin:0}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(20px,5vw,64px)}
+section{padding-block:clamp(72px,10vw,140px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:16px 26px;border-radius:4px;font-size:1rem;transition:transform .2s,background .2s;min-height:52px;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{transform:translateY(-2px);background:var(--accent-ink)}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(244,238,227,.95);backdrop-filter:blur(8px);border-bottom:1px solid rgba(31,27,22,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:16px}
+.brand{font-family:Fraunces,serif;font-weight:700;font-size:1.3rem;color:var(--primary);text-decoration:none;white-space:nowrap}
+.links{display:flex;gap:28px;margin-left:auto;margin-right:32px}
+.links a{color:var(--text);text-decoration:none;font-size:.95rem}
+.links a:hover{color:var(--primary);text-decoration:underline}
+.nav .btn{padding:10px 18px;min-height:42px;font-size:.92rem}
+@media(max-width:820px){.links{display:none}}
+@media(max-width:480px){.nav .btn{font-size:.8rem;padding:8px 12px}.brand{font-size:1.05rem}}
+/* hero */
+#hero{position:relative;min-height:calc(100svh - 74px);display:flex;align-items:flex-end;padding:0;color:#fff;overflow:hidden}
+#hero .bg{position:absolute;inset:0}
+#hero .bg img{width:100%;height:100%;object-fit:cover;object-position:center 60%}
+#hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,26,21,.85) 0%,rgba(20,26,21,.6) 45%,rgba(20,26,21,.15) 100%)}
+#hero .wrap{position:relative;z-index:2;width:100%;padding-block:clamp(48px,8vw,96px)}
+#hero h1{font-size:clamp(3rem,9vw,8.4rem);font-weight:300;line-height:.95;letter-spacing:-.035em}
+#hero h1 em{font-style:italic;color:#F1D7BE}
+.hero-sub{font-size:clamp(1.05rem,1.6vw,1.35rem);max-width:40ch;margin:24px 0 32px;color:#F4EEE3}
+.scarcity{margin-top:14px;font-size:.88rem;color:#EDE3D3}
+.scarcity b{color:#fff}
+/* for-you */
+.split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.split h2{font-size:clamp(2rem,4vw,3.4rem);margin-bottom:32px}
+.yes li,.no li{list-style:none;display:flex;gap:14px;padding:18px 0;border-top:1px solid rgba(31,27,22,.14);font-size:1.1rem}
+ul{padding:0;margin:0}
+.yes li svg{color:var(--primary);flex:none;margin-top:3px}
+.no{background:#EAE0CF;padding:clamp(28px,4vw,44px);border-radius:6px}
+.no h2{font-size:clamp(1.6rem,2.6vw,2.2rem)}
+.no li{color:#4A4238}.no li svg{color:#7A6A57;flex:none;margin-top:3px}
+.note{margin-top:28px;font-family:Fraunces,serif;font-style:italic;font-size:1.25rem;color:var(--primary)}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}}
+/* mat map */
+#mat-map{background:#EBE2D3}
+.mm-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:48px}
+.mm-head h2{font-size:clamp(2.2rem,5vw,4.2rem)}
+.mm-head h2 span{color:var(--accent-ink);font-style:italic}
+.count{font-size:1.05rem}
+.count strong{font-family:Fraunces,serif;font-size:2rem;color:var(--primary)}
+.floor{position:relative;background:#D9C3A4;background-image:repeating-linear-gradient(90deg,rgba(120,85,50,.12) 0 2px,transparent 2px 64px);border:10px solid #5C4A38;border-radius:4px;padding:clamp(18px,3vw,36px)}
+.window{height:14px;background:linear-gradient(90deg,#BFD8E3,#E6F1F4,#BFD8E3);border:2px solid #5C4A38;margin:-6px auto 10px;width:72%;position:relative}
+.label{text-align:center;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:#4A3A28;font-weight:600}
+.teacher-mat{width:min(200px,40%);height:56px;margin:12px auto 34px;background:var(--primary);color:#F4EEE3;display:grid;place-items:center;border-radius:4px;font-size:.85rem;font-weight:500}
+.mats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2.4vw,30px)}
+.mat{aspect-ratio:1/1.9;max-height:150px;width:100%;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.9rem;font-family:inherit;transition:transform .2s,background .2s}
+.mat.taken{background:var(--accent-ink);color:#fff;border:0}
+.mat.taken small{opacity:.85;font-size:.7rem}
+.mat.open{background:rgba(244,238,227,.55);border:2px dashed var(--primary);color:var(--primary);cursor:pointer;font-weight:600}
+.mat.open:hover,.mat.open:focus-visible{transform:translateY(-3px);background:#F4EEE3;outline:none}
+.mat.picked{background:var(--primary);color:#fff;border-style:solid}
+.backwall{margin-top:26px;border-top:4px solid #5C4A38;padding-top:8px}
+.caption{margin-top:28px;display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+.caption p{font-family:Fraunces,serif;font-style:italic;font-size:1.2rem;max-width:44ch}
+#pickmsg{font-weight:500;color:var(--primary);min-height:1.6em}
+@media(max-width:760px){.mm-head{grid-template-columns:minmax(0,1fr)}.mat{font-size:.72rem}}
+/* weeks */
+.weeks-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,90px)}
+.weeks-grid h2{font-size:clamp(2.2rem,4.5vw,3.8rem)}
+.weeks-grid .side p{margin:22px 0 28px;max-width:38ch}
+.weeks-grid .side img{aspect-ratio:4/3;width:100%;object-fit:cover;border-radius:4px;margin-top:32px}
+.wk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;padding:28px 0;border-top:1px solid rgba(31,27,22,.15)}
+.wk:last-child{border-bottom:1px solid rgba(31,27,22,.15)}
+.wk .n{font-family:Fraunces,serif;font-size:clamp(2.8rem,5vw,4rem);font-weight:300;line-height:1;color:var(--secondary);width:1.2em}
+.wk .d{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:#6B5A44;font-weight:600}
+.wk h3{font-size:clamp(1.35rem,2.2vw,1.8rem);margin:6px 0}
+.wk p{color:#4A4238;font-size:.95rem}
+@media(max-width:860px){.weeks-grid{grid-template-columns:minmax(0,1fr)}}
+/* teacher */
+#teacher{background:var(--secondary)}
+.t-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:center}
+.t-photo{position:relative}
+.t-photo img{aspect-ratio:3/4;width:100%;object-fit:cover;border-radius:2px;box-shadow:24px 24px 0 var(--primary)}
+.t-copy blockquote{margin:0;font-family:Fraunces,serif;font-style:italic;font-weight:300;font-size:clamp(1.9rem,3.8vw,3.2rem);line-height:1.15}
+.t-copy .who{margin-top:28px;font-weight:600;font-size:1.1rem}
+.t-copy .facts{display:flex;gap:40px;margin-top:28px;flex-wrap:wrap}
+.t-copy .facts b{display:block;font-family:Fraunces,serif;font-size:2.4rem;font-weight:400;line-height:1}
+.t-copy .facts span{font-size:.85rem}
+@media(max-width:760px){.t-grid{grid-template-columns:minmax(0,1fr)}.t-photo{max-width:420px;margin-right:24px}}
+/* proof */
+.rating{display:flex;align-items:center;gap:12px;font-weight:500;margin-bottom:40px}
+.stars{color:var(--accent-ink);letter-spacing:2px}
+.big-q{font-family:Fraunces,serif;font-style:italic;font-weight:300;font-size:clamp(2.2rem,6vw,5.4rem);line-height:1.05;letter-spacing:-.025em;max-width:18ch}
+.big-q::before{content:"“";color:var(--secondary)}
+.attrib{margin-top:24px;font-size:.95rem}
+.small-qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:72px}
+.small-qs figure{margin:0;padding:28px;background:#EAE0CF;border-radius:6px}
+.small-qs blockquote{margin:0 0 14px;font-size:1.1rem}
+.small-qs figcaption{font-size:.85rem;color:#5A4E40}
+.stats{display:flex;flex-wrap:wrap;gap:clamp(24px,6vw,80px);margin-top:64px;padding-top:32px;border-top:1px solid rgba(31,27,22,.15)}
+.stats b{font-family:Fraunces,serif;font-size:clamp(2.2rem,4vw,3.2rem);font-weight:400;color:var(--primary);display:block;line-height:1}
+.stats span{font-size:.88rem}
+@media(max-width:700px){.small-qs{grid-template-columns:minmax(0,1fr)}}
+/* close */
+#close{background:var(--primary);color:#F4EEE3;text-align:center}
+#close h2{font-size:clamp(2rem,5.4vw,4.6rem);font-weight:300;max-width:16ch;margin:0 auto}
+#close h2 em{color:var(--secondary)}
+#close p{margin:20px auto 36px;max-width:46ch;color:#E3DCCD}
+#close .fine{margin-top:22px;font-size:.88rem;color:#D8CFBD}
+footer{background:#1F1B16;color:#CFC6B6;font-size:.82rem;padding:28px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.hero-in{animation:heroIn .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes heroIn{from{opacity:0;transform:translateY(30px)}}
+.rv{transition:opacity .65s ease-out,transform .65s ease-out}
+.rv.pre{opacity:0;transform:translateY(32px)}
+@media(prefers-reduced-motion:reduce){.hero-in{animation:none}.rv{transition:none}.rv.pre{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap nav">
+<a class="brand" href="#hero">Hollow Oak Yoga</a>
+<nav class="links" aria-label="Main"><a href="#for-you">Is it for me?</a><a href="#mat-map">Pick a mat</a><a href="#weeks">The four weeks</a><a href="#teacher">Maya</a></nav>
+<a class="btn" href="#mat-map">Reserve my mat — £64</a>
+</div>
+</header>
+
+<main>
+<section id="hero">
+<div class="bg"><img src="img/yoga-studio.section.hero.jpg" alt="Sunlit Hollow Oak Yoga studio with mats, blocks and blankets laid out in rows"></div>
+<div class="wrap hero-in">
+<h1>Four Mondays.<br><em>Twelve mats.</em></h1>
+<p class="hero-sub">A beginners course that starts Monday 3 March, 7pm, and goes at your pace.</p>
+<a class="btn" href="#mat-map">Reserve my mat — £64 for 4 weeks</a>
+<p class="scarcity"><b>5 of 12 places left</b> · full refund until 24 Feb</p>
+</div>
+</section>
+
+<section id="for-you">
+<div class="wrap split">
+<div class="rv">
+<h2>This is for you if…</h2>
+<ul class="yes">
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg>You can't touch your toes — and aren't sure you ever have.</li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg>You haven't exercised properly in years.</li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg>You're anywhere from 25 to 70.</li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg>You're stiff from sitting at a desk all day.</li>
+</ul>
+<p class="note">If a YouTube video ever left you lost on your own living-room floor, you're exactly who we had in mind.</p>
+</div>
+<div class="no rv">
+<h2>Not for you if…</h2>
+<ul>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>You want a hot, sweaty power workout.</li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>You already practise every week.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="mat-map">
+<div class="wrap">
+<div class="mm-head rv">
+<h2>Here's the room. <span>Pick your mat.</span></h2>
+<p class="count"><strong id="openCount">5</strong> open · 7 taken · 12 mats, no more. Tap an outlined mat to hold it for all four Mondays.</p>
+</div>
+<div class="floor rv" aria-label="Top-down plan of the studio floor">
+<div class="window"></div>
+<p class="label">Window · Alder Street side</p>
+<div class="teacher-mat">Maya's mat</div>
+<div class="mats" id="mats"></div>
+<div class="backwall"><p class="label">Back wall · prop shelves</p></div>
+</div>
+<div class="caption">
+<p>Pick your spot by the window or the back wall — we hold it for all four weeks.</p>
+<div><p id="pickmsg" aria-live="polite"></p><a class="btn" href="#close" id="midcta">Reserve my mat — £64 for 4 weeks</a></div>
+</div>
+</div>
+</section>
+
+<section id="weeks">
+<div class="wrap weeks-grid">
+<div class="side rv">
+<h2>What happens on each Monday</h2>
+<p>Every session is 75 minutes, 7pm sharp. Mats, blocks, straps and blankets are provided — just wear something you can move in.</p>
+<img src="img/yoga-studio.section.beginners-class.jpg" alt="Mixed-age beginners at Hollow Oak Yoga using blocks and straps in a forward fold">
+</div>
+<ol style="padding:0;margin:0;list-style:none">
+<li class="wk rv"><span class="n">1</span><div><span class="d">Monday 3 March</span><h3>Breath &amp; standing</h3><p>How to stand, how to breathe, and how to stop worrying about what everyone else is doing.</p></div></li>
+<li class="wk rv"><span class="n">2</span><div><span class="d">Monday 10 March</span><h3>Sun salutations, slowed down</h3><p>The sequence every class uses, broken into pieces you can actually follow.</p></div></li>
+<li class="wk rv"><span class="n">3</span><div><span class="d">Monday 17 March</span><h3>Hips, backs, using props</h3><p>Where desk-stiffness lives — and how a block makes any pose reachable.</p></div></li>
+<li class="wk rv"><span class="n">4</span><div><span class="d">Monday 24 March</span><h3>A full 45-min flow you can do at home</h3><p>You leave with a printed sequence and the confidence to roll your own mat out.</p></div></li>
+</ol>
+</div>
+</section>
+
+<section id="teacher">
+<div class="wrap t-grid">
+<div class="t-photo rv"><img src="img/yoga-studio.section.teacher-portrait.jpg" alt="Portrait of Maya Ellis, teacher at Hollow Oak Yoga"></div>
+<div class="t-copy rv">
+<blockquote>“I keep it to twelve so I can learn every name by week one.”</blockquote>
+<p class="who">Maya Ellis, lead teacher at Hollow Oak Yoga</p>
+<div class="facts"><div><b>11</b><span>years teaching</span></div><div><b>400+</b><span>beginners through this course</span></div></div>
+</div>
+</div>
+</section>
+
+<section id="proof">
+<div class="wrap">
+<p class="rating rv"><span class="stars" aria-hidden="true">★★★★★</span> 4.9 from 186 Google reviews</p>
+<blockquote class="big-q rv">I was the stiffest person in the room and nobody cared. I now go three times a week.</blockquote>
+<p class="attrib">— David R., 58, retired postman</p>
+<div class="small-qs">
+<figure class="rv"><blockquote>“After night shifts my back was wrecked. Maya showed me three poses I now do in the staff room.”</blockquote><figcaption>Leila M., nurse</figcaption></figure>
+<figure class="rv"><blockquote>“I'd quit four YouTube channels. Having someone actually adjust my feet changed everything.”</blockquote><figcaption>Sam O., software tester</figcaption></figure>
+</div>
+<div class="stats">
+<div><b data-count="412">412</b><span>graduates</span></div>
+<div><b data-count="81" data-suffix="%">81%</b><span>stay on for weekly classes</span></div>
+<div><b data-count="12">12</b><span>max per course</span></div>
+</div>
+</div>
+</section>
+
+<section id="close">
+<div class="wrap rv">
+<h2>£64 · 4 sessions · 12 places · <em>starts 3 March.</em></h2>
+<p>Full refund until 24 Feb, no questions. Find us at 14 Alder Street, two minutes from the bus stop.</p>
+<a class="btn" href="#mat-map">Reserve my mat — £64 for 4 weeks</a>
+<p class="fine">5 of 12 places left</p>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2025 Hollow Oak Yoga · 14 Alder Street</span><span>Mondays, 7pm · Beginners welcome</span></div></footer>
+
+<script>
+(function(){
+var mats=[["Priya",1],["",0],["Tom",1],["Ana",1],["",0],["Grace",1],["",0],["Owen",1],["Ruth",1],["",0],["Jide",1],["",0]];
+var box=document.getElementById('mats'),msg=document.getElementById('pickmsg'),cnt=document.getElementById('openCount');
+mats.forEach(function(m,i){
+var row=Math.floor(i/4)+1,pos=row===1?'by the window':row===3?'by the back wall':'middle row';
+var b=document.createElement(m[1]?'div':'button');
+b.className='mat '+(m[1]?'taken':'open');
+if(m[1]){b.innerHTML=m[0]+'<small>taken</small>';b.setAttribute('aria-label','Mat taken by '+m[0]);}
+else{b.type='button';b.textContent='Open';b.setAttribute('aria-label','Open mat, row '+row+', '+pos);
+b.onclick=function(){box.querySelectorAll('.picked').forEach(function(p){p.classList.remove('picked');p.textContent='Open'});
+b.classList.add('picked');b.textContent='Yours';cnt.textContent='4';msg.textContent='Mat held '+pos+' — finish below to keep it for all four Mondays.';};}
+box.appendChild(b);});
+var els=[].slice.call(document.querySelectorAll('.rv'));
+if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target;setTimeout(function(){el.classList.remove('pre')},(el.dataset.i||0)*90);io.unobserve(el);}})},{threshold:.12});
+els.forEach(function(el){var r=el.getBoundingClientRect();if(r.top>innerHeight){el.dataset.i=[].indexOf.call(el.parentNode.children,el)%4;el.classList.add('pre');io.observe(el);}});
+setTimeout(function(){els.forEach(function(el){el.classList.remove('pre')})},2500);
+var st=document.querySelector('.stats');
+var so=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;so.disconnect();
+st.querySelectorAll('[data-count]').forEach(function(b){var t=+b.dataset.count,s=b.dataset.suffix||'',t0=performance.now();
+(function f(n){var p=Math.min((n-t0)/1200,1);b.textContent=Math.round(t*(1-Math.pow(1-p,3)))+s;if(p<1)requestAnimationFrame(f)})(t0);});},{threshold:.4});
+so.observe(st);
+})();
+</script>
+</body>
+</html>

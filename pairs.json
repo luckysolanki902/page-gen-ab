@@ -5,11 +5,6 @@
    "label": "A \u00b7 Current"
   },
   {
-   "key": "b",
-   "label": "B \u00b7 Style packs",
-   "on": false
-  },
-  {
    "key": "c",
    "label": "C \u00b7 One idea per page"
   }
@@ -39,6 +34,17 @@
    "id": "webinar",
    "prompt": "A registration page for a free 45-minute webinar on pricing for freelance designers, held live on Zoom. Goal: register.",
    "name": "Webinar"
+  },
+  {
+   "id": "yoga-test",
+   "name": "Yoga \u00b7 small additions to A",
+   "prompt": "A page for a neighbourhood yoga studio's four-week beginners course starting next month. Goal: reserve a place.  (Left: today's prompts plus \"invent nothing\". Right: today's prompts plus \"one section from the subject's world\". Compare with A on the Yoga studio tab.)",
+   "a": "pages/yoga-studio.truth.html",
+   "c": "pages/yoga-studio.section.html",
+   "labels": {
+    "a": "A + invent nothing",
+    "c": "A + one section from the subject"
+   }
   }
  ]
 }

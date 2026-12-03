@@ -82,6 +82,7 @@
       const src = p[s.key] || "pages/" + p.id + "." + s.key + ".html";
       frames[s.key].querySelector("iframe").src = src; frames[s.key].querySelector("a").href = src;
     }
+    for (const s of sides) frames[s.key].querySelector("span").textContent = (p.labels && p.labels[s.key]) || s.label;
     prompt.textContent = p.prompt;
     [...tabs.children].forEach((b, n) => b.setAttribute("aria-pressed", String(n === i)));
     try { history.replaceState(null, "", "#" + p.id); } catch (e) {}
