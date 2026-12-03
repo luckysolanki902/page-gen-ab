@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Rep — Walk Into Any Gym in 6 Weeks Like You've Been Going for Years</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo%20Black:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=Work%20Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#1f3a2e;--secondary:#c9b99a;--accent:#ff6b35;--bg:#f5f0e6;--text:#1b1b18;--h:'Archivo Black',Georgia,serif;--b:'Work Sans',system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:hidden;max-width:100%;margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--b);font-size:18px;line-height:1.6}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--h);font-weight:400;margin:0;letter-spacing:-.02em;line-height:1.02}
+p{margin:0}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(20px,5vw,64px)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--text);font-weight:600;text-decoration:none;padding:16px 26px;border-radius:999px;font-size:17px;transition:transform .2s,box-shadow .2s;min-height:52px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(255,107,53,.35)}
+.risk{font-size:14px;margin-top:14px;opacity:.85}
+section{position:relative}
+
+/* header */
+header{position:absolute;top:0;left:0;right:0;z-index:10;color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;padding-block:18px;gap:24px}
+.brand{font-family:var(--h);font-size:22px;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand svg{width:26px;height:26px}
+.links{display:flex;gap:28px;margin-left:auto;margin-right:32px}
+.links a{color:#fff;text-decoration:none;font-size:15px;opacity:.9}
+.nav .btn{padding:11px 20px;min-height:44px;font-size:15px}
+@media(max-width:820px){.links{display:none}.nav .btn{font-size:14px;padding:10px 14px}}
+
+/* hero */
+#hero{min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+#hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+#hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(15,25,20,.82) 0%,rgba(15,25,20,.6) 50%,rgba(15,25,20,.15) 100%),linear-gradient(0deg,rgba(15,25,20,.7),transparent 55%)}
+#hero .wrap{position:relative;z-index:2;width:100%;padding-block:140px 72px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:14px;background:rgba(245,240,230,.14);border:1px solid rgba(245,240,230,.35);padding:7px 14px;border-radius:999px;margin-bottom:26px}
+.chip b{color:#fff}
+#hero h1{font-size:clamp(52px,10vw,148px);letter-spacing:-.045em;line-height:.92}
+#hero .sub{font-size:clamp(18px,1.6vw,22px);max-width:36ch;margin:26px 0 34px;color:#f5f0e6}
+.h-in{animation:hin .9s cubic-bezier(.2,.7,.2,1) both}
+.h-in.d2{animation-delay:.15s}.h-in.d3{animation-delay:.3s}
+@keyframes hin{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+
+/* doorway */
+#the-doorway{padding-block:clamp(90px,12vw,160px)}
+.door-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,6vw,96px)}
+.door-grid h2{font-size:clamp(44px,6vw,84px);position:sticky;top:40px}
+.door-grid h2 small{display:block;font-family:var(--b);font-size:16px;letter-spacing:0;font-weight:500;margin-top:20px;line-height:1.5;max-width:30ch;color:#4a4a42}
+.fear{padding:34px 0;border-top:2px solid var(--text)}
+.fear:nth-child(2){margin-left:8%}.fear:nth-child(3){margin-left:3%}.fear:nth-child(4){margin-left:11%}
+.fear s{font-family:var(--h);font-size:clamp(26px,3.2vw,42px);text-decoration-color:var(--accent);text-decoration-thickness:5px;color:#6b6656;display:block;line-height:1.1}
+.fear p{margin-top:12px;font-size:19px;max-width:44ch}
+.fear p b{color:var(--primary)}
+@media(max-width:820px){.door-grid{grid-template-columns:1fr}.door-grid h2{position:static}.fear:nth-child(n){margin-left:0}}
+
+/* program */
+#the-program{background:var(--secondary);padding-block:clamp(90px,11vw,150px)}
+.prog{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,72px);align-items:start}
+.prog h2{font-size:clamp(40px,5vw,68px);margin-bottom:12px}
+.prog .lede{max-width:46ch;margin-bottom:36px}
+.log{background:var(--bg);border-radius:6px;box-shadow:0 20px 40px rgba(27,27,24,.12);padding:clamp(18px,3vw,32px)}
+.log-head{display:grid;grid-template-columns:120px minmax(0,1fr) auto;font-size:12px;text-transform:uppercase;letter-spacing:.12em;padding-bottom:10px;border-bottom:2px solid var(--text);gap:16px}
+.row{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px 0;border-bottom:1px dashed rgba(27,27,24,.3)}
+.row .wk{font-family:var(--h);font-size:15px;color:var(--primary)}
+.row .wk span{display:block;font-family:var(--b);font-size:13px;color:#5d5a4e}
+.row h3{font-size:clamp(18px,2vw,22px);letter-spacing:-.01em}
+.row p{font-size:15px;color:#4a4a42}
+.ticks{display:flex;gap:5px}
+.ticks i{width:20px;height:20px;border:1.5px solid var(--primary);border-radius:3px;display:grid;place-items:center}
+.ticks i svg{width:13px;height:13px}
+.row.last .wk{color:var(--text)}
+.coach{position:sticky;top:40px}
+.coach img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+.coach figcaption{font-size:14px;margin-top:12px;color:#3c3a32}
+@media(max-width:900px){.prog{grid-template-columns:1fr}.coach{position:static}.log-head,.row{grid-template-columns:80px minmax(0,1fr)}.ticks,.log-head span:last-child{grid-column:2}}
+
+/* proof */
+#proof{background:var(--primary);color:var(--bg);padding-block:clamp(90px,11vw,150px)}
+.stats{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px;border-bottom:1px solid rgba(245,240,230,.25);padding-bottom:48px;margin-bottom:64px}
+.stat b{font-family:var(--h);font-weight:400;display:block;font-size:clamp(40px,5vw,64px);line-height:1;letter-spacing:-.03em}
+.stat:first-child b{font-size:clamp(72px,10vw,140px);color:var(--secondary)}
+.stat span{font-size:15px;opacity:.85}
+.quotes{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,56px)}
+.lead{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:28px;align-items:start}
+.lead img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%}
+.lead blockquote{margin:0;font-family:var(--h);font-size:clamp(24px,2.8vw,36px);line-height:1.18}
+cite{display:block;font-style:normal;font-size:14px;margin-top:16px;opacity:.85;font-family:var(--b)}
+.side{display:flex;flex-direction:column;gap:20px}
+.card{background:rgba(245,240,230,.07);border:1px solid rgba(245,240,230,.18);border-radius:8px;padding:24px;transition:transform .25s}
+.card:hover{transform:translateY(-3px)}
+.card .av{width:44px;height:44px;border-radius:50%;background:var(--secondary);color:var(--primary);font-family:var(--h);display:grid;place-items:center;margin-bottom:14px}
+.card p{font-size:17px}
+.midcta{margin-top:64px;display:flex;flex-wrap:wrap;align-items:center;gap:24px}
+.midcta .risk{margin:0}
+@media(max-width:820px){.stats,.quotes{grid-template-columns:1fr}.lead{grid-template-columns:110px 1fr}}
+
+/* before after */
+#before-after{padding-block:clamp(90px,11vw,150px)}
+#before-after h2{font-size:clamp(36px,4.6vw,60px);margin-bottom:48px;max-width:18ch}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-radius:8px;overflow:hidden}
+.split>div{padding:clamp(24px,4vw,48px)}
+.alone{background:#e8e0cf;color:#4a473e}
+.with{background:#fff;box-shadow:inset 6px 0 0 var(--accent)}
+.split h3{font-size:clamp(20px,2.2vw,28px);margin-bottom:24px}
+.split ul{list-style:none;margin:0;padding:0}
+.split li{padding:16px 0;border-top:1px solid rgba(27,27,24,.15);display:flex;gap:14px;align-items:flex-start}
+.split li svg{flex:none;width:22px;height:22px;margin-top:3px}
+.with li{font-weight:500;font-size:19px}
+@media(max-width:760px){.split{grid-template-columns:1fr}}
+
+/* pricing */
+#pricing{padding-block:clamp(60px,8vw,110px) clamp(90px,11vw,150px)}
+.price-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,90px);align-items:center}
+.price-grid h2{font-size:clamp(36px,4.6vw,60px)}
+.price-grid .intro p{margin-top:20px;max-width:40ch}
+.not{margin-top:28px;padding:18px 20px;border-left:3px solid var(--primary);background:rgba(201,185,154,.3);font-size:16px}
+.plan{background:#fff;border-radius:10px;padding:clamp(28px,4vw,48px);box-shadow:0 30px 60px rgba(31,58,46,.14)}
+.plan .tag{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--primary);font-weight:600}
+.plan .amt{font-family:var(--h);font-size:clamp(64px,8vw,96px);line-height:1;margin:10px 0 4px;letter-spacing:-.04em}
+.plan .amt small{font-family:var(--b);font-size:18px;letter-spacing:0;font-weight:500}
+.plan ul{list-style:none;padding:0;margin:26px 0}
+.plan li{display:flex;gap:12px;padding:10px 0;border-top:1px solid #eee5d3}
+.plan li svg{flex:none;width:22px;height:22px;margin-top:2px}
+.guar{font-size:15px;margin-top:20px;color:#3c3a32}
+@media(max-width:820px){.price-grid{grid-template-columns:1fr}}
+
+/* final */
+#final-rep{background:var(--primary);color:var(--bg);overflow:hidden}
+.final-img{height:clamp(320px,52vw,620px);background-image:url(img/gym-confidence.idea.walking-out.jpg);background-size:cover;background-position:center;position:relative}
+.final-img::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--primary) 0%,rgba(31,58,46,0) 45%)}
+@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference) and (min-width:820px){.final-img{animation:par linear both;animation-timeline:view();background-size:auto 125%}@keyframes par{from{background-position:center 0%}to{background-position:center 100%}}}}
+.final-body{padding-block:24px clamp(90px,10vw,140px);text-align:center}
+.final-body h2{font-size:clamp(46px,8vw,112px);letter-spacing:-.045em;line-height:.95}
+.final-body p.s{margin:24px auto 34px;max-width:40ch;font-size:20px}
+footer{background:#14261e;color:#c9b99a;font-size:13px;padding-block:28px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.rv{transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1)}
+.rv.pre{opacity:0;transform:translateY(32px)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap nav">
+<a class="brand" href="#hero" aria-label="First Rep home"><svg viewBox="0 0 24 24" fill="none" stroke="#ff6b35" stroke-width="2.4" stroke-linecap="round"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg>First Rep</a>
+<nav class="links" aria-label="Primary"><a href="#the-doorway">The Doorway</a><a href="#the-program">The Log</a><a href="#proof">Graduates</a><a href="#pricing">Pricing</a></nav>
+<a class="btn" href="#book">Book my free first session</a>
+</div>
+</header>
+
+<main>
+<section id="hero">
+<img class="bgimg" src="img/gym-confidence.idea.hero.jpg" alt="First-person view from just inside a gym's front door, morning light falling across the floor and racks">
+<div class="wrap">
+<div class="chip h-in"><svg width="14" height="14" viewBox="0 0 24 24" fill="#ff6b35"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5-6.5-4.5L5.5 21l2-7.5L2 9h7z"/></svg><b>4.9★</b> from 1,380 first-timers</div>
+<h1 class="h-in d2">You belong<br>in there.</h1>
+<p class="sub h-in d3">A 6-week coached program that takes you from the front door to your own workout — one small rep at a time.</p>
+<div class="h-in d3"><a class="btn" href="#book" id="book">Book my free first session <span aria-hidden="true">→</span></a>
+<p class="risk">Free first session · no contract · cancel anytime</p></div>
+</div>
+</section>
+
+<section id="the-doorway">
+<div class="wrap door-grid">
+<h2>Set 0: The Doorway.<small>Before any rep, there's the walk from the car to the front desk. Here's what everyone carries through it — and what First Rep does about each one.</small></h2>
+<div>
+<div class="fear rv"><s>"Everyone will stare."</s><p>Sessions run in the <b>quiet hours, 6–8am &amp; 1–3pm</b> — half-empty floors, nobody waiting on your machine.</p></div>
+<div class="fear rv"><s>"I don't know the machines."</s><p>You learn <b>8, not 80</b>. The eight that cover a full-body workout. The rest can wait forever.</p></div>
+<div class="fear rv"><s>"I'm not fit enough to start."</s><p>Our <b>average member starts unable to do one push-up.</b> Day one is a starting line, not a test.</p></div>
+<div class="fear rv"><s>"Gym bros."</s><p>Every coach is <b>screened for zero-judgment</b>. Patience is the job requirement, not biceps.</p></div>
+</div>
+</div>
+</section>
+
+<section id="the-program">
+<div class="wrap prog">
+<div>
+<h2>Your training log.</h2>
+<p class="lede">Six weeks, six sets. Two coached sessions a week, each ticked off in a printed log book you keep. Here's what's already written in it.</p>
+<div class="log rv" role="table" aria-label="Six week program">
+<div class="log-head" role="row"><span>Week · Set</span><span>Focus</span><span>Sessions</span></div>
+<div class="row" role="row"><div class="wk">Week 1<span>Set 1</span></div><div><h3>Tour &amp; locker room</h3><p>Where to park, where to change, where the water is.</p></div><div class="ticks"><i></i><i></i></div></div>
+<div class="row" role="row"><div class="wk">Week 2<span>Set 2</span></div><div><h3>Cardio floor</h3><p>Bike, rower, treadmill — start, stop, wipe down.</p></div><div class="ticks"><i></i><i></i></div></div>
+<div class="row" role="row"><div class="wk">Week 3<span>Set 3</span></div><div><h3>Five machines</h3><p>Seat heights and pins, written down for you.</p></div><div class="ticks"><i></i><i></i></div></div>
+<div class="row" role="row"><div class="wk">Week 4<span>Set 4</span></div><div><h3>Free weights 101</h3><p>Dumbbells, a bench, and where to stand.</p></div><div class="ticks"><i></i><i></i></div></div>
+<div class="row" role="row"><div class="wk">Week 5<span>Set 5</span></div><div><h3>Your own plan</h3><p>You write the session. Your coach just checks it.</p></div><div class="ticks"><i></i><i></i></div></div>
+<div class="row last" role="row"><div class="wk">Week 6<span>Set 6</span></div><div><h3>Solo session, coach on standby</h3><p>You lead. They're a text away.</p></div><div class="ticks"><i></i><i></i></div></div>
+</div>
+</div>
+<figure class="coach rv" style="margin:0">
+<img src="img/gym-confidence.idea.coach-session.jpg" alt="A First Rep coach guiding a beginner through a cable machine row, both smiling">
+<figcaption>Week 3, Set 3: one coach, one beginner, one cable machine — and a seat height noted in the log.</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="proof">
+<div class="wrap">
+<div class="stats">
+<div class="stat rv"><b><span class="cnt" data-to="87">87</span>%</b><span>still training 3 months later</span></div>
+<div class="stat rv"><b><span class="cnt" data-to="1380">1,380</span></b><span>graduates</span></div>
+<div class="stat rv"><b>2.4</b><span>avg visits/week by week 6</span></div>
+</div>
+<div class="quotes">
+<figure class="lead rv" style="margin:0">
+<img src="img/gym-confidence.idea.member-dana.jpg" alt="Portrait of Dana R., First Rep graduate">
+<div><blockquote>"I sat in my car in the parking lot for 20 minutes in week one. By week five I was in the free-weight area."</blockquote><cite>Dana R., 41, nurse · First Rep graduate</cite></div>
+</figure>
+<div class="side">
+<figure class="card rv" style="margin:0"><div class="av">M</div><p>"I'd paid for a membership for two years and never used it. First Rep got me through the door twice a week. Now I go on my own."</p><cite>Marcus T., 34, accountant</cite></figure>
+<figure class="card rv" style="margin:0"><div class="av">P</div><p>"My coach wrote every seat setting in my log. Week six I walked in, opened the book and just… did it."</p><cite>Priya S., 52, teacher</cite></figure>
+</div>
+</div>
+<div class="midcta"><a class="btn" href="#book">Book my free first session <span aria-hidden="true">→</span></a><p class="risk">Free first session · no contract · cancel anytime</p></div>
+</div>
+</section>
+
+<section id="before-after">
+<div class="wrap">
+<h2>Same gym. Very different first day.</h2>
+<div class="split rv">
+<div class="alone"><h3>Your first day alone</h3><ul>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="#8a8270" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Wander for 40 minutes</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="#8a8270" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Guess the machine settings</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="#8a8270" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Leave and don't return</li></ul></div>
+<div class="with"><h3>Your first day with First Rep</h3><ul>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="#1f3a2e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>A 45-minute guided plan</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="#1f3a2e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Settings written in your log</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="#1f3a2e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Next session booked before you leave</li></ul></div>
+</div>
+</div>
+</section>
+
+<section id="pricing">
+<div class="wrap price-grid">
+<div class="intro">
+<h2>One plan. Six weeks. Twelve sets.</h2>
+<p>Use one of our partner gyms, or bring First Rep to the gym you already pay for and never visit.</p>
+<div class="not"><b>Who it's not for:</b> people training for a competition. We build the habit of walking in — not a podium.</div>
+</div>
+<div class="plan rv">
+<span class="tag">The 6-week program</span>
+<div class="amt">$149 <small>for 6 weeks</small></div>
+<ul>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="#1f3a2e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>12 coached sessions</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="#1f3a2e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Printed log book — yours to keep</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="#1f3a2e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Text-a-coach between sessions</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="#1f3a2e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Partner gyms or your own</li>
+</ul>
+<a class="btn" href="#book">Book my free first session <span aria-hidden="true">→</span></a>
+<p class="guar">Your first session is free. Finish week 1 and it isn't for you? Full refund, no questions.</p>
+</div>
+</div>
+</section>
+
+<section id="final-rep">
+<div class="final-img" role="img" aria-label="A First Rep member walking out of the gym into daylight, smiling"></div>
+<div class="wrap final-body">
+<h2>The last rep is walking in.</h2>
+<p class="s">Everything after the front door, we'll do together. Book the first set.</p>
+<a class="btn" href="#book">Book my free first session <span aria-hidden="true">→</span></a>
+<p class="risk">Free first session · no contract · cancel anytime</p>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2025 First Rep. Coached gym programs for first-timers.</span><span>Quiet hours: 6–8am &amp; 1–3pm</span></div></footer>
+
+<script>
+(function(){
+var tick='<svg viewBox="0 0 24 24" fill="none" stroke="#1f3a2e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>';
+document.querySelectorAll('.ticks i').forEach(function(i){i.innerHTML=tick;i.setAttribute('aria-label','done')});
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+var els=[].slice.call(document.querySelectorAll('.rv'));
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target;var sib=[].slice.call(el.parentNode.children).filter(function(c){return c.classList.contains('rv')});el.style.transitionDelay=(sib.indexOf(el)*0.1)+'s';el.classList.remove('pre');io.unobserve(el)}})},{threshold:.12});
+els.forEach(function(el){if(el.getBoundingClientRect().top>window.innerHeight){el.classList.add('pre');io.observe(el)}});
+setTimeout(function(){els.forEach(function(el){el.classList.remove('pre')})},2500);
+var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target,to=+el.dataset.to,t0=null;cio.unobserve(el);function f(t){t0=t0||t;var p=Math.min((t-t0)/1200,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3))).toLocaleString('en-US');if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)})},{threshold:.5});
+document.querySelectorAll('.cnt').forEach(function(c){cio.observe(c)});
+})();
+</script>
+</body>
+</html>

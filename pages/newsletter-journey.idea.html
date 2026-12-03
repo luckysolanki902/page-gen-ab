@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eight Days, Eight Letters: a free journey that arrives in your inbox at 7am</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=Source%20Serif%204:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#1f3a34;--secondary:#c9b48a;--accent:#e2572b;--bg:#f4ede1;--text:#1c1a17;--hf:'Fraunces',Georgia,serif;--bf:'Source Serif 4',Georgia,serif}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:hidden;max-width:100%;margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--bf);font-size:clamp(16px,1.1vw,18px);line-height:1.6}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--hf);margin:0;line-height:1.05}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(20px,5vw,64px)}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-family:var(--bf);font-weight:600;font-size:1rem;border:0;border-radius:3px;padding:15px 22px;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);background:#c94a22}
+/* header */
+.site-header{position:absolute;top:0;left:0;right:0;z-index:10;color:#fff}
+.site-header .row{display:flex;align-items:center;justify-content:space-between;padding-block:18px;gap:24px}
+.brand{font-family:var(--hf);font-weight:700;font-size:1.15rem;text-decoration:none;letter-spacing:-.01em}
+.nav{display:flex;gap:28px;margin-left:auto;margin-right:32px}
+.nav a{text-decoration:none;font-size:.95rem;opacity:.9}
+.nav a:hover{opacity:1;text-decoration:underline}
+.site-header .btn{padding:10px 16px;font-size:.9rem}
+@media(max-width:820px){.nav{display:none}.brand{font-size:1rem}}
+@media(max-width:460px){.site-header .btn{display:none}}
+/* hero */
+#hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+#hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+#hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(18,22,20,.78) 0%,rgba(18,22,20,.55) 50%,rgba(18,22,20,.15) 100%),linear-gradient(0deg,rgba(18,22,20,.6),rgba(18,22,20,0) 50%)}
+#hero .wrap{position:relative;z-index:2;width:100%;padding-block:130px clamp(56px,9vh,96px)}
+.postmark{display:inline-flex;align-items:center;gap:10px;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:#e9dcc0;margin-bottom:22px}
+.postmark svg{flex:none}
+#hero h1{font-weight:400;font-size:clamp(2.6rem,6.6vw,6rem);letter-spacing:-.025em;line-height:1;max-width:14ch}
+#hero h1 em{font-style:italic;font-weight:300;color:#f0e2c4}
+.sub{font-size:clamp(1.05rem,1.5vw,1.3rem);max-width:44ch;margin:24px 0 30px;color:#f4ede1}
+.signup{display:flex;gap:8px;max-width:560px;flex-wrap:wrap}
+.signup input{flex:1 1 240px;min-width:0;font:inherit;padding:14px 16px;border-radius:3px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.95);color:var(--text)}
+.signup input:focus{outline:2px solid var(--secondary);outline-offset:2px}
+.risk{font-size:.85rem;margin-top:12px;color:#e9dcc0;letter-spacing:.02em}
+/* itinerary */
+#itinerary{padding-block:clamp(90px,12vw,150px)}
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:end;margin-bottom:70px}
+.intro h2{font-size:clamp(2.4rem,5vw,4.4rem);font-weight:300;letter-spacing:-.02em}
+.intro h2 em{font-style:italic}
+.intro p{max-width:46ch;margin:0}
+.route{position:relative}
+.route svg.trail{position:absolute;left:0;top:34px;width:100%;height:60px;pointer-events:none}
+.days{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:18px;position:relative}
+.day{padding-top:0}
+.day:nth-child(even){margin-top:44px}
+.pin{width:52px;height:52px;border-radius:50%;background:var(--bg);border:1.5px solid var(--primary);display:grid;place-items:center;font-family:var(--hf);font-size:1.3rem;color:var(--primary);margin-bottom:16px;position:relative;z-index:1}
+.day:first-child .pin,.day:last-child .pin{background:var(--primary);color:var(--bg)}
+.day h3{font-size:1.08rem;font-weight:700;line-height:1.2;margin-bottom:6px}
+.day h3 span{display:block;font-weight:300;font-style:italic;font-size:.85rem;color:#5a4f3c;margin-bottom:2px}
+.day p{font-size:.92rem;margin:0 0 8px;line-height:1.45}
+.day small{font-size:.76rem;color:#5a4f3c;letter-spacing:.02em}
+@media(max-width:1000px){
+ .route svg.trail{display:none}
+ .days{grid-template-columns:1fr;gap:0;border-left:2px dotted var(--primary);margin-left:25px}
+ .day,.day:nth-child(even){margin:0;padding:0 0 28px 40px;position:relative}
+ .pin{position:absolute;left:-27px;top:0;margin:0}
+ .day h3{padding-top:4px}
+ .intro{grid-template-columns:1fr}
+}
+/* letter band */
+.letter-band{min-height:72vh;background-image:linear-gradient(90deg,rgba(18,22,20,0) 40%,rgba(18,22,20,.7) 100%),url(img/newsletter-journey.idea.morning-letter.jpg);background-size:cover;background-position:center;background-attachment:fixed;display:flex;align-items:center;color:#fff}
+.letter-band .wrap{width:100%;display:flex;justify-content:flex-end}
+.letter-band p{font-family:var(--hf);font-style:italic;font-weight:300;font-size:clamp(1.8rem,3.6vw,3.2rem);line-height:1.15;max-width:15ch;margin:0}
+.letter-band small{display:block;font-family:var(--bf);font-style:normal;font-size:.9rem;margin-top:16px;color:#f0e2c4}
+@media(max-width:900px),(prefers-reduced-motion:reduce){.letter-band{background-attachment:scroll}}
+@media(max-width:700px){.letter-band{background-image:linear-gradient(rgba(18,22,20,.55),rgba(18,22,20,.55)),url(img/newsletter-journey.idea.morning-letter.jpg)}}
+/* field notes */
+#field-notes{background:var(--primary);color:var(--bg);padding-block:clamp(90px,11vw,140px)}
+#field-notes h2{font-size:clamp(2.2rem,4.4vw,3.8rem);font-weight:300;letter-spacing:-.02em;max-width:18ch}
+.stats{display:flex;flex-wrap:wrap;gap:clamp(24px,5vw,72px);margin:44px 0 64px;padding-block:28px;border-block:1px solid rgba(201,180,138,.4)}
+.stat b{display:block;font-family:var(--hf);font-weight:400;font-size:clamp(2rem,3.6vw,3rem);color:var(--secondary);line-height:1}
+.stat span{font-size:.85rem;color:#ddd3c0}
+.cards{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);grid-template-rows:auto auto;gap:28px}
+.card{background:var(--bg);color:var(--text);padding:34px 34px 28px;border-radius:2px;box-shadow:0 18px 40px rgba(0,0,0,.25);position:relative;transition:transform .3s}
+.card:hover{transform:translateY(-4px) rotate(0)!important}
+.card.lead{grid-row:span 2;transform:rotate(-1deg);display:flex;flex-direction:column;justify-content:space-between}
+.card:nth-child(2){transform:rotate(1.2deg)}
+.card:nth-child(3){transform:rotate(-.6deg)}
+.stamp{position:absolute;top:18px;right:18px;width:54px;height:62px;border:2px dashed var(--secondary);display:grid;place-items:center;font-family:var(--hf);font-size:.72rem;color:var(--primary);text-align:center;line-height:1.1}
+.card blockquote{margin:0 70px 22px 0;font-family:var(--hf);font-weight:300;font-size:1.3rem;line-height:1.35}
+.card.lead blockquote{font-size:clamp(1.7rem,2.8vw,2.5rem);font-style:italic}
+.card cite{font-style:normal;font-size:.85rem;color:#4b4335;border-top:1px dotted #a9997a;padding-top:12px;display:block}
+.card cite b{color:var(--text)}
+@media(max-width:800px){.cards{grid-template-columns:1fr}.card.lead{grid-row:auto}}
+/* packing */
+#packing-list{padding-block:clamp(90px,12vw,150px)}
+#packing-list h2{font-size:clamp(2.2rem,4.6vw,4rem);font-weight:300;letter-spacing:-.02em;margin-bottom:56px}
+#packing-list h2 em{font-style:italic;color:#6b5a39}
+.split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border-top:2px solid var(--text)}
+.col{padding:36px 40px 36px 0}
+.col+.col{padding:36px 0 36px 40px;border-left:1px solid rgba(28,26,23,.25)}
+.col h3{font-size:1.5rem;font-weight:700;margin-bottom:22px;display:flex;align-items:center;gap:12px}
+.col ul{list-style:none;padding:0;margin:0}
+.col li{display:flex;gap:16px;padding:16px 0;border-bottom:1px dotted rgba(28,26,23,.3)}
+.col li svg{flex:none;margin-top:3px;color:var(--primary)}
+.col li b{font-family:var(--hf);font-weight:700;font-size:1.15rem;display:block}
+.col.leave li b{text-decoration:line-through;text-decoration-color:var(--secondary);text-decoration-thickness:2px}
+.notfor{margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;background:#ebe1cf;padding:28px 32px;border-radius:2px}
+.notfor p{margin:0;max-width:52ch}
+@media(max-width:760px){.split{grid-template-columns:1fr}.col,.col+.col{padding:28px 0;border-left:0}.col+.col{border-top:1px solid rgba(28,26,23,.25)}}
+/* guide */
+#guide{background:#ebe1cf;padding-block:clamp(90px,12vw,150px)}
+.guide-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,6vw,90px);align-items:center}
+.portrait{aspect-ratio:3/4;overflow:hidden;border-radius:2px;margin-top:-40px}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.guide-grid .label{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:#6b5a39}
+.pull{font-family:var(--hf);font-style:italic;font-weight:300;font-size:clamp(2.4rem,5.4vw,5rem);line-height:1.02;letter-spacing:-.02em;margin:18px 0 32px;color:var(--primary)}
+.guide-grid p{max-width:52ch}
+.facts{display:flex;gap:40px;margin-top:24px}
+.facts div b{font-family:var(--hf);font-size:2rem;display:block;line-height:1;color:var(--primary)}
+.facts div span{font-size:.85rem}
+@media(max-width:800px){.guide-grid{grid-template-columns:1fr}.portrait{margin-top:0;max-width:420px}}
+/* departure */
+#departure{background:var(--primary);color:var(--bg);padding-block:clamp(100px,13vw,170px) 0}
+.board{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(30px,6vw,80px);align-items:end;padding-bottom:clamp(80px,10vw,130px)}
+#departure h2{font-size:clamp(2.6rem,5.6vw,5rem);font-weight:300;letter-spacing:-.025em}
+#departure h2 em{font-style:italic;color:var(--secondary)}
+#departure .signup input{border-color:transparent}
+#departure .risk{color:#d8ccb4}
+.ticket{font-size:.95rem;margin:0 0 22px;color:#ddd3c0}
+footer{border-top:1px solid rgba(201,180,138,.35);padding-block:26px;font-size:.82rem;color:#d8ccb4}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:800px){.board{grid-template-columns:1fr}}
+/* motion */
+.rv-init{opacity:0;transform:translateY(32px)}
+.rv-go{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+@keyframes heroIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes drift{from{transform:scale(1.08)}to{transform:scale(1)}}
+#hero .bgimg{animation:drift 2.4s cubic-bezier(.2,.7,.2,1) both}
+#hero h1{animation:heroIn .9s .15s cubic-bezier(.2,.7,.2,1) both}
+.trail path{stroke-dashoffset:0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv-init{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="site-header">
+ <div class="wrap row">
+  <a class="brand" href="#hero">The Eight Day Journey</a>
+  <nav class="nav" aria-label="Primary">
+   <a href="#itinerary">Itinerary</a>
+   <a href="#field-notes">Field notes</a>
+   <a href="#packing-list">Packing list</a>
+   <a href="#guide">Your guide</a>
+  </nav>
+  <a class="btn" href="#departure">Begin — free</a>
+ </div>
+</header>
+
+<main>
+<section id="hero">
+ <img class="bgimg" src="img/newsletter-journey.idea.hero.jpg" alt="A narrow trail climbing through mist at first light, the sky turning gold">
+ <div class="wrap">
+  <div class="postmark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Departs 7am · your time zone</div>
+  <h1>Eight days. Eight letters. <em>One way back to yourself.</em></h1>
+  <p class="sub">A free journey delivered on Substack, one 6-minute letter each morning.</p>
+  <form class="signup" action="#departure" onsubmit="return go(this)">
+   <label class="sr" for="e1" style="position:absolute;left:-9999px">Email address</label>
+   <input id="e1" type="email" required placeholder="you@studio.com" autocomplete="email">
+   <button class="btn" type="submit">Begin the 8-day journey — free</button>
+  </form>
+  <p class="risk">Free forever · unsubscribe in one click · no app</p>
+ </div>
+</section>
+
+<section id="itinerary">
+ <div class="wrap">
+  <div class="intro rv">
+   <h2>The Itinerary: <em>eight mornings, one route.</em></h2>
+   <p>Each letter is a single stop on the trail. Read it with your first coffee, try one small practice, then get on with your day. The route is gentle; the direction is home.</p>
+  </div>
+  <div class="route">
+   <svg class="trail" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M20 10 C 80 10, 90 55, 145 55 S 210 10, 270 10 S 340 55, 395 55 S 460 10, 520 10 S 590 55, 645 55 S 710 10, 770 10 S 840 55, 895 55 S 960 20, 985 20" fill="none" stroke="#1f3a34" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+   <ol class="days">
+    <li class="day rv"><div class="pin">1</div><h3><span>Departure</span>Notice</h3><p>Write down three things you did today on autopilot.</p><small>~6 min read · 1 small practice</small></li>
+    <li class="day rv"><div class="pin">2</div><h3><span>First camp</span>Slow down</h3><p>Do one ordinary task at half speed, on purpose.</p><small>~6 min read · 1 small practice</small></li>
+    <li class="day rv"><div class="pin">3</div><h3><span>The ridge</span>Lighten the load</h3><p>Name one commitment you carry out of habit, not joy.</p><small>~6 min read · 1 small practice</small></li>
+    <li class="day rv"><div class="pin">4</div><h3><span>Quiet valley</span>Unreachable</h3><p>Leave your phone in another room for the first hour.</p><small>~6 min read · 1 small practice</small></li>
+    <li class="day rv"><div class="pin">5</div><h3><span>The crossing</span>Make badly</h3><p>Make something in ten minutes that nobody will see.</p><small>~6 min read · 1 small practice</small></li>
+    <li class="day rv"><div class="pin">6</div><h3><span>Lookout</span>Look back</h3><p>Write a postcard to who you were a year ago.</p><small>~6 min read · 1 small practice</small></li>
+    <li class="day rv"><div class="pin">7</div><h3><span>Last camp</span>Rest well</h3><p>Plan one unscheduled afternoon this month.</p><small>~6 min read · 1 small practice</small></li>
+    <li class="day rv"><div class="pin">8</div><h3><span>Arrival</span>Keep one thing</h3><p>Choose a single practice to carry home with you.</p><small>~6 min read · 1 small practice</small></li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<div class="letter-band" role="img" aria-label="Hands holding a cup of coffee beside an open laptop showing a morning letter, soft window light">
+ <div class="wrap"><p>The letter arrives before the noise does.<small>7:00am · 6 minutes · then your day</small></p></div>
+</div>
+
+<section id="field-notes">
+ <div class="wrap">
+  <h2 class="rv">Field notes from past travellers</h2>
+  <div class="stats rv">
+   <div class="stat"><b data-count="11400">11,400</b><span>travellers</span></div>
+   <div class="stat"><b data-count="74" data-suffix="%">74%</b><span>opened all 8 letters</span></div>
+   <div class="stat"><b>4.9★</b><span>from 1,260 replies</span></div>
+  </div>
+  <div class="cards">
+   <article class="card lead rv"><div class="stamp">Day<br>4</div><blockquote>“Day 4 is the first morning in a year I didn't reach for my phone.”</blockquote><cite><b>Priya S.</b> · UX designer at Monzo</cite></article>
+   <article class="card rv"><div class="stamp">Day<br>2</div><blockquote>“Short enough to read before the kids wake. I've reread Day 2 four times since.”</blockquote><cite><b>Tom R.</b> · teacher, Leeds</cite></article>
+   <article class="card rv"><div class="stamp">Day<br>8</div><blockquote>“I kept the ten-minute bad drawing. It's pinned above my desk now.”</blockquote><cite><b>Ana M.</b> · freelance illustrator</cite></article>
+  </div>
+ </div>
+</section>
+
+<section id="packing-list">
+ <div class="wrap">
+  <h2 class="rv">What to pack, <em>and what to leave behind.</em></h2>
+  <div class="split rv">
+   <div class="col">
+    <h3>Pack</h3>
+    <ul>
+     <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>6 minutes</b>About one cup of coffee, once a morning.</div></li>
+     <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></svg><div><b>A pen</b>Any pen. The practices ask for a line or two, never an essay.</div></li>
+     <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 7l9 6 9-6"/></svg><div><b>Your inbox</b>Letters arrive at 7am in your time zone, via Substack.</div></li>
+    </ul>
+   </div>
+   <div class="col leave">
+    <h3>Leave behind</h3>
+    <ul>
+     <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg><div><b>Your credit card</b>It's free. No trial, no upsell at the end.</div></li>
+     <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg><div><b>App downloads</b>Nothing to install, nothing to log into.</div></li>
+     <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg><div><b>Streak guilt</b>Miss a day and the letter waits. The trail doesn't move without you.</div></li>
+    </ul>
+   </div>
+  </div>
+  <div class="notfor rv">
+   <p><strong>Who it's not for:</strong> anyone wanting a 30-day program. This is eight mornings, then you're home.</p>
+   <a class="btn" href="#departure">Begin the 8-day journey — free</a>
+  </div>
+ </div>
+</section>
+
+<section id="guide">
+ <div class="wrap guide-grid">
+  <div class="portrait rv"><img src="img/newsletter-journey.idea.guide-portrait.jpg" alt="The writer at a wooden desk by a window, notebook open, morning light"></div>
+  <div class="rv">
+   <span class="label">Your guide</span>
+   <p class="pull">“You don't need a retreat. You need eight mornings.”</p>
+   <p>I've been writing on Substack for nine years, mostly for people who make things for a living and forgot to make room for themselves. The Eight Day Journey is the fourth route I've mapped, and the one readers asked me to keep open for good.</p>
+   <div class="facts"><div><b>9</b><span>years on Substack</span></div><div><b>3</b><span>previous journeys</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="departure">
+ <div class="wrap board">
+  <h2 class="rv">Next departure: <em>tomorrow, 7am your time.</em></h2>
+  <div class="rv">
+   <p class="ticket">One seat, one inbox, eight letters. Your first stop is Day 1: Departure.</p>
+   <form class="signup" action="#departure" onsubmit="return go(this)">
+    <label for="e2" style="position:absolute;left:-9999px">Email address</label>
+    <input id="e2" type="email" required placeholder="you@studio.com" autocomplete="email">
+    <button class="btn" type="submit">Begin the 8-day journey — free</button>
+   </form>
+   <p class="risk">Free forever · unsubscribe in one click · no app</p>
+  </div>
+ </div>
+ <footer><div class="wrap"><span>© 2025 The Eight Day Journey</span><span>Hosted on Substack</span></div></footer>
+</section>
+</main>
+
+<script>
+function go(f){var b=f.querySelector('button');b.textContent='See you at 7am ✓';b.disabled=true;return false}
+(function(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+ var els=[].slice.call(document.querySelectorAll('.rv'));
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target)}})},{threshold:.12});
+ function show(el){el.classList.add('rv-go');el.classList.remove('rv-init')}
+ els.forEach(function(el,i){
+  var r=el.getBoundingClientRect();if(r.top<innerHeight)return;
+  el.classList.add('rv-init');
+  var sib=el.parentElement.querySelectorAll(':scope > .rv');var idx=[].indexOf.call(sib,el);
+  el.style.transitionDelay=(Math.max(idx,0)*90)+'ms';io.observe(el)});
+ setTimeout(function(){els.forEach(show)},2500);
+ var c=document.querySelectorAll('[data-count]');
+ var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;co.unobserve(e.target);
+  var el=e.target,t=+el.dataset.count,s=el.dataset.suffix||'',st=performance.now();
+  (function f(n){var p=Math.min((n-st)/1200,1),v=Math.round(t*(1-Math.pow(1-p,3)));el.textContent=v.toLocaleString('en-GB')+s;if(p<1)requestAnimationFrame(f)})(st)})},{threshold:.5});
+ c.forEach(function(el){co.observe(el)});
+})();
+</script>
+</body>
+</html>

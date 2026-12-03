@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pick an Instrument. Your First Lesson Is Free. — Low Fifth Music School</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=Work%20Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#1f2a44;--secondary:#b5532c;--accent:#f2b632;--bg:#f6efe3;--text:#1b1b1b;--line:rgba(31,42,68,.28)}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:hidden;max-width:100%;margin:0}
+body{background:var(--bg);color:var(--text);font-family:"Work Sans",sans-serif;font-size:18px;line-height:1.6}
+h1,h2,h3{font-family:"Fraunces",serif;margin:0;line-height:1.05;letter-spacing:-.02em}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(20px,5vw,64px)}
+section{position:relative}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 26px;background:var(--accent);color:var(--primary);font-weight:600;font-size:17px;text-decoration:none;border-radius:4px;border:0;cursor:pointer;font-family:inherit;transition:transform .25s ease,box-shadow .25s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.btn:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--secondary);outline-offset:3px}
+
+/* header */
+.site-head{position:absolute;top:0;left:0;right:0;z-index:20}
+.head-row{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:18px}
+.brand{font-family:"Fraunces",serif;font-weight:700;font-size:21px;color:#fff;text-decoration:none;white-space:nowrap}
+.nav{display:flex;gap:28px;margin-left:auto;margin-right:32px}
+.nav a{color:#fff;text-decoration:none;font-size:15px;font-weight:500;opacity:.92}
+.nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.head-row .btn{min-height:44px;padding:10px 18px;font-size:15px}
+@media(max-width:860px){.nav{display:none}.brand{font-size:17px;white-space:normal}.head-row .btn{font-size:14px;padding:10px 14px}}
+
+/* hero */
+#hero{min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+#hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(20,24,38,.88) 0%,rgba(20,24,38,.62) 45%,rgba(20,24,38,.3) 75%,rgba(20,24,38,.55) 100%)}
+.hero-in{position:relative;z-index:2;width:100%;padding-block:140px clamp(56px,9vh,96px)}
+#hero h1{font-weight:400;font-size:clamp(46px,7.6vw,112px);letter-spacing:-.035em;line-height:.98;max-width:13ch}
+#hero h1 em{font-style:italic;font-weight:300;color:#fbe6b6}
+.hero-sub{font-size:clamp(18px,1.6vw,22px);margin:26px 0 30px;max-width:46ch;color:#f6efe3}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.hero-cta small{font-size:14px;color:#f6efe3}
+
+/* instruments */
+#instruments{padding-block:clamp(90px,12vw,150px)}
+.ins-head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:64px}
+.ins-head h2{font-size:clamp(38px,5vw,68px);font-weight:400}
+.ins-head p{margin:0;max-width:44ch}
+.index{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 32px}
+.item{border-top:1px solid var(--primary);padding:22px 0 40px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 20px}
+.num{font-family:"Fraunces",serif;font-weight:300;font-size:clamp(64px,7vw,104px);line-height:.85;color:var(--secondary);grid-row:span 3}
+.item h3{font-size:clamp(26px,2.4vw,34px);font-weight:700}
+.item .kind{font-size:15px;color:#4a4a4a;font-style:italic;font-family:"Fraunces",serif}
+.meta{display:flex;gap:18px;font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--primary);margin-top:8px}
+.meta span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--secondary);margin-right:8px;vertical-align:middle}
+.i1{grid-column:1/8}.i2{grid-column:8/13}
+.ph-s{grid-column:1/6;grid-row:span 2;margin:8px 0 40px}
+.ph-s img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.i3{grid-column:7/13}.i4{grid-column:7/13}
+.i5{grid-column:1/7}.i6{grid-column:7/13}
+.ph-w{grid-column:3/13;margin-top:16px}
+.ph-w img{width:100%;aspect-ratio:4/3;object-fit:cover;max-height:620px}
+figcaption{font-size:13px;color:#555;margin-top:10px}
+@media(max-width:800px){.ins-head{grid-template-columns:1fr}.index>*{grid-column:1/-1!important}}
+
+/* timetable */
+#weekly-timetable{padding-block:clamp(90px,11vw,140px);background:#efe5d2}
+.tt-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px}
+.tt-top h2{font-size:clamp(34px,4.4vw,58px);font-weight:400}
+.tt-top h2 i{font-weight:300}
+.count{font-family:"Fraunces",serif;text-align:right}
+.count b{display:block;font-size:clamp(56px,6vw,88px);font-weight:900;color:var(--secondary);line-height:1}
+.count span{font-size:14px;font-family:"Work Sans";text-transform:uppercase;letter-spacing:.08em}
+.paper{background:#fbf7ee;padding:28px clamp(14px,3vw,36px);box-shadow:0 2px 0 #d8ccb4,0 22px 50px -24px rgba(31,42,68,.35);overflow-x:auto}
+.hours{display:grid;grid-template-columns:64px repeat(6,minmax(110px,1fr));font-size:12px;color:#6b5e48;letter-spacing:.06em;min-width:760px;padding-bottom:6px}
+.staff{display:grid;grid-template-columns:64px repeat(6,minmax(110px,1fr));min-width:760px;height:78px;margin-bottom:14px;position:relative;background:repeating-linear-gradient(to bottom,transparent 0 14px,var(--line) 14px 15px);background-size:100% 75px;background-repeat:no-repeat;background-position:0 1px}
+.day{font-family:"Fraunces",serif;font-style:italic;font-size:22px;color:var(--primary);align-self:center}
+.slot{display:flex;align-items:center;gap:7px;padding-left:6px;font-size:12px;line-height:1.25;border-left:1px solid rgba(31,42,68,.18)}
+.note{flex:none;width:24px;height:16px;border:3px solid var(--primary);border-radius:50%;transform:rotate(-22deg);background:#fbf7ee}
+.slot.lesson .lab{background:#fbf7ee;padding:2px 4px;color:var(--primary);font-weight:500}
+.rest{flex:none;width:18px;height:7px;background:var(--secondary);margin-top:-6px}
+.slot.open .lab{color:var(--secondary);font-style:italic;font-family:"Fraunces",serif;font-size:14px;background:#fbf7ee;padding:0 4px}
+.tt-cap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;margin-top:28px;font-size:15px}
+.legend{display:flex;gap:18px;align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.tt-cap a{color:var(--secondary);font-weight:600}
+
+/* proof */
+#proof{background:var(--primary);color:#f6efe3;padding-block:clamp(90px,11vw,140px)}
+.stats{display:flex;flex-wrap:wrap;gap:20px 56px;padding-bottom:40px;border-bottom:1px solid rgba(246,239,227,.25);margin-bottom:64px}
+.stat b{font-family:"Fraunces",serif;font-size:clamp(40px,4.4vw,60px);font-weight:400;color:var(--accent);display:block;line-height:1}
+.stat span{font-size:14px;letter-spacing:.04em}
+.quotes{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:56px;align-items:start}
+blockquote{margin:0}
+blockquote p{font-family:"Fraunces",serif;font-style:italic;font-weight:300;margin:0 0 20px;line-height:1.15}
+.q1 p{font-size:clamp(32px,4vw,56px)}
+.q2{padding-top:clamp(0px,10vw,140px)}
+.q2 p{font-size:clamp(24px,2.4vw,32px)}
+cite{font-style:normal;font-size:14px;letter-spacing:.04em;color:#e4d8c2}
+@media(max-width:800px){.quotes{grid-template-columns:1fr}}
+
+/* pricing */
+#pricing{padding-block:clamp(90px,11vw,140px)}
+.pr-head{max-width:720px;margin-bottom:56px}
+.pr-head h2{font-size:clamp(36px,4.6vw,62px);font-weight:400}
+.pr-head p{margin:16px 0 0}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--primary)}
+.tier{padding:32px 28px 36px;border-right:1px solid var(--line)}
+.tier:last-child{border-right:0}
+.tier h3{font-size:24px;font-weight:700}
+.price{font-family:"Fraunces",serif;font-size:clamp(48px,5vw,68px);font-weight:400;color:var(--primary);margin:16px 0 4px;line-height:1}
+.price small{font-size:18px;font-family:"Work Sans"}
+.tier p{margin:0;font-size:15px;color:#444}
+.tier.pop{background:#fbf7ee}
+.pr-foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:32px;align-items:center;margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
+.pr-foot h4{font-family:"Fraunces";font-size:18px;margin:0 0 6px}
+.pr-foot p{margin:0;font-size:15px}
+@media(max-width:860px){.tiers{grid-template-columns:1fr}.tier{border-right:0;border-bottom:1px solid var(--line)}.pr-foot{grid-template-columns:1fr}}
+
+/* close */
+#close{background:var(--primary);color:#f6efe3;padding-block:clamp(80px,10vw,130px)}
+.close-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.close-grid img{width:100%;aspect-ratio:4/3;object-fit:cover}
+#close h2{font-size:clamp(38px,4.8vw,64px);font-weight:400;margin-bottom:28px}
+#close h2 em{font-weight:300;color:#fbe6b6}
+form{display:grid;gap:14px}
+label{font-size:13px;letter-spacing:.06em;text-transform:uppercase;display:grid;gap:6px}
+input,select{font:inherit;font-size:17px;padding:13px 14px;border:1px solid rgba(246,239,227,.4);background:#283556;color:#fff;border-radius:4px;width:100%}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.visit{margin-top:56px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;font-size:15px;border-top:1px solid rgba(246,239,227,.25);padding-top:28px}
+.visit b{font-family:"Fraunces";font-size:18px;display:block;margin-bottom:4px;font-weight:400;color:#fbe6b6}
+@media(max-width:800px){.close-grid,.visit,.row2{grid-template-columns:1fr}}
+footer{padding-block:28px;font-size:13px;color:#555}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.rv{transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1)}
+.rv.pre{opacity:0;transform:translateY(32px)}
+@media(prefers-reduced-motion:reduce){.rv{transition:none}.rv.pre{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="#hero">Low Fifth Music School</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#instruments">Instruments</a>
+      <a href="#weekly-timetable">Timetable</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#close">Visit</a>
+    </nav>
+    <a class="btn" href="#close">Book free lesson</a>
+  </div>
+</header>
+
+<main>
+<section id="hero">
+  <img class="hero-img" src="img/music-school.section.hero.jpg" alt="A teacher and student sharing a sunlit lesson room at Low Fifth Music School">
+  <div class="wrap hero-in">
+    <h1 class="rv">Pick an instrument. <em>Your first lesson is free.</em></h1>
+    <p class="hero-sub rv">Guitar, bass, strings, wind, piano and voice — ages 6 to 76.</p>
+    <div class="hero-cta rv">
+      <a class="btn" href="#close">Book my free 30-min lesson</a>
+      <small>No contract. Pay monthly, pause anytime.</small>
+    </div>
+  </div>
+</section>
+
+<section id="instruments">
+  <div class="wrap">
+    <div class="ins-head">
+      <h2 class="rv">Six doors in. <i style="font-weight:300">Twenty-four teachers</i> behind them.</h2>
+      <p class="rv">Not sure which one? That's what the free lesson is for. Try one, switch if it isn't yours — most teachers here play two or three.</p>
+    </div>
+    <div class="index">
+      <article class="item i1 rv"><span class="num">1</span><h3>Guitar</h3><span class="kind">acoustic, electric, classical</span><div class="meta"><span>5 teachers</span><span>Age 7+</span></div></article>
+      <article class="item i2 rv"><span class="num">2</span><h3>Bass</h3><span class="kind">electric & upright</span><div class="meta"><span>2 teachers</span><span>Age 10+</span></div></article>
+      <figure class="ph-s rv"><img src="img/music-school.section.instrument-strings.jpg" alt="Close-up of a cello scroll and a student's hand on the strings"><figcaption>Strings start youngest — small-size violins from age 5.</figcaption></figure>
+      <article class="item i3 rv"><span class="num">3</span><h3>Strings</h3><span class="kind">violin, viola, cello</span><div class="meta"><span>4 teachers</span><span>Age 5+</span></div></article>
+      <article class="item i4 rv"><span class="num">4</span><h3>Wind</h3><span class="kind">flute, clarinet, sax, trumpet</span><div class="meta"><span>4 teachers</span><span>Age 8+</span></div></article>
+      <article class="item i5 rv"><span class="num">5</span><h3>Piano</h3><span class="kind">classical, pop, jazz</span><div class="meta"><span>6 teachers</span><span>Age 5+</span></div></article>
+      <article class="item i6 rv"><span class="num">6</span><h3>Voice</h3><span class="kind">from shower-singer to choir</span><div class="meta"><span>3 teachers</span><span>Age 9+</span></div></article>
+      <figure class="ph-w rv"><img src="img/music-school.section.instrument-wind.jpg" alt="A student practising saxophone beside a singer at a music stand"><figcaption>Wind and voice share one thing: you learn to breathe like a musician.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="weekly-timetable">
+  <div class="wrap">
+    <div class="tt-top">
+      <h2 class="rv">This week, <i>written on staff paper.</i></h2>
+      <div class="count rv"><b data-count="38">38</b><span>open slots this week</span></div>
+    </div>
+    <div class="paper rv" role="img" aria-label="Illustrative weekly timetable drawn on music staves, Monday to Saturday. Whole notes are booked lessons; rests are open slots. 38 open slots this week.">
+      <div class="hours" aria-hidden="true"><span></span><span>3:30</span><span>4:30</span><span>5:30</span><span>6:30</span><span>7:30</span><span>Sat · 10–3</span></div>
+      <div id="staves" aria-hidden="true"></div>
+    </div>
+    <div class="tt-cap">
+      <div class="legend"><span><i class="note" style="display:inline-block"></i> booked lesson</span><span><i class="rest" style="display:inline-block;margin:0"></i> open — yours if you want it</span></div>
+      <span>A rest on this page is a free first lesson. <a href="#close">Claim one below →</a></span>
+    </div>
+  </div>
+</section>
+
+<section id="proof">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat rv"><b>4.9★</b><span>from 312 Google reviews</span></div>
+      <div class="stat rv"><b>640</b><span>active students</span></div>
+      <div class="stat rv"><b>94%</b><span>still playing after a year</span></div>
+    </div>
+    <div class="quotes">
+      <blockquote class="q1 rv"><p>“He played his first recital after 14 weeks.”</p><cite>Dana R., parent of Theo (9, cello) · Low Fifth Music School</cite></blockquote>
+      <blockquote class="q2 rv"><p>“I'd wanted this for 30 years—six months in I play at my sister's wedding.”</p><cite>Marcus L., 52, beginner guitar</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="pr-head rv">
+      <h2>Plain prices. Billed monthly.</h2>
+      <p>One lesson a week, same teacher, same time. Pause for holidays without a fee.</p>
+    </div>
+    <div class="tiers">
+      <div class="tier pop rv"><h3>30 minutes</h3><div class="price">$38<small> /lesson</small></div><p>$152/mo · where most beginners and under-10s start</p></div>
+      <div class="tier rv"><h3>45 minutes</h3><div class="price">$54<small> /lesson</small></div><p>Room for repertoire and theory once you're rolling</p></div>
+      <div class="tier rv"><h3>60 minutes</h3><div class="price">$70<small> /lesson</small></div><p>For adults and advanced students working toward a goal</p></div>
+    </div>
+    <div class="pr-foot">
+      <div><h4>Every plan includes</h4><p>Two recitals a year and free practice-room access between lessons.</p></div>
+      <div><h4>Who it's not for</h4><p>One-off exam cramming. We teach for the long haul.</p></div>
+      <a class="btn" href="#close">Book my free 30-min lesson</a>
+    </div>
+  </div>
+</section>
+
+<section id="close">
+  <div class="wrap">
+    <div class="close-grid">
+      <img class="rv" src="img/music-school.section.close-portrait.jpg" alt="A teacher smiling beside a young student at the piano">
+      <div class="rv">
+        <h2>Your first lesson <em>costs nothing.</em></h2>
+        <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Thanks — we’ll call within a day';">
+          <label>Your name<input name="name" required autocomplete="name"></label>
+          <div class="row2">
+            <label>Instrument<select name="instrument"><option>Guitar</option><option>Bass</option><option>Strings</option><option>Wind</option><option>Piano</option><option>Voice</option><option>Not sure yet</option></select></label>
+            <label>Preferred day<select name="day"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option></select></label>
+          </div>
+          <button class="btn" type="submit">Book my free 30-min lesson</button>
+        </form>
+      </div>
+    </div>
+    <div class="visit">
+      <div><b>Find us</b>214 Orchard Street, upstairs from the bakery</div>
+      <div><b>Hours</b>Mon–Fri 3–9pm · Sat 10am–3pm</div>
+      <div><b>Parking</b>Free 2-hour lot behind the building; drop-off bay at the front door</div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap foot"><span>© 2025 Low Fifth Music School</span><span>Lessons for ages 6 to 76</span></div></footer>
+
+<script>
+(function(){
+  var days=["Mon","Tue","Wed","Thu","Fri","Sat"],
+  t=["Piano","Guitar","Cello","Violin","Flute","Voice","Sax","Bass","Trumpet","Clarinet"],
+  n=["Ms. Okafor","Mr. Reyes","Ms. Lind","Mr. Haddad","Ms. Brook","Mr. Tan"],
+  times=["3:30","4:30","5:30","6:30","7:30","10:00"],
+  open=[[1,3],[0,4],[2],[1,4],[3],[1,2,5]];
+  var h="",c=0;
+  days.forEach(function(d,i){
+    h+='<div class="staff"><span class="day">'+d+'</span>';
+    for(var j=0;j<6;j++){
+      var tm=i==5?["10:00","11:00","12:00","1:00","2:00","2:30"][j]:times[j];
+      if(open[i].indexOf(j)>-1){h+='<div class="slot open"><i class="rest"></i><span class="lab">open ×'+(i==5?3:2)+'</span></div>'}
+      else{var k=(i*3+j)%10;h+='<div class="slot lesson"><i class="note"></i><span class="lab">'+t[k]+' · '+n[(i+j)%6]+' · '+tm+'</span></div>'}
+    }
+    h+='</div>';
+  });
+  document.getElementById("staves").innerHTML=h;
+  var els=[].slice.call(document.querySelectorAll(".rv"));
+  if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  els.forEach(function(e){if(e.getBoundingClientRect().top>innerHeight*.9)e.classList.add("pre")});
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var e=en.target,s=e.parentElement?[].indexOf.call(e.parentElement.children,e):0;e.style.transitionDelay=Math.min(s,5)*90+"ms";e.classList.remove("pre");io.unobserve(e)}})},{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+  setTimeout(function(){els.forEach(function(e){e.classList.remove("pre")})},2500);
+  var cn=document.querySelector("[data-count]"),done=false;
+  new IntersectionObserver(function(es){if(es[0].isIntersecting&&!done){done=true;var v=0,f=function(){v+=1;cn.textContent=v;if(v<38)requestAnimationFrame(f)};f()}}).observe(cn);
+})();
+</script>
+</body>
+</html>

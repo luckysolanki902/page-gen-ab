@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two apartments, a handful of villas, one host who answers on WhatsApp — Casa Salina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=Karla:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#0E4D5C;--secondary:#E8B07A;--accent:#E2552D;--bg:#F7F1E6;--text:#1F2A2C;--cta-ink:#9E3417;}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:hidden;max-width:100%;margin:0}
+body{background:var(--bg);color:var(--text);font-family:Karla,sans-serif;font-size:18px;line-height:1.6}
+img{display:block;max-width:100%}
+h1,h2,h3,h4{font-family:Fraunces,serif;margin:0;line-height:1.05}
+a{color:inherit}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(20px,5vw,64px)}
+section{padding-block:clamp(72px,10vw,140px)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(31,42,44,.18)}
+.btn-accent{background:var(--cta-ink);color:#fff}
+.btn-ghost{border:1.5px solid currentColor;color:inherit}
+.btn svg{width:20px;height:20px}
+
+/* header */
+header{position:absolute;top:0;left:0;right:0;z-index:10;color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;padding-block:18px;gap:24px}
+.brand{font-family:Fraunces,serif;font-size:24px;font-weight:700;text-decoration:none;letter-spacing:-.01em}
+.brand i{font-weight:300}
+.links{display:flex;gap:28px;font-size:15px;margin-left:auto;margin-right:28px}
+.links a{text-decoration:none;opacity:.92}
+.links a:hover{opacity:1;text-decoration:underline}
+.nav .btn{padding:11px 18px;font-size:15px}
+@media(max-width:820px){.links{display:none}}
+
+/* hero */
+#hero{position:relative;min-height:100svh;padding:0;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+#hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%}
+#hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,30,36,.78) 0%,rgba(10,30,36,.55) 45%,rgba(10,30,36,.12) 80%),linear-gradient(0deg,rgba(10,30,36,.6),rgba(10,30,36,0) 50%)}
+#hero .wrap{position:relative;z-index:2;width:100%;padding-block:140px 72px}
+#hero h1{font-size:clamp(46px,8vw,112px);font-weight:400;letter-spacing:-.035em;line-height:.96;max-width:11.5em}
+#hero h1 em{font-style:italic;font-weight:300}
+.sub{font-size:clamp(17px,1.6vw,21px);margin:24px 0 32px}
+.sub b{color:var(--secondary)}
+.ctas{display:flex;flex-wrap:wrap;gap:14px}
+.risk{margin-top:16px;font-size:14px;opacity:.9}
+
+/* place */
+#place .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.beach{aspect-ratio:3/4;object-fit:cover;width:100%;border-radius:4px}
+.place-r{padding-top:clamp(0px,6vw,90px)}
+.place-r h2{font-size:clamp(34px,4.4vw,58px);font-weight:400;letter-spacing:-.02em}
+.place-r p{max-width:34em}
+.village{aspect-ratio:4/3;object-fit:cover;width:100%;margin:36px 0 0 clamp(0px,-6vw,-80px);width:calc(100% + clamp(0px,6vw,80px));border-radius:4px;box-shadow:0 20px 40px rgba(31,42,44,.15)}
+.dist{list-style:none;padding:0;margin:32px 0 0;border-top:1px solid rgba(31,42,44,.2)}
+.dist li{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-bottom:1px solid rgba(31,42,44,.2);font-size:16px}
+.dist b{font-family:Fraunces,serif;font-size:28px;font-weight:400;color:var(--primary)}
+@media(max-width:820px){#place .grid{grid-template-columns:1fr}.village{margin-left:0;width:100%}}
+
+/* apartments */
+#apartments{background:#fff}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+.head h2{font-size:clamp(36px,5vw,68px);font-weight:400;letter-spacing:-.025em}
+.head p{max-width:28em;margin:0}
+.apts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.apt{background:var(--bg);border-radius:6px;overflow:hidden;transition:transform .3s}
+.apt:hover{transform:translateY(-4px)}
+.apt img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.apt .body{padding:32px}
+.apt h3{font-size:clamp(28px,3vw,40px);font-weight:700;letter-spacing:-.02em}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;margin:10px 0 18px;color:#3b4a4d}
+.price{font-family:Fraunces,serif;font-size:20px;margin-bottom:18px}
+.price b{font-size:34px;color:var(--primary)}
+.amen{list-style:none;padding:0;margin:0 0 26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;font-size:15px}
+.amen li{display:flex;gap:10px;align-items:center}
+.amen svg{width:22px;height:22px;flex:none;stroke:var(--primary);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:820px){.apts{grid-template-columns:1fr}}
+
+/* tide board */
+#tide-board{background:var(--bg)}
+.tb{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,90px);align-items:center}
+.tb h2{font-size:clamp(32px,4vw,52px);font-weight:400;font-style:italic}
+.board{position:relative;padding:34px 0 10px;transform:rotate(-1.2deg)}
+.board::before,.board::after{content:"";position:absolute;top:0;width:2px;height:40px;background:#6b5a46}
+.board::before{left:22%}.board::after{right:22%}
+.plank{position:relative;background:linear-gradient(180deg,#125a6b,#0E4D5C 60%,#0b4250);color:#f2b79a;font-family:Fraunces,serif;padding:16px 30px;margin-bottom:5px;border-radius:3px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),0 6px 14px rgba(31,42,44,.18);display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 3px,transparent 3px 11px),linear-gradient(180deg,#125a6b,#0E4D5C 60%,#0b4250)}
+.plank:nth-child(2n){transform:translateX(6px)}
+.plank:nth-child(3n){transform:translateX(-4px)}
+.plank span{font-family:Karla;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#f7e6d6;opacity:.85}
+.plank b{font-size:clamp(24px,2.6vw,34px);font-weight:300;font-style:italic;text-shadow:0 0 1px rgba(242,183,154,.5)}
+.plank.top{justify-content:center;background:#0b3d49;color:#F7F1E6}
+.plank.top b{font-weight:400}
+.plank.tip b{font-size:clamp(19px,2vw,24px)}
+@media(max-width:820px){.tb{grid-template-columns:1fr}}
+
+/* villas */
+#villas{background:#fff}
+.villas{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:auto auto;gap:24px}
+.villa{border:1px solid rgba(31,42,44,.14);border-radius:6px;padding:26px;display:flex;flex-direction:column;gap:10px;transition:transform .3s}
+.villa:hover{transform:translateY(-3px)}
+.villa.lead{grid-row:span 2;padding:0;overflow:hidden}
+.villa.lead img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.villa.lead .in{padding:28px;display:flex;flex-direction:column;gap:10px}
+.villa h3{font-size:28px;font-weight:700}
+.villa .meta{font-size:15px;color:#3b4a4d}
+.villa .from{font-family:Fraunces;font-size:18px}.villa .from b{font-size:28px;color:var(--primary)}
+.villa a.lk{font-weight:600;color:var(--primary);margin-top:auto}
+.note{margin-top:28px;font-family:Fraunces;font-style:italic;font-size:22px}
+@media(max-width:820px){.villas{grid-template-columns:1fr}.villa.lead{grid-row:auto}}
+
+/* reviews */
+#reviews{background:var(--primary);color:#F7F1E6}
+#reviews blockquote{margin:0;font-family:Fraunces;font-style:italic;font-weight:300;font-size:clamp(38px,6.2vw,92px);line-height:1.04;letter-spacing:-.02em}
+#reviews cite{display:block;margin-top:28px;font-style:normal;font-size:15px;letter-spacing:.04em}
+.strip{margin:64px 0 40px;padding:16px 0;border-block:1px solid rgba(247,241,230,.3);font-size:17px}
+.strip b{font-family:Fraunces;font-size:26px;color:var(--secondary)}
+.small{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.small p{font-family:Fraunces;font-size:26px;margin:0 0 8px}
+.small span{font-size:14px;opacity:.85}
+@media(max-width:700px){.small{grid-template-columns:1fr}}
+
+/* team */
+.team{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.team img{aspect-ratio:16/9;object-fit:cover;width:100%;border-radius:4px}
+.team h2{font-size:clamp(32px,4vw,52px);font-weight:400;margin-bottom:24px}
+.people{list-style:none;padding:0;margin:0}
+.people li{padding:14px 0;border-bottom:1px solid rgba(31,42,44,.16);font-size:16px}
+.people b{font-family:Fraunces;font-size:22px;display:block}
+.promise{margin-top:22px;font-weight:600;color:var(--primary)}
+@media(max-width:820px){.team{grid-template-columns:1fr}}
+
+/* book */
+#book{background:var(--secondary);text-align:center}
+#book h2{font-size:clamp(40px,6.4vw,92px);font-weight:400;letter-spacing:-.03em;max-width:12em;margin-inline:auto}
+#book .ctas{justify-content:center;margin:40px 0}
+.terms{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 36px;font-size:16px;list-style:none;padding:0;margin:0}
+.terms b{font-family:Fraunces;font-size:22px;display:block}
+footer{background:var(--text);color:#F7F1E6;padding:36px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{color:var(--secondary)}
+.reveal-init{opacity:0;transform:translateY(32px)}
+.reveal-in{opacity:1;transform:none;transition:opacity .7s ease-out,transform .7s ease-out}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#hero">Casa <i>Salina</i></a>
+    <nav class="links" aria-label="Primary">
+      <a href="#place">The place</a><a href="#apartments">Apartments</a><a href="#villas">Villas</a><a href="#reviews">Reviews</a><a href="#team">Host</a>
+    </nav>
+    <a class="btn btn-accent" href="https://wa.me/18095550142?text=Hi%20Rosa%2C%20I%27d%20like%20to%20check%20dates%20at%20Casa%20Salina">Check dates</a>
+  </div>
+</header>
+
+<main>
+<section id="hero">
+  <img class="bgimg" src="img/guesthouse.section.hero.jpg" alt="Casa Salina terrace at golden hour overlooking turquoise Caribbean water">
+  <div class="wrap">
+    <h1>Your own corner of the Caribbean, <em>booked direct.</em></h1>
+    <p class="sub"><b>4.9★</b> from 186 guest reviews · 3 min walk to the beach.</p>
+    <div class="ctas">
+      <a class="btn btn-accent" href="https://wa.me/18095550142?text=Hi%20Rosa%2C%20I%27d%20like%20to%20check%20dates%20at%20Casa%20Salina"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg>Check dates on WhatsApp</a>
+      <a class="btn btn-ghost" href="#apartments">See the apartments</a>
+    </div>
+    <p class="risk">No booking fees · 50% deposit, rest on arrival.</p>
+  </div>
+</section>
+
+<section id="place">
+  <div class="wrap grid">
+    <img class="beach rv" src="img/guesthouse.section.place-beach.jpg" alt="The calm bay three minutes from Casa Salina">
+    <div class="place-r rv">
+      <h2>Close enough to hear the bay at night.</h2>
+      <p>We sit on a quiet lane in a fishing village, not a resort strip. Mornings start with warm bread and end barefoot on the sand. Everything you need is a short walk, and the reef starts where the water reaches your chest.</p>
+      <ul class="dist">
+        <li><span>To the bay</span><b>3 min</b></li>
+        <li><span>To the bakery</span><b>8 min</b></li>
+        <li><span>From the airport</span><b>25 min</b></li>
+        <li><span>Reef snorkel from shore</span><b>40 m</b></li>
+      </ul>
+      <img class="village" src="img/guesthouse.section.place-village.jpg" alt="Colourful village street with locals near Casa Salina">
+    </div>
+  </div>
+</section>
+
+<section id="apartments">
+  <div class="wrap">
+    <div class="head rv"><h2>Two apartments, <em>ours.</em></h2><p>Both on the same garden lot, both kitted out for a real stay — not a weekend.</p></div>
+    <div class="apts">
+      <article class="apt rv">
+        <img src="img/guesthouse.section.apt-almendro.jpg" alt="The Almendro one-bedroom apartment with sea-view balcony">
+        <div class="body">
+          <h3>The Almendro</h3>
+          <div class="facts"><span>1 bedroom</span><span>Sleeps 2</span><span>45 m²</span><span>Sea-view balcony</span></div>
+          <div class="price">from <b>$95</b> / night</div>
+          <ul class="amen">
+            <li><svg viewBox="0 0 24 24"><path d="M12 3v18M4 7l16 10M20 7L4 17"/></svg>A/C</li>
+            <li><svg viewBox="0 0 24 24"><path d="M3 9a13 13 0 0 1 18 0M6 13a8 8 0 0 1 12 0M9.5 16.5a3 3 0 0 1 5 0"/></svg>Fibre wifi 100Mbps</li>
+            <li><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 10h16"/></svg>Full kitchen</li>
+            <li><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4"/></svg>Washer</li>
+            <li><svg viewBox="0 0 24 24"><path d="M6 21V5a2 2 0 0 1 2-2h6M14 3v4M11 10v2M14 10v2M17 10v2"/></svg>Outdoor shower</li>
+            <li><svg viewBox="0 0 24 24"><path d="M3 10h18v4a4 4 0 0 1-4 4h-2l-3-3-3 3H7a4 4 0 0 1-4-4z"/></svg>Towels &amp; snorkel gear</li>
+          </ul>
+          <a class="btn btn-accent" href="https://wa.me/18095550142?text=Hi%20Rosa%2C%20I%27d%20like%20to%20ask%20about%20The%20Almendro%20dates">Ask about The Almendro dates</a>
+        </div>
+      </article>
+      <article class="apt rv">
+        <img src="img/guesthouse.section.apt-flamboyan.jpg" alt="The Flamboyán two-bedroom apartment with garden patio">
+        <div class="body">
+          <h3>The Flamboyán</h3>
+          <div class="facts"><span>2 bedrooms</span><span>Sleeps 4</span><span>80 m²</span><span>Garden patio</span></div>
+          <div class="price">from <b>$145</b> / night</div>
+          <ul class="amen">
+            <li><svg viewBox="0 0 24 24"><path d="M12 3v18M4 7l16 10M20 7L4 17"/></svg>A/C</li>
+            <li><svg viewBox="0 0 24 24"><path d="M3 9a13 13 0 0 1 18 0M6 13a8 8 0 0 1 12 0M9.5 16.5a3 3 0 0 1 5 0"/></svg>Fibre wifi 100Mbps</li>
+            <li><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 10h16"/></svg>Full kitchen</li>
+            <li><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4"/></svg>Washer</li>
+            <li><svg viewBox="0 0 24 24"><path d="M6 21V5a2 2 0 0 1 2-2h6M14 3v4M11 10v2M14 10v2M17 10v2"/></svg>Outdoor shower</li>
+            <li><svg viewBox="0 0 24 24"><path d="M3 10h18v4a4 4 0 0 1-4 4h-2l-3-3-3 3H7a4 4 0 0 1-4-4z"/></svg>Towels &amp; snorkel gear</li>
+          </ul>
+          <a class="btn btn-accent" href="https://wa.me/18095550142?text=Hi%20Rosa%2C%20I%27d%20like%20to%20ask%20about%20The%20Flamboy%C3%A1n%20dates">Ask about The Flamboyán dates</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="tide-board">
+  <div class="wrap tb">
+    <div class="rv">
+      <h2>What it's actually like here.</h2>
+      <p>Rosa repaints the island board by the front gate every morning. It's the first thing guests read on the way to the water.</p>
+    </div>
+    <div class="board rv" role="img" aria-label="Hand-painted island board: sunrise 6:12, sunset 18:41, water 28°C, next fish market Saturday, Rosa's tip: snorkel the north reef before 10am">
+      <div class="plank top"><b>Casa Salina · today</b></div>
+      <div class="plank"><span>Sunrise</span><b>6:12</b></div>
+      <div class="plank"><span>Sunset</span><b>18:41</b></div>
+      <div class="plank"><span>Water</span><b>28°C</b></div>
+      <div class="plank"><span>Fish market</span><b>Saturday</b></div>
+      <div class="plank tip"><span>Rosa's tip</span><b>Snorkel the north reef before 10am</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="villas">
+  <div class="wrap">
+    <div class="head rv"><h2>Villas we look after</h2><p>For bigger groups, three owner villas nearby — booked through us, at our prices.</p></div>
+    <div class="villas">
+      <article class="villa lead rv">
+        <img src="img/guesthouse.section.villa-coralina.jpg" alt="Villa Coralina with private pool">
+        <div class="in"><h3>Villa Coralina</h3><div class="meta">3 bedrooms · private pool · sleeps 6</div><div class="from">from <b>$320</b> / night</div><a class="lk" href="https://wa.me/18095550142?text=Hi%20Rosa%2C%20I%27d%20like%20to%20ask%20about%20Villa%20Coralina">Ask about Villa Coralina →</a></div>
+      </article>
+      <article class="villa rv"><h3>Casa Brisa</h3><div class="meta">4 bedrooms · oceanfront · sleeps 8</div><div class="from">from <b>$480</b> / night</div><a class="lk" href="https://wa.me/18095550142?text=Hi%20Rosa%2C%20I%27d%20like%20to%20ask%20about%20Casa%20Brisa">Ask about Casa Brisa →</a></article>
+      <article class="villa rv"><h3>Villa Palmera</h3><div class="meta">2 bedrooms · hillside views · sleeps 4</div><div class="from">from <b>$210</b> / night</div><a class="lk" href="https://wa.me/18095550142?text=Hi%20Rosa%2C%20I%27d%20like%20to%20ask%20about%20Villa%20Palmera">Ask about Villa Palmera →</a></article>
+    </div>
+    <p class="note rv">Same host, same standards, cleaned by our team.</p>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <blockquote class="rv">“Rosa met us at the airport at midnight with cold coconut water.”</blockquote>
+    <cite>— Hannah &amp; Tom, London · stayed 10 nights in The Almendro</cite>
+    <div class="strip"><b>4.9★</b> · 186 reviews on Airbnb &amp; Booking.com</div>
+    <div class="small">
+      <div class="rv"><p>“Kids snorkeled every morning.”</p><span>Marco B., Milan · family of 4 · The Flamboyán</span></div>
+      <div class="rv"><p>“Better than any hotel, half the price.”</p><span>Claire D., Montréal · Villa Coralina</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap team">
+    <img class="rv" src="img/guesthouse.section.team-photo.jpg" alt="Rosa, Javier and Marisol of Casa Salina in the garden">
+    <div class="rv">
+      <h2>Three people, one phone.</h2>
+      <ul class="people">
+        <li><b>Rosa</b>Host &amp; owner of Casa Salina — speaks English, Spanish and French.</li>
+        <li><b>Javier</b>Maintenance and airport pickups, any hour.</li>
+        <li><b>Marisol</b>Housekeeping, nine years keeping every room spotless.</li>
+      </ul>
+      <p class="promise">We answer within 2 hours, 8am–9pm.</p>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap">
+    <h2 class="rv">Tell us your dates. We'll tell you what's free.</h2>
+    <div class="ctas">
+      <a class="btn btn-accent" href="https://wa.me/18095550142?text=Hi%20Rosa%2C%20I%27d%20like%20to%20check%20dates%20at%20Casa%20Salina">Check dates on WhatsApp</a>
+      <a class="btn btn-ghost" href="mailto:hola@casasalina.com?subject=Dates%20at%20Casa%20Salina">Email hola@casasalina.com</a>
+    </div>
+    <ul class="terms">
+      <li><b>12–15% less</b>than the platforms</li>
+      <li><b>50% deposit</b>rest on arrival</li>
+      <li><b>Free cancellation</b>up to 30 days</li>
+      <li><b>Check-in 3pm</b>pickup on request</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2025 Casa Salina · Calle del Faro 14, Bahía Salina, Caribbean coast</span>
+    <a href="https://maps.google.com/?q=Casa+Salina">Open in Maps →</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+  var els=[].slice.call(document.querySelectorAll('.rv'));
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target;setTimeout(function(){el.classList.add('reveal-in');el.classList.remove('reveal-init')},(+el.dataset.i||0)*110);io.unobserve(el)}})},{threshold:.12});
+  els.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight)return;var sib=el.parentNode.querySelectorAll('.rv');el.dataset.i=[].indexOf.call(sib,el)%4;el.classList.add('reveal-init');io.observe(el)});
+  setTimeout(function(){els.forEach(function(el){el.classList.add('reveal-in');el.classList.remove('reveal-init')})},2500);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pan que fermenta 36 horas, en tu puerta a las 7 a.m. — Masa Paisa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=Work%20Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#3b2314;--secondary:#c9a27a;--accent:#d9531e;--bg:#f6efe4;--text:#1f140c;--accent-ink:#b8410f}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:hidden;max-width:100%;margin:0}
+body{font-family:"Work Sans",sans-serif;font-size:clamp(16px,1.1vw,18px);line-height:1.6;color:var(--text);background:var(--bg)}
+h1,h2,h3{font-family:Fraunces,serif;margin:0;line-height:1.05;letter-spacing:-.02em}
+p{margin:0}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(20px,5vw,64px)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:16px 26px;border-radius:999px;border:0;font:inherit;font-weight:600;cursor:pointer;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-2px);background:var(--accent-ink)}
+.btn svg{width:20px;height:20px}
+.mono{font-family:Fraunces,serif;font-style:italic;font-weight:300}
+.time{font-family:Fraunces,serif;font-weight:700;font-variant-numeric:tabular-nums;color:var(--accent-ink)}
+
+/* header */
+header{position:absolute;top:0;left:0;right:0;z-index:10;color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;padding-block:18px;gap:24px}
+.brand{font-family:Fraunces,serif;font-weight:900;font-size:1.45rem;color:#fff;text-decoration:none;letter-spacing:-.02em}
+.links{display:flex;gap:28px;margin-left:auto;margin-right:32px}
+.links a{color:#fff;text-decoration:none;font-size:.95rem;opacity:.9}
+.links a:hover{opacity:1;text-decoration:underline}
+.nav .btn{padding:11px 20px;font-size:.92rem}
+@media(max-width:820px){.links{display:none}}
+
+/* hero */
+#hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+#hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+#hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,11,5,.82) 0%,rgba(20,11,5,.6) 45%,rgba(20,11,5,.15) 80%),linear-gradient(0deg,rgba(20,11,5,.7),rgba(20,11,5,0) 55%);z-index:1}
+#hero .wrap{position:relative;z-index:2;width:100%;padding-block:140px 72px}
+#hero h1{font-size:clamp(2.6rem,6.6vw,6.2rem);font-weight:900;max-width:15ch;letter-spacing:-.035em}
+#hero h1 em{font-weight:300;font-style:italic;color:var(--secondary)}
+.hero-sub{font-size:clamp(1.1rem,1.6vw,1.35rem);margin-top:22px;max-width:46ch;color:#f6efe4}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;margin-top:34px}
+.hero-cta small{font-size:.95rem;color:#f6efe4}
+.hero-cta small b{color:var(--secondary)}
+.seal{position:absolute;right:clamp(20px,5vw,64px);top:110px;z-index:2;width:132px;height:132px;border-radius:50%;border:1px solid rgba(246,239,228,.6);background:rgba(31,20,12,.55);display:grid;place-content:center;text-align:center;color:#fff}
+.seal b{font-family:Fraunces,serif;font-size:2.2rem;font-weight:900;line-height:1}
+.seal span{font-size:.72rem;line-height:1.3;padding:0 14px}
+@media(max-width:700px){.seal{top:auto;bottom:24px;width:96px;height:96px}.seal b{font-size:1.5rem}#hero .wrap{padding-bottom:140px}}
+
+/* horario */
+#horario-del-horno{padding-block:clamp(80px,11vw,150px)}
+.h-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:end}
+.h-head h2{font-size:clamp(2.2rem,4.6vw,4rem);font-weight:400}
+.h-head h2 .time{font-weight:900}
+.h-head p{max-width:46ch;color:#4a3626}
+.clock{position:relative;margin-top:72px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.clock::before{content:"";position:absolute;left:0;right:0;top:22px;height:2px;background:repeating-linear-gradient(90deg,var(--primary) 0 8px,transparent 8px 14px)}
+.stop{position:relative;padding-top:60px}
+.stop::before{content:"";position:absolute;top:12px;left:0;width:22px;height:22px;border-radius:50%;background:var(--bg);border:3px solid var(--primary)}
+.stop:last-child::before{background:var(--accent);border-color:var(--accent)}
+.stop .day{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#6b5240}
+.stop .hr{font-family:Fraunces,serif;font-weight:900;font-size:clamp(2rem,3.4vw,3rem);color:var(--primary);line-height:1;margin:6px 0 12px}
+.stop .hr sup{font-size:.4em;font-weight:400;vertical-align:top;margin-left:2px}
+.stop h3{font-size:1.2rem;font-weight:700;margin-bottom:6px}
+.stop p{font-size:.95rem;color:#4a3626}
+.stop .elapsed{display:inline-block;margin-top:12px;font-size:.78rem;background:#ecdfc9;padding:3px 10px;border-radius:999px}
+.ferm{margin-top:80px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.ferm figure{margin:0;aspect-ratio:4/3;overflow:hidden;border-radius:4px}
+.ferm figure img{width:100%;height:100%;object-fit:cover}
+.ferm blockquote{margin:0;font-family:Fraunces,serif;font-style:italic;font-weight:300;font-size:clamp(1.4rem,2.4vw,2rem);line-height:1.3;color:var(--primary)}
+.ferm cite{display:block;margin-top:16px;font-style:normal;font-family:"Work Sans";font-size:.85rem;color:#6b5240}
+@media(max-width:820px){.h-head,.ferm{grid-template-columns:1fr}.clock{grid-template-columns:1fr 1fr;row-gap:40px}.clock::before{display:none}}
+@media(max-width:480px){.clock{grid-template-columns:1fr}}
+
+/* vitrina */
+#la-vitrina{padding-block:clamp(80px,10vw,140px);background:#efe4d2}
+.v-title{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:56px}
+.v-title h2{font-size:clamp(2.2rem,4.6vw,4rem);font-weight:900}
+.v-title h2 span{font-weight:300;font-style:italic}
+.v-title p{max-width:36ch;color:#4a3626}
+.vitrina{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto auto;gap:28px}
+.item{background:var(--bg);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 rgba(59,35,20,.12),0 18px 40px -28px rgba(59,35,20,.5);transition:transform .3s}
+.item:hover{transform:translateY(-4px)}
+.item.lead{grid-row:span 2}
+.item .ph{overflow:hidden}
+.item .ph img{width:100%;height:100%;object-fit:cover}
+.lead .ph{aspect-ratio:1/1}
+.side{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.side .ph{aspect-ratio:3/4}
+.item .body{padding:26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.item h3{font-size:clamp(1.4rem,2vw,1.9rem);font-weight:700}
+.lead h3{font-size:clamp(1.9rem,3vw,2.6rem);font-weight:900}
+.price{font-family:Fraunces,serif;font-size:1.6rem;font-weight:400;color:var(--primary)}
+.price small{font-family:"Work Sans";font-size:.8rem;color:#6b5240}
+.item p{font-size:.95rem;color:#4a3626}
+.tag{font-size:.78rem;color:var(--primary);border-top:1px dashed var(--secondary);padding-top:10px;margin-top:auto}
+.item .btn{align-self:flex-start;padding:12px 20px;font-size:.92rem}
+@media(max-width:900px){.vitrina{grid-template-columns:1fr}.item.lead{grid-row:auto}}
+@media(max-width:520px){.side{grid-template-columns:1fr}.side .ph{aspect-ratio:4/3}}
+
+/* cifras */
+#cifras-y-voces{background:var(--primary);color:var(--bg);padding-block:clamp(80px,11vw,150px)}
+.stats{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);border-top:1px solid rgba(201,162,122,.4);border-bottom:1px solid rgba(201,162,122,.4)}
+.stat{padding:30px 24px 30px 0}
+.stat+.stat{padding-left:24px;border-left:1px solid rgba(201,162,122,.4)}
+.stat b{font-family:Fraunces,serif;font-weight:900;font-size:clamp(2.4rem,4.4vw,4rem);line-height:1;display:block;color:var(--secondary)}
+.stat:first-child b{font-size:clamp(3.4rem,7vw,6.4rem);color:#fff}
+.stat span{font-size:.92rem;color:#e7d9c4}
+.bigq{margin:clamp(64px,8vw,110px) 0 0;max-width:22ch;font-family:Fraunces,serif;font-style:italic;font-weight:300;font-size:clamp(2rem,4.6vw,4.2rem);line-height:1.12;letter-spacing:-.02em}
+.bigq-by{margin-top:22px;font-size:.9rem;color:var(--secondary)}
+.voices{margin-top:72px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px}
+.voice{background:rgba(246,239,228,.06);border:1px solid rgba(201,162,122,.3);border-radius:6px;padding:28px;display:flex;gap:18px}
+.av{flex:none;width:46px;height:46px;border-radius:50%;background:var(--secondary);color:var(--primary);font-family:Fraunces,serif;font-weight:900;display:grid;place-items:center}
+.voice p{font-size:1rem}
+.voice small{display:block;margin-top:12px;font-size:.82rem;color:var(--secondary)}
+.entrega{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.entrega figure{margin:0;aspect-ratio:4/3;overflow:hidden;border-radius:6px}
+.entrega img{width:100%;height:100%;object-fit:cover}
+.entrega p{font-family:Fraunces,serif;font-size:clamp(1.3rem,2vw,1.7rem);line-height:1.35}
+.entrega p .time{color:var(--secondary)}
+@media(max-width:820px){.stats,.voices,.entrega{grid-template-columns:1fr}.stat+.stat{border-left:0;border-top:1px solid rgba(201,162,122,.4);padding-left:0}}
+
+/* para quien */
+#para-quien{padding-block:clamp(90px,12vw,160px)}
+#para-quien h2{font-size:clamp(2.2rem,4.8vw,4.2rem);font-weight:400;max-width:18ch}
+#para-quien h2 b{font-weight:900}
+.cols{margin-top:60px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.col h3{font-size:1.6rem;font-weight:900;display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:2px solid var(--primary)}
+.col.no h3{border-bottom-style:dashed;color:#6b5240}
+.col h3 svg{width:24px;height:24px}
+.col ul{list-style:none;padding:0;margin:0}
+.col li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #e1d3bd}
+.col li span:last-child{color:#6b5240;text-align:right;font-size:.92rem}
+.col li b{font-family:Fraunces,serif;font-size:1.2rem}
+.fees{margin-top:22px;background:#ecdfc9;padding:18px 20px;border-radius:6px;font-size:.95rem}
+.fees b{font-family:Fraunces,serif;font-size:1.15rem}
+.pq-cta{margin-top:56px;display:flex;flex-wrap:wrap;align-items:center;gap:20px}
+.pq-cta p{color:#4a3626}
+@media(max-width:820px){.cols{grid-template-columns:1fr}}
+
+/* menu */
+#menu-semanal{background:var(--accent-ink);color:#fff;padding-block:clamp(80px,10vw,130px)}
+.ms{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.ms h2{font-size:clamp(2.2rem,4.8vw,4.2rem);font-weight:900}
+.ms h2 em{font-weight:300}
+.ms .lede{margin-top:16px;max-width:44ch}
+form{margin-top:32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+label{font-size:.82rem;display:flex;flex-direction:column;gap:6px}
+input{font:inherit;padding:14px 16px;border-radius:6px;border:1px solid rgba(255,255,255,.5);background:#fff;color:var(--text)}
+input:focus{outline:3px solid var(--secondary);outline-offset:1px}
+form .btn{grid-column:1/-1;justify-self:start;background:var(--primary)}
+form .btn:hover{background:var(--text)}
+.fine{grid-column:1/-1;font-size:.85rem;color:#fbe6da}
+.ok{grid-column:1/-1;font-family:Fraunces,serif;font-size:1.2rem;display:none}
+.wa{background:var(--bg);color:var(--text);border-radius:6px;padding:32px}
+.wa h3{font-size:1.7rem;font-weight:900}
+.wa p{margin:10px 0 22px;color:#4a3626}
+.wa .time{font-size:1.1rem}
+@media(max-width:820px){.ms{grid-template-columns:1fr}form{grid-template-columns:1fr}}
+
+footer{background:var(--text);color:#d9c7ae;padding-block:40px;font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+footer b{font-family:Fraunces,serif;color:#fff;font-size:1.1rem}
+
+.sticky-wa{position:fixed;right:16px;bottom:16px;z-index:20;display:none;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+@media(max-width:700px){.sticky-wa{display:inline-flex}}
+
+.js .rv{opacity:0;transform:translateY(32px);transition:opacity .65s ease-out,transform .65s ease-out}
+.js .rv.in{opacity:1;transform:none}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+#hero h1,.hero-sub{animation:rise .9s ease-out both}
+.hero-sub{animation-delay:.15s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 20l1.3-3.9A8 8 0 1 1 8 19z M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.4-2-1-1 .8a4 4 0 0 1-1.9-1.9l.8-1-1-2z"/></symbol><symbol id="yes" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="no" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></symbol></svg>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#hero">Masa Paisa</a>
+    <nav class="links" aria-label="Principal">
+      <a href="#horario-del-horno">Horario del horno</a>
+      <a href="#la-vitrina">La vitrina</a>
+      <a href="#para-quien">Zonas</a>
+      <a href="#menu-semanal">Menú del lunes</a>
+    </nav>
+    <a class="btn" href="https://wa.me/573000000000?text=Hola%20Masa%20Paisa"><svg><use href="#wa"/></svg>Pedir por WhatsApp</a>
+  </div>
+</header>
+
+<main>
+<section id="hero">
+  <img class="bgimg" src="img/bakery.idea.hero.jpg" alt="Horno de leña abierto al amanecer con hogazas recién horneadas en la pala">
+  <div class="seal" aria-label="4.9 estrellas de 1.280 reseñas en Google"><b>4.9★</b><span>1.280 reseñas en Google</span></div>
+  <div class="wrap">
+    <h1>Pan que fermenta 36 horas, <em>en tu puerta a las 7 a.m.</em></h1>
+    <p class="hero-sub">Masa madre, tortas por encargo y desayunos a domicilio en Medellín.</p>
+    <div class="hero-cta">
+      <a class="btn" href="https://wa.me/573000000000?text=Hola%20Masa%20Paisa%2C%20quiero%20pedir%20para%20ma%C3%B1ana"><svg><use href="#wa"/></svg>Pedir por WhatsApp</a>
+      <small>Pide antes de las <b>8 p.m.</b>, llega mañana a las <b>7</b></small>
+    </div>
+  </div>
+</section>
+
+<section id="horario-del-horno">
+  <div class="wrap">
+    <div class="h-head rv">
+      <h2>De las <span class="time">6 p.m.</span> a las <span class="time">7 a.m.</span>, dos noches después.</h2>
+      <p>Así se ve la libreta del panadero. Nada se apura: la madre come, la masa duerme, el horno espera. Tu hogaza llega con 36 horas de fermentación lenta encima.</p>
+    </div>
+    <ol class="clock" style="list-style:none;padding:0">
+      <li class="stop rv"><div class="day">Día 1</div><div class="hr">6:00<sup>p.m.</sup></div><h3>Alimentamos la madre</h3><p>Harina, agua y la masa madre que trabaja en Masa Paisa desde el primer día.</p><span class="elapsed">hora 0</span></li>
+      <li class="stop rv"><div class="day">Día 2</div><div class="hr">4:00<sup>a.m.</sup></div><h3>Formado</h3><p>A mano, pieza por pieza. Luego, frío lento todo el día y la noche.</p><span class="elapsed">hora 10</span></li>
+      <li class="stop rv"><div class="day">Día 3</div><div class="hr">4:00<sup>a.m.</sup></div><h3>Horno a 250°</h3><p>Corteza que cruje, miga abierta. Sale caliente a las 5:30.</p><span class="elapsed">hora 34</span></li>
+      <li class="stop rv"><div class="day">Día 3</div><div class="hr">7:00<sup>a.m.</sup></div><h3>En tu puerta</h3><p>Poblado, Laureles, Envigado y Belén. Todavía tibio.</p><span class="elapsed">hora 37</span></li>
+    </ol>
+    <div class="ferm rv">
+      <figure><img src="img/bakery.idea.fermentacion.jpg" alt="Masa madre burbujeante en bandeja durante la fermentación lenta" loading="lazy"></figure>
+      <blockquote>“Cuando la masa dobla su volumen y huele a yogur y a manzana, ya sabemos que va bien.”<cite>Bitácora del horno, hora 22</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="la-vitrina">
+  <div class="wrap">
+    <div class="v-title rv">
+      <h2>Sale del horno a las 5:30. <span>Esto hay hoy.</span></h2>
+      <p>Tres cosas, bien hechas. Precios en pesos, domicilio aparte.</p>
+    </div>
+    <div class="vitrina">
+      <article class="item lead rv">
+        <div class="ph"><img src="img/bakery.idea.hogaza.jpg" alt="Hogaza de masa madre con corteza dorada y greña abierta" loading="lazy"></div>
+        <div class="body">
+          <h3>Hogaza de masa madre</h3>
+          <div class="price">$18.000 <small>· 900 g</small></div>
+          <p>Harina, agua, sal y 36 horas. Corteza gruesa, miga húmeda; aguanta cuatro días en la panera.</p>
+          <div class="tag">Horneada a las 4 a.m. del día de entrega</div>
+          <a class="btn" href="https://wa.me/573000000000?text=Quiero%20una%20hogaza%20de%20masa%20madre"><svg><use href="#wa"/></svg>Pedir este por WhatsApp</a>
+        </div>
+      </article>
+      <article class="item side rv">
+        <div class="ph"><img src="img/bakery.idea.desayuno.jpg" alt="Desayuno para dos servido en casa con pan, huevos, café y fruta" loading="lazy"></div>
+        <div class="body">
+          <h3>Desayuno para 2</h3>
+          <div class="price">$62.000</div>
+          <p>Pan del día, huevos de campo, café de Jardín y fruta de temporada.</p>
+          <div class="tag">Llega entre 7:00 y 8:00 a.m.</div>
+          <a class="btn" href="https://wa.me/573000000000?text=Quiero%20el%20desayuno%20para%202"><svg><use href="#wa"/></svg>Pedir este por WhatsApp</a>
+        </div>
+      </article>
+      <article class="item side rv">
+        <div class="ph"><img src="img/bakery.idea.torta.jpg" alt="Torta de celebración decorada con flores y crema" loading="lazy"></div>
+        <div class="body">
+          <h3>Tortas por encargo</h3>
+          <div class="price">desde $95.000</div>
+          <p>Cumpleaños, primeras comuniones, bodas pequeñas. Nos mandas la foto, la hacemos.</p>
+          <div class="tag">Con 48 h de anticipación</div>
+          <a class="btn" href="https://wa.me/573000000000?text=Quiero%20encargar%20una%20torta"><svg><use href="#wa"/></svg>Pedir este por WhatsApp</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="cifras-y-voces">
+  <div class="wrap">
+    <div class="stats rv">
+      <div class="stat"><b><span data-count="36">36</span> h</b><span>de fermentación en cada hogaza</span></div>
+      <div class="stat"><b data-count="2400" data-fmt="1">2.400</b><span>desayunos entregados al mes</span></div>
+      <div class="stat"><b>4.9★</b><span>en 1.280 reseñas de Google</span></div>
+    </div>
+    <blockquote class="bigq rv">“La torta de la primera comunión de mi hija llegó idéntica a la foto, y la hogaza dura cuatro días.”</blockquote>
+    <p class="bigq-by rv">— Catalina R., Laureles</p>
+    <div class="voices">
+      <div class="voice rv"><div class="av">AM</div><div><p>“Pido el desayuno para 2 los sábados. A las 7:05 ya suena el citófono, siempre.”</p><small>Andrés M., arquitecto en El Poblado</small></div></div>
+      <div class="voice rv"><div class="av">LF</div><div><p>“Compramos la hogaza para el café todos los días. Mis clientes preguntan por el pan antes que por el espresso. Masa Paisa nunca nos ha quedado mal un lunes.”</p><small>Luisa F., dueña de Café Ladera en Envigado · cliente mayorista</small></div></div>
+    </div>
+    <div class="entrega rv">
+      <figure><img src="img/bakery.idea.entrega.jpg" alt="Repartidor de Masa Paisa entregando una bolsa de pan en la puerta de una casa" loading="lazy"></figure>
+      <p>Tu pedido sale del horno a las <span class="time">5:30</span>, se empaca a las <span class="time">6:15</span> y toca tu puerta a las <span class="time">7:00</span>. Te escribimos por WhatsApp cuando va en camino.</p>
+    </div>
+  </div>
+</section>
+
+<section id="para-quien">
+  <div class="wrap">
+    <h2 class="rv">Antes de las 7 a.m., <b>hasta aquí llega el horno.</b></h2>
+    <div class="cols">
+      <div class="col rv">
+        <h3><svg><use href="#yes"/></svg>Sí llegamos</h3>
+        <ul>
+          <li><b>El Poblado</b><span>7:00 – 7:30 a.m.</span></li>
+          <li><b>Laureles</b><span>7:00 – 7:40 a.m.</span></li>
+          <li><b>Envigado</b><span>7:10 – 7:50 a.m.</span></li>
+          <li><b>Belén</b><span>7:20 – 8:00 a.m.</span></li>
+        </ul>
+        <p class="fees">Domicilio <b>$6.000</b> · gratis desde <b>$80.000</b></p>
+      </div>
+      <div class="col no rv">
+        <h3><svg><use href="#no"/></svg>Aún no</h3>
+        <ul>
+          <li><b>Pan industrial</b><span>Ni conservantes, ni masa congelada</span></li>
+          <li><b>Antes de las 6:30 a.m.</b><span>El pan aún está reposando</span></li>
+          <li><b>Tortas el mismo día</b><span>Necesitamos 48 h</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pq-cta rv">
+      <a class="btn" href="https://wa.me/573000000000?text=Hola%20Masa%20Paisa%2C%20quiero%20pedir%20para%20ma%C3%B1ana"><svg><use href="#wa"/></svg>Pedir por WhatsApp</a>
+      <p>Si estás en la zona y pides antes de las 8 p.m., mañana desayunas con nosotros.</p>
+    </div>
+  </div>
+</section>
+
+<section id="menu-semanal">
+  <div class="wrap ms">
+    <div class="rv">
+      <h2>Cada lunes, <em>el menú de la semana</em></h2>
+      <p class="lede">Qué entra al horno, qué torta estrena temporada y qué pan sale solo el viernes.</p>
+      <form id="f" novalidate>
+        <label>Tu nombre<input name="n" required autocomplete="name" placeholder="Catalina"></label>
+        <label>WhatsApp o correo<input name="c" required placeholder="300 000 0000"></label>
+        <button class="btn" type="submit">Recibir el menú del lunes</button>
+        <p class="fine">Un mensaje por semana. Te sales cuando quieras.</p>
+        <p class="ok" role="status" id="ok">Listo. El lunes te llega el menú.</p>
+      </form>
+    </div>
+    <aside class="wa rv">
+      <h3>¿Ya tienes antojo?</h3>
+      <p>Pide hoy antes de las <span class="time">8 p.m.</span> y mañana a las <span class="time">7 a.m.</span> está en tu puerta.</p>
+      <a class="btn" href="https://wa.me/573000000000?text=Hola%20Masa%20Paisa%2C%20quiero%20pedir%20para%20ma%C3%B1ana"><svg><use href="#wa"/></svg>Pedir por WhatsApp</a>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Masa Paisa</b> · Panadería de masa madre en Medellín</div>
+    <div>Horno: 4 a.m. · Entregas: 7 a.m. · Pedidos hasta 8 p.m.</div>
+    <div>© 2025 Masa Paisa</div>
+  </div>
+</footer>
+<a class="btn sticky-wa" href="https://wa.me/573000000000?text=Hola%20Masa%20Paisa"><svg><use href="#wa"/></svg>Pedir por WhatsApp</a>
+
+<script>
+(function(){
+  var f=document.getElementById('f');
+  f.addEventListener('submit',function(e){e.preventDefault();if(!f.n.value.trim()||!f.c.value.trim()){(f.n.value.trim()?f.c:f.n).focus();return;}document.getElementById('ok').style.display='block';f.reset();});
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+  document.documentElement.classList.add('js');
+  var els=[].slice.call(document.querySelectorAll('.rv'));
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var el=en.target,sib=[].slice.call(el.parentNode.children).filter(function(c){return c.classList.contains('rv')});el.style.transitionDelay=(Math.max(0,sib.indexOf(el))*110)+'ms';el.classList.add('in');io.unobserve(el);count(el);}})},{threshold:.15});
+  els.forEach(function(el){io.observe(el)});
+  setTimeout(function(){els.forEach(function(el){el.classList.add('in')})},1600);
+  function count(el){el.querySelectorAll('[data-count]').forEach(function(n){var t=+n.dataset.count,s=performance.now();function k(now){var p=Math.min(1,(now-s)/1200),v=Math.round(t*(1-Math.pow(1-p,3)));n.textContent=n.dataset.fmt?v.toLocaleString('es-CO'):v;if(p<1)requestAnimationFrame(k)}requestAnimationFrame(k)})}
+})();
+</script>
+</body>
+</html>

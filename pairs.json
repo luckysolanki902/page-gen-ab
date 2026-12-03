@@ -8,160 +8,159 @@
   {
    "key": "section",
    "short": "A+1",
-   "label": "A+1 \u00b7 adds one subject section"
+   "label": "A+1 \u00b7 one section from the subject"
   },
   {
-   "key": "plus",
-   "short": "A+2",
-   "label": "A+2 \u00b7 adds subject section and invent nothing"
+   "key": "idea",
+   "short": "A+idea",
+   "label": "A+idea \u00b7 one idea through the whole page"
   }
  ],
  "pairs": [
   {
-   "id": "fitness-coaching",
-   "name": "Fitness coaching",
-   "prompt": "Create a service sales page with images, pricing, reviews, urgency, and a Buy Now button. My service is online fitness/performance coaching",
-   "time": {
-    "a": "35 s",
-    "plus": "36 s",
-    "section": "41 s"
-   },
-   "cost": {
-    "a": "$0.42",
-    "plus": "$0.40",
-    "section": "$0.48"
-   },
-   "outcome": "deleted"
-  },
-  {
-   "id": "video-sales-letter",
-   "name": "Video sales page",
-   "prompt": "Create me a landing page it should consist of 2 sections, the first section should be a Heading in the middle with a VSL below it with a button below that saying \" Book a Sales Call \". The second section should previous work / case studies. The footer and header should have the logo on the left and on the right side should have a menu saying Clients | (Linkedin icon) next to it button Book a Call.",
-   "time": {
-    "a": "27 s",
-    "plus": "28 s",
-    "section": "28 s"
-   },
-   "cost": {
-    "a": "$0.34",
-    "plus": "$0.36",
-    "section": "$0.35"
-   },
-   "outcome": "deleted"
-  },
-  {
-   "id": "car-protection-offer",
-   "name": "Car paint protection offer",
-   "prompt": "Create a lead generation page focused on capturing email signups. Include a strong headline promising a specific benefit, a subheadline that addresses the visitor's pain point, a lead magnet section (what they get in exchange for their email), 3-4 bullet points of value, social proof, and a clean form asking for name and email only. Keep it focused \u2014 one goal, one CTA, no navigation. The offer is 5% off any PPF package. Complementary windshield coating, complementary two week checkup.",
+   "id": "gym-confidence",
+   "name": "Gym confidence programme",
+   "outcome": "deleted",
+   "prompt": "I want to create a page which is for people who haven't used a gym before and want to start. a service which is a gym confidence program. something that will help people feel confident walking into a gym",
    "time": {
     "a": "36 s",
-    "plus": "28 s",
-    "section": "34 s"
+    "section": "37 s",
+    "idea": "40 s"
    },
    "cost": {
-    "a": "$0.41",
-    "plus": "$0.35",
-    "section": "$0.39"
-   },
-   "outcome": "deleted"
+    "a": "$0.43",
+    "section": "$0.42",
+    "idea": "$0.45"
+   }
   },
   {
-   "id": "homebuyer-checklist",
-   "name": "Homebuyer checklist",
-   "prompt": "Create a simple signup page titled \u201cGet Your Free Austin Homebuyer Checklist.\u201d Add one required field for the visitor\u2019s email address and a button that says \u201cSend Me the Checklist.\u201d Include this line: \u201cBuying a home in Austin? Get a checklist of what to look for and what to ask before you make an offer.\u201d I already have the PDF and will connect it after the page is built.",
+   "id": "launch-event",
+   "name": "Launch event",
+   "outcome": "deleted",
+   "prompt": "a black, pink and white themed event landing page with a bold header, countdown clock, early registration signup (name, email address, telephone number), photo section to show venue images (3), bold call to action text, buttons to link to form, 2 column with event text",
    "time": {
-    "a": "22 s",
-    "plus": "26 s",
-    "section": "31 s"
+    "a": "34 s",
+    "section": "36 s",
+    "idea": "34 s"
    },
    "cost": {
-    "a": "$0.27",
-    "plus": "$0.32",
-    "section": "$0.37"
+    "a": "$0.38",
+    "section": "$0.42",
+    "idea": "$0.41"
+   }
+  },
+  {
+   "id": "newsletter-journey",
+   "name": "Eight-day email journey",
+   "outcome": "deleted",
+   "prompt": "a landing page inviting people to an 8 day free journey on substack",
+   "time": {
+    "a": "35 s",
+    "section": "34 s",
+    "idea": "38 s"
    },
-   "outcome": "published"
+   "cost": {
+    "a": "$0.40",
+    "section": "$0.37",
+    "idea": "$0.43"
+   }
   },
   {
    "id": "recognition-wall",
    "name": "Staff recognition form",
+   "outcome": "published",
    "prompt": "I need a landing page that will be used to collect form submissions. Employees will submit information about what military branch they've served in. we will collect that information to make a recognition wall in the office.",
    "time": {
     "a": "33 s",
-    "plus": "32 s",
-    "section": "35 s"
+    "section": "35 s",
+    "idea": "36 s"
    },
    "cost": {
     "a": "$0.39",
-    "plus": "$0.37",
-    "section": "$0.39"
-   },
-   "outcome": "published"
+    "section": "$0.39",
+    "idea": "$0.42"
+   }
   },
   {
-   "id": "advisor-webinar",
-   "name": "Adviser webinar",
-   "prompt": "I want to create a landing page for my upcoming webinar\n\nHeadline: The 2027 Digital Gameplan.\n\nSubheadline: Discover the digital marketing framework we've used to help financial advisors build their prospecting and production systems.\n\nThree learning outcomes: How to identify your best audience, generate qualified prospects and convert them into appointments.\n\nCredibility: Your actual FA case studies and experience, with appropriate context.\n\nRegistration form: Name, email and WhatsApp number, followed by a clear \"Reserve My Seat\" CTA.",
+   "id": "music-school",
+   "name": "Music school",
+   "outcome": "published",
+   "prompt": "a website for a music school that has call to action is signing up for lessons and lists all the instruments they teach such as guitar bass strings wind piano voice",
    "time": {
-    "a": "37 s",
-    "plus": "32 s",
-    "section": "37 s"
+    "a": "33 s",
+    "section": "35 s",
+    "idea": "37 s"
    },
    "cost": {
-    "a": "$0.42",
-    "plus": "$0.37",
-    "section": "$0.41"
-   },
-   "outcome": "published"
+    "a": "$0.40",
+    "section": "$0.42",
+    "idea": "$0.43"
+   }
   },
   {
-   "id": "activity-book",
-   "name": "Children's activity book",
-   "prompt": "Create a product sales page with images, pricing, reviews, urgency, and a Buy Now button. My product is\n\nChildren book activity",
+   "id": "guesthouse",
+   "name": "Caribbean guesthouse",
+   "outcome": "published",
+   "prompt": "a website for my guesthouse in the caribbean. I have 2 aprtments,  one 1 bedroom and one 2 bedrooms, and I manage also some villas from other owners. I need to show the place and environment, pics pf the apartments and villas available and describe amanities , the direct booking contacting me for each apartment. the reviews of previous guests. the team.",
    "time": {
-    "a": "34 s",
-    "plus": "36 s",
-    "section": "31 s"
+    "a": "49 s",
+    "section": "41 s",
+    "idea": "45 s"
    },
    "cost": {
-    "a": "$0.39",
-    "plus": "$0.41",
-    "section": "$0.38"
-   },
-   "outcome": "left unpublished"
+    "a": "$0.56",
+    "section": "$0.50",
+    "idea": "$0.54"
+   }
   },
   {
-   "id": "it-provider",
-   "name": "IT provider switch",
-   "prompt": "Create a landing page that generates leads around changing IT provider, reinforce that it is easy, painless and we have done 100\u2019s of them. Minimal downtime or hassle.",
+   "id": "film-masterclass",
+   "name": "AI film masterclass",
+   "outcome": "left unpublished",
+   "prompt": "Create a product sales page with images, pricing, reviews, urgency, and a Buy Now button. My product is an AI Film Making Masterclass",
    "time": {
-    "a": "35 s",
-    "plus": "37 s",
-    "section": "41 s"
+    "a": "47 s",
+    "section": "42 s",
+    "idea": "42 s"
    },
    "cost": {
-    "a": "$0.41",
-    "plus": "$0.41",
-    "section": "$0.45"
-   },
-   "outcome": "left unpublished"
+    "a": "$0.55",
+    "section": "$0.49",
+    "idea": "$0.47"
+   }
   },
   {
-   "id": "mortgage-webinar",
-   "name": "Mortgage webinar",
-   "prompt": "i'm hosting a webinar on 11/11/26 2 7pm called buying at 7% what next. i want to connect a landing page for fb ads that will funnel to get response. can you assist me with setting up a landing page for the webinar",
+   "id": "bakery",
+   "name": "Artisan bakery (Spanish)",
+   "outcome": "left unpublished",
+   "prompt": "Panader\u00eda artesanal en Medell\u00edn, Colombia, que vende pan de masa madre, tortas por encargo y desayunos a domicilio. Quiere recibir pedidos por WhatsApp y que la gente deje sus datos para recibir el men\u00fa semanal.",
    "time": {
-    "a": "31 s",
-    "plus": "31 s",
-    "section": "34 s"
+    "a": "42 s",
+    "section": "46 s",
+    "idea": "46 s"
    },
    "cost": {
-    "a": "$0.36",
-    "plus": "$0.36",
-    "section": "$0.40"
+    "a": "$0.44",
+    "section": "$0.51",
+    "idea": "$0.53"
+   }
+  },
+  {
+   "id": "nutrition-challenge",
+   "name": "Nutrition challenge",
+   "outcome": "left unpublished",
+   "prompt": "Create an event registration landing page for a free 4 day nutrition challenge for women over 50. Include a hero with the event name, The Free 4 Day Menopause Nutrition Reset Challenge, and date, Staring November 9, 2026, a countdown timer section, speaker/host section with bios, a what you'll get section, a 'What you'll learn' benefits section, social proof (past attendees or testimonials), and a registration form with name and email. Make it exciting and urgent and high quality professional looking using our brand colors. The event should inspire a feeling of revelation and excitement.",
+   "time": {
+    "a": "43 s",
+    "section": "43 s",
+    "idea": "47 s"
    },
-   "outcome": "left unpublished"
+   "cost": {
+    "a": "$0.48",
+    "section": "$0.50",
+    "idea": "$0.53"
+   }
   }
  ],
- "intro": "",
- "footnote": "Prompts are real requests with names and other identifying details removed or changed; the label after each name says what the person did with the page they got. Both versions were generated fresh for this comparison on the same model. Time covers the plan and HTML steps with images generated alongside, not the full production pipeline. Cost is from token counts at $5 and $25 per million tokens plus about $0.01 per image."
+ "footnote": "Prompts are real requests with names and other identifying details removed or changed; the coloured label says what the person did with the page they got. All versions were generated fresh for this comparison on the same model. Time covers the plan and HTML steps with images generated alongside, not the full production pipeline. Cost is from token counts at $5 and $25 per million tokens plus about $0.01 per image."
 }

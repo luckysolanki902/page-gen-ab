@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AFTERGLOW 2025 — One Night, 1,200 Tickets. Early Birds Save 30%.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=Space%20Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#FF2E88;--secondary:#FFC2DD;--accent:#FF2E88;--bg:#0A0A0A;--text:#FFFFFF}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:hidden;max-width:100%;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:18px;line-height:1.6}
+h1,h2,h3{font-family:'Anton',sans-serif;font-weight:400;margin:0;line-height:.95;text-transform:uppercase}
+a{color:inherit}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(20px,5vw,64px)}
+.btn{display:inline-block;background:var(--accent);color:#0A0A0A;font-weight:600;text-decoration:none;padding:18px 30px;border:0;font:600 17px 'Space Grotesk',sans-serif;cursor:pointer;transition:transform .2s,box-shadow .2s;text-align:center}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(255,46,136,.4)}
+header{position:sticky;top:0;z-index:50;background:rgba(10,10,10,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.12)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:16px;gap:24px}
+.logo{font-family:Anton;font-size:26px;letter-spacing:.04em;text-decoration:none}
+nav{display:flex;gap:28px;margin-left:auto;margin-right:32px}
+nav a{text-decoration:none;font-size:15px;opacity:.8}
+nav a:hover{opacity:1;color:var(--secondary)}
+header .btn{padding:11px 18px;font-size:14px;white-space:nowrap}
+@media(max-width:820px){nav{display:none}header .btn{font-size:13px}}
+#hero{min-height:calc(100vh - 70px);display:flex;flex-direction:column;justify-content:center;padding-block:56px;position:relative;overflow:hidden}
+#hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 110%,rgba(255,46,136,.28),transparent 60%);pointer-events:none}
+.giant{font-size:clamp(84px,21vw,330px);letter-spacing:-.01em;line-height:.82;white-space:nowrap;margin-left:-.04em;color:var(--text)}
+.hero-meta{color:var(--primary);font-size:clamp(18px,2.3vw,28px);font-weight:600;margin:28px 0 30px}
+.cd{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:32px}
+.cd div{border:2px solid var(--primary);padding:10px 14px;min-width:84px;text-align:center}
+.cd b{display:block;font-family:Anton;font-size:clamp(32px,4vw,48px);color:var(--primary);font-weight:400;font-variant-numeric:tabular-nums;line-height:1}
+.cd span{font-size:12px;letter-spacing:.15em;text-transform:uppercase;opacity:.75}
+.label{font-size:13px;letter-spacing:.18em;text-transform:uppercase;opacity:.7;margin-bottom:12px}
+.risk{font-size:14px;opacity:.75;margin-top:14px}
+#event-details{padding-block:clamp(90px,12vw,160px)}
+.split{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border-top:1px solid #fff;border-bottom:1px solid #fff}
+.split>*{padding:48px clamp(0px,3vw,40px)}
+.split>*:first-child{border-right:1px solid #fff;padding-left:0}
+.pull{font-family:Anton;font-size:clamp(44px,6vw,86px);line-height:1;color:var(--primary);text-transform:uppercase}
+.facts{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(255,255,255,.4);margin-top:28px}
+.facts div{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.4)}
+.facts div:nth-child(odd){border-right:1px solid rgba(255,255,255,.4);padding-right:12px}
+.facts div:nth-child(even){padding-left:16px}
+.facts b{display:block;font-family:Anton;font-size:28px;font-weight:400;color:var(--secondary)}
+.facts small{font-size:13px;opacity:.75}
+@media(max-width:820px){.split{grid-template-columns:1fr}.split>*:first-child{border-right:0;border-bottom:1px solid #fff}.split>*{padding-left:0}}
+#venue-photos{padding-block:0 clamp(90px,12vw,150px)}
+#venue-photos h2{font-size:clamp(40px,5vw,72px);margin-bottom:32px}
+.mosaic{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px}
+.mosaic figure{margin:0;position:relative;overflow:hidden;background:#1a1a1a}
+.mosaic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s}
+.mosaic figure:hover img{transform:scale(1.04)}
+.tall{aspect-ratio:3/4}
+.stack{display:grid;grid-template-rows:1fr 1fr;gap:14px}
+.stack figure{min-height:0}
+figcaption{position:absolute;left:14px;bottom:14px;background:var(--primary);color:#0A0A0A;font-weight:600;font-size:14px;padding:6px 12px;letter-spacing:.04em}
+@media(max-width:720px){.mosaic{grid-template-columns:1fr}.stack figure{aspect-ratio:4/3}}
+#proof{background:var(--primary);color:#0A0A0A;padding-block:clamp(90px,11vw,150px)}
+.stats{display:flex;flex-wrap:wrap;gap:0;border-top:2px solid #0A0A0A;border-bottom:2px solid #0A0A0A;margin-bottom:64px}
+.stats div{flex:1 1 220px;padding:22px 20px 22px 0}
+.stats b{display:block;font-family:Anton;font-weight:400;font-size:clamp(44px,5vw,72px);line-height:1}
+.stats span{font-size:15px;font-weight:500}
+.quotes{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:56px}
+blockquote{margin:0}
+blockquote p{font-family:Anton;text-transform:uppercase;margin:0 0 14px;line-height:1}
+.q1 p{font-size:clamp(40px,5.4vw,80px)}
+.q2 p{font-size:clamp(28px,3vw,42px)}
+cite{font-style:normal;font-size:14px;font-weight:500}
+#proof .btn{background:#0A0A0A;color:var(--text)}
+@media(max-width:820px){.quotes{grid-template-columns:1fr}}
+#pricing{padding-block:clamp(90px,12vw,160px)}
+#pricing h2{font-size:clamp(44px,6vw,84px);margin-bottom:12px}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px;align-items:stretch}
+.tier{background:#151515;border:1px solid rgba(255,255,255,.14);padding:34px 28px;display:flex;flex-direction:column;transition:transform .25s}
+.tier:hover{transform:translateY(-4px)}
+.tier h3{font-size:30px;margin-bottom:16px}
+.price{font-family:Anton;font-size:76px;line-height:1}
+.price s{font-size:28px;opacity:.5;margin-left:8px}
+.tier ul{list-style:none;padding:0;margin:20px 0 28px;font-size:16px;flex:1}
+.tier li{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.tier.hot{background:#1d0a13;border:2px solid var(--primary);transform:translateY(-12px)}
+.tier.hot .price{color:var(--primary)}
+.tag{align-self:flex-start;background:var(--secondary);color:#0A0A0A;font-size:12px;font-weight:600;padding:4px 10px;margin-bottom:16px;letter-spacing:.08em;text-transform:uppercase}
+.ghost{border:1px solid #fff;padding:14px;text-align:center;text-decoration:none;font-weight:600}
+.note{margin-top:34px;font-size:15px;opacity:.8;border-left:3px solid var(--primary);padding-left:14px}
+@media(max-width:860px){.tiers{grid-template-columns:1fr}.tier.hot{transform:none}}
+#register{padding-block:clamp(90px,12vw,160px);border-top:1px solid rgba(255,255,255,.15)}
+.reg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:start}
+#register h2{font-size:clamp(52px,7.5vw,112px)}
+form{display:grid;gap:14px}
+label{font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+input{width:100%;background:#151515;border:1px solid rgba(255,255,255,.3);color:#fff;padding:16px;font:18px 'Space Grotesk',sans-serif;margin-top:6px}
+input:focus{outline:2px solid var(--primary);border-color:transparent}
+form .btn{width:100%;margin-top:8px}
+.small{font-size:14px;opacity:.8}
+.cd.mini div{min-width:64px;padding:6px 10px}.cd.mini b{font-size:28px}
+@media(max-width:820px){.reg{grid-template-columns:1fr}}
+#footer{border-top:1px solid rgba(255,255,255,.15);padding-block:56px 40px;font-size:14px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px}
+#footer .logo{font-size:40px}
+#footer a{text-decoration:none}#footer a:hover{color:var(--primary)}
+.socials{display:flex;gap:14px}
+.socials svg{width:22px;height:22px;stroke:var(--secondary);fill:none;stroke-width:1.8}
+.copy{margin-top:40px;font-size:13px;opacity:.6}
+.rv{transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1)}
+.rv.pre{opacity:0;transform:translateY(34px)}
+@keyframes rise{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+.giant{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="#hero">AFTERGLOW</a>
+<nav><a href="#event-details">Night</a><a href="#venue-photos">Venue</a><a href="#pricing">Tickets</a></nav>
+<a class="btn" href="#register">Claim Early-Bird</a>
+</div></header>
+
+<section id="hero"><div class="wrap">
+<h1 class="giant">AFTERGLOW</h1>
+<p class="hero-meta">Sat 14 June · The Foundry, East London · 1,200 tickets</p>
+<p class="label">Early-bird closes in</p>
+<div class="cd" data-cd><div><b data-d>00</b><span>Days</span></div><div><b data-h>00</b><span>Hrs</span></div><div><b data-m>00</b><span>Min</span></div><div><b data-s>00</b><span>Sec</span></div></div>
+<a class="btn" href="#register">Claim Early-Bird — Save 30%</a>
+<p class="risk">Free transfer up to 7 days before.</p>
+</div></section>
+
+<section id="event-details"><div class="wrap">
+<div class="split">
+<div class="rv"><p class="pull">Eight hours. Three rooms. One night you'll talk about all year.</p></div>
+<div class="rv">
+<p>AFTERGLOW 2025 brings 14 DJs and live acts across three rooms of The Foundry — from warm-up disco in the courtyard to peak-time techno in the main hall. Full lineup drops to ticket holders first.</p>
+<div class="facts">
+<div><b>8pm–4am</b><small>Doors to close</small></div>
+<div><b>14 acts</b><small>DJs + live sets</small></div>
+<div><b>3 rooms</b><small>4 bars, staffed cloakroom</small></div>
+<div><b>18+</b><small>Photo ID required</small></div>
+</div>
+<p class="small" style="margin-top:20px">Step-free access to all rooms, accessible toilets, and free companion tickets — email us and we'll sort it.</p>
+</div>
+</div>
+</div></section>
+
+<section id="venue-photos"><div class="wrap">
+<h2 class="rv">The Foundry, room by room</h2>
+<div class="mosaic">
+<figure class="tall rv"><img src="img/launch-event.a.venue-main-hall.jpg" alt="The Foundry main hall packed under pink stage lights"><figcaption>Main Hall · 800</figcaption></figure>
+<div class="stack">
+<figure class="rv"><img src="img/launch-event.a.venue-mezzanine.jpg" alt="Mezzanine VIP bar overlooking the main floor"><figcaption>Mezzanine · 250</figcaption></figure>
+<figure class="rv"><img src="img/launch-event.a.venue-courtyard.jpg" alt="Open-air courtyard chill area at night"><figcaption>Courtyard · 150</figcaption></figure>
+</div>
+</div>
+</div></section>
+
+<section id="proof"><div class="wrap">
+<div class="stats rv">
+<div><b data-count="9">9</b><span>days — 2024 sold out</span></div>
+<div><b>4.9★</b><span>from 1,860 attendees</span></div>
+<div><b data-count="92" data-suf="%">92%</b><span>came back</span></div>
+</div>
+<div class="quotes">
+<blockquote class="q1 rv"><p>“Best production I've seen outside Berlin.”</p><cite>— Jade O., promoter, Night Shift Collective</cite></blockquote>
+<blockquote class="q2 rv"><p>“Booked the second early-bird opened.”</p><cite>— Marcus T., returning guest</cite></blockquote>
+</div>
+<a class="btn" href="#register">Claim Early-Bird — Save 30%</a>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+<h2 class="rv">Pick your ticket</h2>
+<p class="rv" style="opacity:.8;max-width:60ch">Same night, same lineup. The only difference is when you commit.</p>
+<div class="tiers">
+<div class="tier hot rv"><span class="tag">Ends at zero or 400 sold</span><h3>Early Bird</h3><div class="price">£35<s>£50</s></div><ul><li>Full access, all 3 rooms</li><li>Save 30% vs General</li><li>Free transfer up to 7 days before</li></ul><a class="btn" href="#register">Claim Early-Bird — Save 30%</a></div>
+<div class="tier rv"><h3>General</h3><div class="price">£50</div><ul><li>Full access, all 3 rooms</li><li>On sale after early-bird closes</li><li>Free transfer up to 7 days before</li></ul><a class="ghost" href="#register">Join the list</a></div>
+<div class="tier rv"><h3>VIP</h3><div class="price">£95</div><ul><li>Mezzanine bar access</li><li>Fast-track entry</li><li>Dedicated cloakroom</li></ul><a class="ghost" href="#register">Ask about VIP</a></div>
+</div>
+<p class="note rv">Honest note: early-bird is capped at 400 tickets. When they're gone, or the countdown hits zero, the price goes to £50. No extensions.</p>
+</div></section>
+
+<section id="register"><div class="wrap reg">
+<div class="rv">
+<h2>Get on the list before it's gone.</h2>
+<p class="label" style="margin-top:32px">Early-bird closes in</p>
+<div class="cd mini" data-cd><div><b data-d>00</b><span>Days</span></div><div><b data-h>00</b><span>Hrs</span></div><div><b data-m>00</b><span>Min</span></div><div><b data-s>00</b><span>Sec</span></div></div>
+</div>
+<form class="rv" onsubmit="event.preventDefault();this.querySelector('button').textContent='You’re on the list — check your inbox';">
+<label>Name<input type="text" name="name" autocomplete="name" required></label>
+<label>Email<input type="email" name="email" autocomplete="email" required></label>
+<label>Telephone<input type="tel" name="tel" autocomplete="tel" required></label>
+<button class="btn" type="submit">Claim Early-Bird — Save 30%</button>
+<p class="small">No payment today — we hold your price for 48 hrs. Free transfer.</p>
+</form>
+</div></section>
+
+<footer id="footer"><div class="wrap">
+<div class="fgrid">
+<div><div class="logo">AFTERGLOW</div><p>Sat 14 June 2025 · 8pm–4am</p></div>
+<div><p class="label">Venue</p><p>The Foundry<br>East London</p></div>
+<div><p class="label">Contact</p><p><a href="mailto:hello@afterglow.events">hello@afterglow.events</a></p>
+<div class="socials">
+<a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+<a href="#" aria-label="SoundCloud"><svg viewBox="0 0 24 24"><path d="M3 16v-4M7 17V9M11 17V7M15 17h4a3 3 0 0 0 0-6 5 5 0 0 0-4-4z"/></svg></a>
+<a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M14 3v11a4 4 0 1 1-4-4M14 3c1 3 3 4 6 4"/></svg></a>
+</div></div>
+<div><p class="label">Entry</p><p>18+ only. Valid photo ID required on the door.</p></div>
+</div>
+<p class="copy">© 2025 AFTERGLOW. All rights reserved.</p>
+</div></footer>
+
+<script>
+(function(){
+var end=new Date('2025-05-01T23:59:59+01:00').getTime();
+if(end<Date.now()){end=Date.now()+12*864e5+5*36e5}
+function pad(n){return String(n).padStart(2,'0')}
+function tick(){var t=Math.max(0,end-Date.now());var d=Math.floor(t/864e5),h=Math.floor(t/36e5)%24,m=Math.floor(t/6e4)%60,s=Math.floor(t/1e3)%60;
+document.querySelectorAll('[data-cd]').forEach(function(c){c.querySelector('[data-d]').textContent=pad(d);c.querySelector('[data-h]').textContent=pad(h);c.querySelector('[data-m]').textContent=pad(m);c.querySelector('[data-s]').textContent=pad(s)})}
+tick();setInterval(tick,1000);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+var els=[].slice.call(document.querySelectorAll('.rv'));
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target;var i=Array.prototype.indexOf.call(el.parentNode.children,el);setTimeout(function(){el.classList.remove('pre')},i*110);io.unobserve(el)}})},{threshold:.12});
+els.forEach(function(el){if(el.getBoundingClientRect().top>innerHeight){el.classList.add('pre');io.observe(el)}});
+setTimeout(function(){els.forEach(function(el){el.classList.remove('pre')})},2500);
+var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target,n=+el.dataset.count,suf=el.dataset.suf||'',st=null;
+function f(ts){if(!st)st=ts;var p=Math.min(1,(ts-st)/1100);el.textContent=Math.round(n*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f);cio.unobserve(el)})},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(function(el){cio.observe(el)});
+})();
+</script>
+</body>
+</html>

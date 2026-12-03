@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two apartments, a handful of villas, and the sea at the end of the lane — book direct with Casa Brisa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=DM%20Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#0E4F55;--secondary:#E8B07A;--accent:#E2553B;--bg:#FBF5EC;--text:#1F2A2B;--line:rgba(31,42,43,.14)}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:hidden;max-width:100%;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--text);font-size:17px;line-height:1.6}
+h1,h2,h3,blockquote{font-family:Fraunces,serif;margin:0;font-weight:400}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(20px,5vw,64px)}
+section{padding-block:clamp(80px,11vw,150px)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:15px 26px;border-radius:999px;border:0;font-size:16px;cursor:pointer;font-family:inherit;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(226,85,59,.3)}
+.btn svg{width:20px;height:20px}
+.link{font-weight:500;text-underline-offset:5px}
+.ico{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* header */
+header{position:absolute;top:0;left:0;right:0;z-index:10;color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;padding-block:18px;gap:24px}
+.brand{font-family:Fraunces,serif;font-size:24px;font-weight:700;text-decoration:none;letter-spacing:-.01em}
+.links{display:flex;gap:28px;margin-left:auto;margin-right:32px}
+.links a{text-decoration:none;font-size:15px;opacity:.9}
+.links a:hover{opacity:1;text-decoration:underline}
+.nav .btn{padding:11px 20px;font-size:14px}
+@media(max-width:820px){.links{display:none}}
+
+/* hero */
+#hero{position:relative;min-height:100svh;padding:0;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+#hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%}
+#hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(10,30,32,.78) 0%,rgba(10,30,32,.5) 50%,rgba(10,30,32,.15) 100%),linear-gradient(0deg,rgba(10,30,32,.6),transparent 55%),linear-gradient(180deg,rgba(10,30,32,.45),transparent 25%)}
+#hero .wrap{position:relative;z-index:2;width:100%;padding-block:140px clamp(56px,9vh,110px)}
+#hero h1{font-size:clamp(46px,8vw,112px);line-height:.98;letter-spacing:-.035em;font-weight:400;max-width:13em}
+#hero h1 em{font-style:italic;font-weight:300;color:var(--secondary)}
+.hsub{font-size:clamp(17px,1.6vw,21px);margin:26px 0 34px;max-width:38em}
+.hcta{display:flex;flex-wrap:wrap;align-items:center;gap:28px}
+.risk{font-size:13px;letter-spacing:.04em;margin-top:18px;opacity:.9}
+
+/* place */
+#place .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:start}
+.beach{margin-left:calc(-1*clamp(20px,5vw,64px) - max(0px,(100vw - 1240px)/2));aspect-ratio:3/4;overflow:hidden}
+.beach img{width:100%;height:100%;object-fit:cover}
+#place h2{font-size:clamp(34px,4.2vw,56px);line-height:1.05;letter-spacing:-.02em;margin-top:40px}
+#place p.lede{font-size:19px;margin:24px 0 36px;max-width:34em}
+.dist{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.dist li{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line);gap:16px}
+.dist b{font-family:Fraunces,serif;font-size:30px;font-weight:400;color:var(--primary);white-space:nowrap}
+.street{margin-top:48px;width:72%;margin-left:auto;aspect-ratio:4/3;overflow:hidden}
+.street img{width:100%;height:100%;object-fit:cover;filter:sepia(.25) saturate(.9)}
+.cap{font-size:13px;opacity:.7;margin-top:10px;text-align:right}
+.sign{font-family:Fraunces,serif;font-style:italic;font-size:22px;color:var(--primary)}
+
+/* apartments */
+#apartments{padding-top:0}
+.sechead{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:60px;flex-wrap:wrap}
+.sechead h2{font-size:clamp(36px,5vw,68px);letter-spacing:-.025em;line-height:1}
+.sechead p{max-width:28em;margin:0}
+.apt{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 24px 60px -30px rgba(14,79,85,.35);margin-bottom:56px}
+.apt.rev .ph{order:2}
+.apt .ph{aspect-ratio:4/3;min-height:100%}
+.apt .ph img{width:100%;height:100%;object-fit:cover}
+.apt .bd{padding:clamp(28px,4vw,56px);display:flex;flex-direction:column}
+.apt h3{font-size:clamp(34px,3.6vw,48px);letter-spacing:-.02em}
+.meta{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--primary);font-weight:600;margin:8px 0 18px}
+.price{font-family:Fraunces,serif;font-size:22px;margin-bottom:20px}
+.price b{font-size:38px;font-weight:700;color:var(--primary)}
+.amen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;list-style:none;padding:0;margin:0 0 30px;font-size:15px}
+.amen li{display:flex;align-items:center;gap:10px}
+.amen .ico{color:var(--primary);flex:none}
+.apt .btn{margin-top:auto;align-self:flex-start}
+@media(max-width:860px){.apt{grid-template-columns:1fr}.apt.rev .ph{order:0}}
+
+/* villas */
+#villas{background:#F4E6D2}
+#villas .sechead h2 em{font-style:italic;font-weight:300}
+.vgrid{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:auto auto;gap:24px}
+.villa{background:var(--bg);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s}
+.villa:hover{transform:translateY(-4px)}
+.villa.lead{grid-row:span 2}
+.villa .ph{aspect-ratio:4/3;overflow:hidden}
+.villa.lead .ph{aspect-ratio:auto;flex:1;min-height:320px}
+.villa .ph img{width:100%;height:100%;object-fit:cover}
+.villa.alt .ph img{object-position:right center;filter:hue-rotate(-8deg) brightness(1.05)}
+.villa .bd{padding:24px 26px 28px}
+.villa h3{font-size:28px;letter-spacing:-.01em}
+.villa.lead h3{font-size:40px}
+.vrow{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;margin:12px 0 18px}
+.vrow span{display:flex;align-items:center;gap:6px}
+.vrow .ico{width:18px;height:18px;color:var(--primary)}
+.vfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.vfoot .p{font-family:Fraunces,serif;font-size:18px}.vfoot .p b{font-size:26px;color:var(--primary)}
+.villa .btn{padding:11px 18px;font-size:14px}
+.note{margin-top:40px;font-family:Fraunces,serif;font-style:italic;font-size:22px;text-align:center}
+@media(max-width:860px){.vgrid{grid-template-columns:1fr}.villa.lead{grid-row:auto}}
+
+/* included */
+#included{background:var(--primary);color:#FBF5EC}
+.inc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(40px,7vw,110px)}
+#included h2{font-size:clamp(34px,4.4vw,58px);letter-spacing:-.02em;line-height:1.02;margin-bottom:36px}
+#included h2 em{font-style:italic;font-weight:300;color:var(--secondary)}
+.ilist{list-style:none;padding:0;margin:0}
+.ilist li{display:flex;gap:16px;align-items:center;padding:17px 0;border-bottom:1px solid rgba(251,245,236,.2);font-size:18px}
+.ilist .ico{color:var(--secondary);flex:none}
+.good{background:rgba(251,245,236,.08);border:1px solid rgba(251,245,236,.18);border-radius:6px;padding:clamp(28px,4vw,44px)}
+.good h3{font-size:30px;margin-bottom:18px}
+.good dl{margin:0}.good dt{font-weight:600;color:var(--secondary);font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin-top:18px}
+.good dd{margin:4px 0 0;font-size:17px}
+@media(max-width:860px){.inc{grid-template-columns:1fr}}
+
+/* reviews */
+.stat{display:flex;gap:clamp(24px,5vw,64px);flex-wrap:wrap;padding-bottom:30px;border-bottom:1px solid var(--line);margin-bottom:clamp(60px,8vw,110px)}
+.stat div{font-size:14px}.stat b{display:block;font-family:Fraunces,serif;font-size:clamp(34px,4vw,48px);font-weight:400;color:var(--primary);line-height:1.1}
+.big blockquote{font-size:clamp(38px,6.4vw,92px);font-style:italic;font-weight:300;line-height:1.04;letter-spacing:-.025em}
+.big blockquote::before{content:"“";color:var(--accent);font-style:normal}
+.big cite{display:block;font-style:normal;margin-top:30px;font-size:14px;letter-spacing:.05em}
+.big cite b{font-size:18px;letter-spacing:0}
+.small{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:clamp(70px,9vw,120px)}
+.small figure{margin:0;border-top:2px solid var(--secondary);padding-top:22px}
+.small blockquote{font-size:21px;line-height:1.4}
+.small figcaption{font-size:13px;margin-top:16px;opacity:.8}
+.small figcaption b{display:block;font-size:15px;opacity:1}
+@media(max-width:860px){.small{grid-template-columns:1fr}}
+
+/* team */
+#team{padding-top:0}
+.teamgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:center}
+.teamgrid .ph{aspect-ratio:16/9;overflow:hidden;border-radius:4px}
+.teamgrid .ph img{width:100%;height:100%;object-fit:cover}
+#team h2{font-size:clamp(32px,3.6vw,46px);letter-spacing:-.02em;margin-bottom:26px}
+.ppl{list-style:none;padding:0;margin:0}
+.ppl li{padding:16px 0;border-top:1px solid var(--line)}
+.ppl b{font-family:Fraunces,serif;font-size:24px;font-weight:700;color:var(--primary)}
+.ppl span{display:block;font-size:15px}
+@media(max-width:860px){.teamgrid{grid-template-columns:1fr}}
+
+/* book */
+#book{background:var(--secondary)}
+.bk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,90px);align-items:center}
+#book h2{font-size:clamp(40px,5.6vw,78px);letter-spacing:-.03em;line-height:1}
+#book h2 em{font-style:italic;font-weight:300}
+#book .alt{margin-top:22px}
+form{background:var(--bg);padding:clamp(26px,4vw,44px);border-radius:6px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{font-size:13px;font-weight:600;display:flex;flex-direction:column;gap:6px}
+label.full{grid-column:1/-1}
+input,select{font:inherit;font-weight:400;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--text);width:100%}
+form .btn{grid-column:1/-1;justify-content:center}
+.formrisk{grid-column:1/-1;font-size:13px;text-align:center;margin:0}
+@media(max-width:860px){.bk{grid-template-columns:1fr}}
+@media(max-width:520px){form{grid-template-columns:1fr}#place .grid{grid-template-columns:1fr}.beach{margin-left:0}.amen{grid-template-columns:1fr}}
+@media(max-width:860px){#place .grid{grid-template-columns:1fr}.beach{margin-left:0;aspect-ratio:4/3}}
+
+footer{background:var(--text);color:#FBF5EC;padding-block:40px;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer .brand{font-size:20px}
+
+/* motion */
+.js .rv{opacity:0;transform:translateY(32px);transition:opacity .7s ease-out,transform .7s ease-out}
+.js .rv.in{opacity:1;transform:none}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+#hero h1,.hsub{animation:rise .9s ease-out both}.hsub{animation-delay:.15s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="wa" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4.1A8 8 0 1 1 20 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 9.5c.3 2.3 2.2 4.3 4.6 4.7l1-1.1 1.6.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+</svg>
+
+<header>
+<div class="wrap nav">
+<a class="brand" href="#hero">Casa Brisa</a>
+<nav class="links" aria-label="Primary"><a href="#apartments">Apartments</a><a href="#villas">Villas</a><a href="#reviews">Reviews</a><a href="#team">Team</a></nav>
+<a class="btn wa" href="#book">Check dates</a>
+</div>
+</header>
+
+<main>
+<section id="hero">
+<img class="bg" src="img/guesthouse.a.hero.jpg" alt="Casa Brisa terrace at golden hour with the sea between palm trees">
+<div class="wrap">
+<h1>Your own corner of the Caribbean, <em>booked direct.</em></h1>
+<p class="hsub">2 apartments + 6 hand-picked villas · 4.9★ from 180+ stays.</p>
+<div class="hcta">
+<a class="btn wa" data-msg="Hi Casa Brisa! I'd like to check dates." href="#book"><svg><use href="#wa"/></svg>Check dates on WhatsApp</a>
+<a class="link" href="#apartments">See the places →</a>
+</div>
+<p class="risk">Reply within 2 hours · No booking fees.</p>
+</div>
+</section>
+
+<section id="place">
+<div class="wrap grid">
+<div class="beach rv"><img src="img/guesthouse.a.place-beach.jpg" alt="The quiet beach three minutes from Casa Brisa"></div>
+<div class="rv">
+<h2>The sea is at the end of our lane.</h2>
+<p class="lede">I opened Casa Brisa because I wanted guests to wake up the way I do — to the sound of the water, coffee on the balcony, and the whole day ahead with nowhere you have to be. Everything you need is close; nothing you don't is nearby.</p>
+<p class="sign">— Elena, your host</p>
+<ul class="dist">
+<li><span>Walk to the beach</span><b>3 min</b></li>
+<li><span>Town & market</span><b>10 min</b></li>
+<li><span>From the airport</span><b>25 min</b></li>
+<li><span>Reef snorkelling</span><b>200 m</b></li>
+</ul>
+<div class="street"><img src="img/guesthouse.a.hero.jpg" alt="Painted houses on the village street near Casa Brisa"></div>
+<p class="cap">Our street, on a Sunday morning.</p>
+</div>
+</div>
+</section>
+
+<section id="apartments">
+<div class="wrap">
+<div class="sechead rv"><h2>The two apartments</h2><p>Both upstairs from my own front door. Book either, or both if you're travelling with friends.</p></div>
+
+<article class="apt rv">
+<div class="ph"><img src="img/guesthouse.a.apt-mar.jpg" alt="Apartment Mar bedroom with king bed and sea-view balcony"></div>
+<div class="bd">
+<h3>Apartment Mar</h3>
+<p class="meta">1 bedroom · sleeps 2 · 3-night minimum</p>
+<p class="price">from <b>$120</b> / night</p>
+<ul class="amen">
+<li><svg class="ico" viewBox="0 0 24 24"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 15h18M6 10V7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v3"/></svg>King bed</li>
+<li><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M4 9h16M8 6h.01M12 6h.01"/></svg>Kitchenette</li>
+<li><svg class="ico" viewBox="0 0 24 24"><path d="M2 16c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 20c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M12 4v6M8 7h8"/></svg>Sea-view balcony</li>
+<li><svg class="ico" viewBox="0 0 24 24"><path d="M12 2v20M4.9 6l14.2 12M19.1 6 4.9 18"/></svg>Air conditioning</li>
+<li><svg class="ico" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></svg>Fast Wi-Fi</li>
+</ul>
+<a class="btn wa" data-msg="Hi Casa Brisa! I'm asking about Apartment Mar for these dates:" href="#book"><svg><use href="#wa"/></svg>Ask about Mar's dates</a>
+</div>
+</article>
+
+<article class="apt rev rv">
+<div class="ph"><img src="img/guesthouse.a.apt-palma.jpg" alt="Apartment Palma living space opening onto a garden patio"></div>
+<div class="bd">
+<h3>Apartment Palma</h3>
+<p class="meta">2 bedrooms · sleeps 4 · 2 bathrooms</p>
+<p class="price">from <b>$180</b> / night</p>
+<ul class="amen">
+<li><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M4 9h16M8 6h.01M12 6h.01"/></svg>Full kitchen</li>
+<li><svg class="ico" viewBox="0 0 24 24"><path d="M12 22V10M12 10c0-4 3-7 7-7 0 4-3 7-7 7ZM12 14c0-3-2.5-5.5-6-5.5 0 3 2.5 5.5 6 5.5ZM5 22h14"/></svg>Garden patio</li>
+<li><svg class="ico" viewBox="0 0 24 24"><path d="M3 12h18v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5v-3ZM6 12V5a2 2 0 0 1 4 0"/></svg>2 bathrooms</li>
+<li><svg class="ico" viewBox="0 0 24 24"><path d="M12 2v20M4.9 6l14.2 12M19.1 6 4.9 18"/></svg>Air conditioning</li>
+<li><svg class="ico" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></svg>Wi-Fi</li>
+<li><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="13" r="5"/><path d="M8 5h.01"/></svg>Washer</li>
+</ul>
+<a class="btn wa" data-msg="Hi Casa Brisa! I'm asking about Apartment Palma for these dates:" href="#book"><svg><use href="#wa"/></svg>Ask about Palma's dates</a>
+</div>
+</article>
+</div>
+</section>
+
+<section id="villas">
+<div class="wrap">
+<div class="sechead rv"><h2>Need more space? <em>Villas we manage.</em></h2><p>Six villas along the coast, for families and groups of up to eight. Three favourites below — ask about the rest.</p></div>
+<div class="vgrid">
+<article class="villa lead rv">
+<div class="ph"><img src="img/guesthouse.a.villa-pool.jpg" alt="Villa Coral private pool surrounded by palms"></div>
+<div class="bd"><h3>Villa Coral</h3>
+<div class="vrow"><span><svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6"/></svg>Sleeps 8</span><span><svg class="ico" viewBox="0 0 24 24"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 15h18"/></svg>3 bedrooms</span><span><svg class="ico" viewBox="0 0 24 24"><path d="M2 16c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/></svg>Private pool: yes</span></div>
+<div class="vfoot"><span class="p">from <b>$350</b>/night</span><a class="btn wa" data-msg="Hi Casa Brisa! I'd like to request Villa Coral for these dates:" href="#book">Request this villa</a></div></div>
+</article>
+<article class="villa rv">
+<div class="bd"><h3>Villa Ceiba</h3>
+<div class="vrow"><span><svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6"/></svg>Sleeps 8</span><span><svg class="ico" viewBox="0 0 24 24"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 15h18"/></svg>4 bedrooms</span><span><svg class="ico" viewBox="0 0 24 24"><path d="M2 16c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/></svg>Pool: no · ocean view</span></div>
+<div class="vfoot"><span class="p">from <b>$480</b>/night</span><a class="btn wa" data-msg="Hi Casa Brisa! I'd like to request Villa Ceiba for these dates:" href="#book">Request this villa</a></div></div>
+</article>
+<article class="villa rv">
+<div class="bd"><h3>Villa Lune</h3>
+<div class="vrow"><span><svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6"/></svg>Sleeps 4</span><span><svg class="ico" viewBox="0 0 24 24"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 15h18"/></svg>2 bedrooms</span><span><svg class="ico" viewBox="0 0 24 24"><path d="M2 16c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/></svg>Pool: no · beachfront</span></div>
+<div class="vfoot"><span class="p">from <b>$290</b>/night</span><a class="btn wa" data-msg="Hi Casa Brisa! I'd like to request Villa Lune for these dates:" href="#book">Request this villa</a></div></div>
+</article>
+</div>
+<p class="note rv">Same host, same standards. We check in every guest personally.</p>
+</div>
+</section>
+
+<section id="included">
+<div class="wrap inc">
+<div class="rv">
+<h2>Included in <em>every stay</em></h2>
+<ul class="ilist">
+<li><svg class="ico" viewBox="0 0 24 24"><path d="M3 13h18l-2-6H5l-2 6Zm0 0v4h2m14-4v4h-2M7 17a2 2 0 1 0 0 .01M17 17a2 2 0 1 0 0 .01"/></svg>Airport pickup on request</li>
+<li><svg class="ico" viewBox="0 0 24 24"><path d="M4 10h16l-2 10H6L4 10ZM8 10l4-6 4 6"/></svg>Welcome basket of local fruit & coffee</li>
+<li><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v18M4 9a8 8 0 0 1 16 0H4ZM8 21h8"/></svg>Beach towels & chairs</li>
+<li><svg class="ico" viewBox="0 0 24 24"><path d="m4 20 8-8M14 4l6 6-6 6-6-6 6-6Z"/></svg>Daily-cleaning option</li>
+<li><svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Local tips from the team</li>
+</ul>
+</div>
+<div class="good rv">
+<h3>Good to know</h3>
+<dl>
+<dt>Payment</dt><dd>Cash or card — whatever's easier.</dd>
+<dt>Deposit</dt><dd>50% to hold your dates, the rest on arrival.</dd>
+<dt>Cancellation</dt><dd>Free cancellation up to 30 days before you arrive.</dd>
+<dt>Fees</dt><dd>No hidden cleaning fee. The price we quote is the price.</dd>
+</dl>
+</div>
+</div>
+</section>
+
+<section id="reviews">
+<div class="wrap">
+<div class="stat rv">
+<div><b>4.9★</b>average rating</div>
+<div><b>180+</b>stays hosted</div>
+<div><b>62%</b>returning guests</div>
+</div>
+<figure class="big rv">
+<blockquote>We've stayed in 20 Caribbean rentals. This is the only one we rebooked before leaving.</blockquote>
+<cite><b>Hannah & Tom</b> · London · Apartment Palma, March 2024</cite>
+</figure>
+<div class="small">
+<figure class="rv"><blockquote>I came for a week of quiet and left planning the next one. The balcony sunsets alone are worth it.</blockquote><figcaption><b>Luca R.</b>Milan · Apartment Mar</figcaption></figure>
+<figure class="rv"><blockquote>Eight of us, three generations, zero stress. Marcus had us at the pool within an hour of landing.</blockquote><figcaption><b>The Delgado family</b>Toronto · Villa Coral, 8 guests</figcaption></figure>
+<figure class="rv"><blockquote>Booking direct felt like writing to a friend. Elena answered every question before I'd finished worrying.</blockquote><figcaption><b>Sophie M.</b>Paris</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section id="team">
+<div class="wrap teamgrid">
+<div class="ph rv"><img src="img/guesthouse.a.team.jpg" alt="Elena, Marcus and Rosa of Casa Brisa on the terrace"></div>
+<div class="rv">
+<h2>Three people, one phone number.</h2>
+<ul class="ppl">
+<li><b>Elena</b><span>Host & owner. Answers every message herself.</span></li>
+<li><b>Marcus</b><span>Maintenance and airport pickups. Fixes things before you notice.</span></li>
+<li><b>Rosa</b><span>Housekeeping — and knows the best fish shack on the island.</span></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="book">
+<div class="wrap bk">
+<div class="rv">
+<h2>Tell us your dates. <em>We'll tell you what's free.</em></h2>
+<p style="margin-top:22px;font-size:18px">Reply within 2 hours · No booking fees · Free cancellation up to 30 days.</p>
+<p class="alt">Prefer email? <a class="link" href="mailto:hello@casabrisa.com?subject=Dates%20at%20Casa%20Brisa">hello@casabrisa.com</a></p>
+</div>
+<form id="f" class="rv">
+<label class="full">Where would you like to stay?
+<select id="where"><option>Apartment Mar</option><option>Apartment Palma</option><option>Villa Coral</option><option>Villa Ceiba</option><option>Villa Lune</option><option>Not sure yet</option></select></label>
+<label>Arrive<input type="date" id="in"></label>
+<label>Leave<input type="date" id="out"></label>
+<label>Guests<select id="g"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+<label>Email<input type="email" id="em" placeholder="you@example.com"></label>
+<button class="btn" type="submit"><svg><use href="#wa"/></svg>Check dates on WhatsApp</button>
+<p class="formrisk"><a class="link" href="#" id="mail">Or send by email instead</a></p>
+</form>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap"><span class="brand">Casa Brisa</span><span>© 2024 Casa Brisa · Booked direct, hosted personally.</span></div></footer>
+
+<script>
+(function(){
+var WA="https://wa.me/10000000000?text=";
+function msg(){var w=document.getElementById('where').value,i=document.getElementById('in').value,o=document.getElementById('out').value,g=document.getElementById('g').value;
+return "Hi Casa Brisa! I'm asking about "+w+(i?" from "+i:"")+(o?" to "+o:"")+" for "+g+" guests.";}
+document.querySelectorAll('a.wa[data-msg]').forEach(function(a){a.addEventListener('click',function(){
+var m=a.getAttribute('data-msg'),s=document.getElementById('where');
+[].forEach.call(s.options,function(op){if(m.indexOf(op.text)>-1)s.value=op.text;});});});
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();window.open(WA+encodeURIComponent(msg()),'_blank');});
+document.getElementById('mail').addEventListener('click',function(e){e.preventDefault();location.href="mailto:hello@casabrisa.com?subject="+encodeURIComponent("Dates — "+document.getElementById('where').value)+"&body="+encodeURIComponent(msg());});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+document.documentElement.classList.add('js');
+var els=document.querySelectorAll('.rv');
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:.12});
+els.forEach(function(el,i){el.style.transitionDelay=(i%3)*0.12+'s';io.observe(el);});
+setTimeout(function(){els.forEach(function(el){el.classList.add('in');});},2500);
+})();
+</script>
+</body>
+</html>
