@@ -4,135 +4,181 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Page comparison</title>
+<title>Which page is better?</title>
 <style>
   :root {
     --bg:#f3f2ee; --panel:#ffffff; --ink:#15171a; --muted:#666c74; --line:#dedcd5; --soft:#ebe9e3;
-    --accent:#2b59c3; --chip:#eef1f6; --chip-ink:#2a3550;
+    --accent:#2b59c3; --accent-ink:#ffffff; --chip:#eef1f6; --chip-ink:#2a3550; --good:#1e7f4f;
+    --deleted:#c0392b; --published:#1e7f4f; --unpublished:#a8690a;
   }
   @media (prefers-color-scheme: dark) {
     :root { --bg:#121315; --panel:#1b1d20; --ink:#eceef0; --muted:#9aa0a8; --line:#2b2e33; --soft:#202327;
-      --accent:#8fb0ff; --chip:#232830; --chip-ink:#c9d4ea; }
+      --accent:#8fb0ff; --accent-ink:#0f1420; --chip:#232830; --chip-ink:#c9d4ea; --good:#5fd39a;
+      --deleted:#ff8a7a; --published:#5fd39a; --unpublished:#f0b455; }
   }
   * { box-sizing: border-box; }
   html, body { height: 100%; margin: 0; }
   body { background: var(--bg); color: var(--ink); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; display: flex; flex-direction: column; }
-  button { font: inherit; color: var(--ink); cursor: pointer; }
-  button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button, input { font: inherit; color: var(--ink); }
+  button { cursor: pointer; }
+  button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  [hidden] { display: none !important; }
 
-  .top { background: var(--panel); border-bottom: 1px solid var(--line); padding: 12px 20px 0; }
-  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
-  .title { font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
+  .top { background: var(--panel); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 10px 20px; }
+  .title { font-weight: 700; font-size: 15px; }
+  .step { color: var(--muted); font-weight: 600; }
   .spacer { flex: 1; }
   .seg { display: inline-flex; background: var(--soft); border-radius: 8px; padding: 3px; gap: 2px; }
   .seg button { border: 0; background: transparent; border-radius: 6px; padding: 5px 12px; color: var(--muted); font-weight: 600; }
   .seg button[aria-pressed="true"] { background: var(--panel); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
-  .ctl { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
-  .tabs { display: flex; gap: 4px; margin-top: 12px; overflow-x: auto; scrollbar-width: thin; }
-  .tabs button { border: 0; background: transparent; padding: 9px 14px; color: var(--muted); font-weight: 600; white-space: nowrap; border-bottom: 2px solid transparent; }
-  .tabs button:hover { color: var(--ink); }
-  .tabs button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+  .progress { height: 3px; background: var(--soft); }
+  .progress i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .25s ease; }
 
-  .outcome { margin-left: 8px; font-size: 12px; font-weight: 700; }
+  .brief { padding: 12px 20px; border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
+  .k { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: flex; gap: 10px; align-items: center; }
+  .outcome { font-weight: 700; letter-spacing: 0; text-transform: none; font-size: 12px; }
   .outcome::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: currentColor; margin-right: 5px; vertical-align: 1px; }
-  .outcome.deleted { color: #c0392b; }
-  .outcome.published { color: #1e7f4f; }
-  .outcome.left-unpublished { color: #a8690a; }
-  @media (prefers-color-scheme: dark) {
-    .outcome.deleted { color: #ff8a7a; } .outcome.published { color: #5fd39a; } .outcome.left-unpublished { color: #f0b455; }
-  }
-  .brief { padding: 14px 20px; border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
-  .brief .k { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .outcome.deleted { color: var(--deleted); } .outcome.published { color: var(--published); } .outcome.left-unpublished { color: var(--unpublished); }
   blockquote { margin: 0; padding: 2px 0 2px 14px; border-left: 3px solid var(--accent); font-size: 16px; line-height: 1.5; max-width: 110ch; white-space: pre-line; max-height: 4.6em; overflow: hidden; }
   blockquote.open { max-height: none; }
   .more { justify-self: start; border: 0; background: none; padding: 0; color: var(--accent); font-size: 13px; }
-  .note { color: var(--muted); font-size: 13px; max-width: 110ch; }
 
-  main { flex: 1; min-height: 0; display: grid; gap: 12px; padding: 12px; }
+  main { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 12px; }
   .pane { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; }
-  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 9px 14px; border-bottom: 1px solid var(--line); }
-  .head .name { font-weight: 700; font-size: 15px; }
+  .pane.picked { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px 14px; border-bottom: 1px solid var(--line); }
+  .name { font-weight: 800; font-size: 18px; }
   .chip { background: var(--chip); color: var(--chip-ink); border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 600; white-space: nowrap; }
   .head a { margin-left: auto; color: var(--muted); font-size: 13px; text-decoration: none; white-space: nowrap; }
   .head a:hover { color: var(--ink); text-decoration: underline; }
   .stage { flex: 1; min-height: 0; position: relative; overflow: hidden; background: var(--soft); }
   iframe { position: absolute; top: 0; left: 0; border: 0; background: #fff; transform-origin: 0 0; }
-  .foot { padding: 0 20px 10px; color: var(--muted); font-size: 12px; }
+
+  .ask { background: var(--panel); border-top: 1px solid var(--line); padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; }
+  .ask .q { font-weight: 700; font-size: 16px; margin-right: 6px; }
+  .choice { border: 1.5px solid var(--line); background: var(--panel); border-radius: 10px; padding: 10px 22px; font-weight: 700; font-size: 15px; min-width: 132px; }
+  .choice:hover { border-color: var(--accent); }
+  .choice[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .choice kbd { font: inherit; font-weight: 600; opacity: .55; margin-left: 8px; font-size: 12px; }
+  .nav { border: 0; background: none; color: var(--muted); padding: 8px 6px; font-weight: 600; }
+  .nav:hover { color: var(--ink); }
+  .nav:disabled { opacity: .35; cursor: default; }
+
+  .end { flex: 1; overflow: auto; padding: 32px 20px 48px; }
+  .card { max-width: 720px; margin: 0 auto; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 28px; display: grid; gap: 18px; }
+  .card h1 { margin: 0; font-size: 26px; letter-spacing: -0.01em; }
+  .card p { margin: 0; color: var(--muted); }
+  .field { display: grid; gap: 6px; }
+  .field label { font-weight: 700; }
+  .field input { padding: 11px 12px; border: 1.5px solid var(--line); border-radius: 9px; background: var(--bg); font-size: 16px; }
+  .tally { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tally div { flex: 1; min-width: 120px; background: var(--soft); border-radius: 10px; padding: 12px 14px; }
+  .tally b { display: block; font-size: 26px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .primary { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 10px; padding: 11px 20px; font-weight: 700; }
+  .ghost { background: none; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 18px; font-weight: 600; }
+  .small { font-size: 12px; color: var(--muted); }
+  .foot { padding: 0 20px 8px; color: var(--muted); font-size: 12px; background: var(--panel); }
   @media (max-width: 760px) {
     body { height: auto; min-height: 100%; }
-    main { grid-template-columns: 1fr !important; grid-auto-rows: 82vh; }
-    .ctl.sync { display: none; }
+    main { grid-template-columns: 1fr; grid-auto-rows: 78vh; }
+    .ask { position: sticky; bottom: 0; }
+    .sync { display: none; }
   }
 </style>
 </head>
 <body>
 <div class="top">
   <div class="bar">
-    <span class="title">Page comparison</span>
+    <span class="title">Which page is better?</span>
+    <span class="step" id="step"></span>
     <div class="spacer"></div>
-    <div class="ctl"><span>Show</span><div class="seg" id="show" role="group" aria-label="Versions shown"></div></div>
-    <div class="ctl"><span>Screen</span><div class="seg" role="group" aria-label="Screen size">
-      <button data-w="1440" aria-pressed="true">Desktop</button><button data-w="390" aria-pressed="false">Phone</button></div></div>
-    <div class="ctl sync"><div class="seg"><button id="sync" aria-pressed="true" title="Scroll all versions together">Scroll together</button></div></div>
+    <div class="seg" role="group" aria-label="Screen size">
+      <button data-w="1440" aria-pressed="true">Desktop</button><button data-w="390" aria-pressed="false">Phone</button></div>
+    <div class="seg sync"><button id="sync" aria-pressed="true" title="Scroll both pages together">Scroll together</button></div>
   </div>
-  <div class="tabs" id="tabs" role="group" aria-label="Page"></div>
+  <div class="progress"><i id="bar"></i></div>
 </div>
-<div class="brief">
-  <span class="k">Prompt</span>
-  <blockquote id="prompt"></blockquote>
-  <button class="more" id="more" hidden>Show full prompt</button>
-  <div class="note" id="note" hidden></div>
+
+<div id="compare" style="display:contents">
+  <div class="brief">
+    <span class="k">Prompt <span class="outcome" id="outcome" hidden></span></span>
+    <blockquote id="prompt"></blockquote>
+    <button class="more" id="more" hidden>Show full prompt</button>
+  </div>
+  <main id="panes"></main>
+  <div class="ask">
+    <button class="nav" id="back">← Back</button>
+    <span class="q">Which page is better?</span>
+    <button class="choice" data-v="A">A <kbd>1</kbd></button>
+    <button class="choice" data-v="Same">About the same <kbd>2</kbd></button>
+    <button class="choice" data-v="B">B <kbd>3</kbd></button>
+    <button class="nav" id="skip">Skip →</button>
+  </div>
+  <div class="foot" id="foot"></div>
 </div>
-<main id="panes"></main>
-<div class="foot" id="foot"></div>
+
+<div class="end" id="end" hidden>
+  <div class="card">
+    <h1>That's all of them. Thank you.</h1>
+    <div class="field">
+      <label for="who">Your name</label>
+      <input id="who" autocomplete="name" placeholder="So we know whose answers these are">
+    </div>
+    <div class="tally" id="tally"></div>
+    <p id="reveal"></p>
+    <table><thead><tr><th>Page</th><th>What happened to it</th><th>Your pick</th></tr></thead><tbody id="rows"></tbody></table>
+    <div class="actions">
+      <button class="primary" id="csv">Download my answers (CSV)</button>
+      <button class="ghost" id="copy">Copy as text</button>
+      <button class="ghost" id="review">Change an answer</button>
+      <button class="ghost" id="reset">Start over</button>
+    </div>
+    <p class="small">Your answers are kept only in this browser. Nothing is sent anywhere, so download the file or copy the text and send it on.</p>
+  </div>
+</div>
+
 <script>
 (async function () {
   const cfg = await (await fetch("pairs.json")).json();
-  const pairs = cfg.pairs, sides = cfg.sides;
+  const pairs = cfg.pairs, sides = cfg.sides, KEY = "page-compare-votes-v2";
   const $ = (id) => document.getElementById(id);
-  const tabs = $("tabs"), main = $("panes"), promptEl = $("prompt"), more = $("more"), note = $("note");
+  const main = $("panes"), promptEl = $("prompt"), more = $("more");
   $("foot").textContent = cfg.footnote || "";
+  let store = { name: "", votes: {} };
+  try { store = Object.assign(store, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
   let width = 1440, sync = true, current = 0, driver = null;
-  const shown = new Set(sides.map((s) => s.key)), frames = {};
+  const frames = {};
 
   for (const s of sides) {
     const sec = document.createElement("section"); sec.className = "pane";
     sec.innerHTML = '<div class="head"><span class="name"></span><span class="chip" data-k="time" hidden></span><span class="chip" data-k="cost" hidden></span><a target="_blank" rel="noopener">Open full page ↗</a></div><div class="stage"><iframe></iframe></div>';
+    sec.querySelector(".name").textContent = s.label;
     main.appendChild(sec); frames[s.key] = sec;
-    const f = sec.querySelector("iframe"); f.title = s.label;
-    // Only the version the pointer is over drives the others. Pages scroll smoothly on
-    // their own, so letting every frame answer every scroll event made them fight.
+    const f = sec.querySelector("iframe"); f.title = "Page " + s.label;
     sec.addEventListener("pointerenter", () => { driver = s.key; });
     sec.addEventListener("touchstart", () => { driver = s.key; }, { passive: true });
     f.addEventListener("load", () => {
       try {
         const w = f.contentWindow;
-        w.addEventListener("pointerdown", () => { driver = s.key; }, { passive: true });
-        w.addEventListener("wheel", () => { driver = s.key; }, { passive: true });
-        w.addEventListener("touchstart", () => { driver = s.key; }, { passive: true });
-        w.addEventListener("keydown", () => { driver = s.key; });
+        for (const ev of ["pointerdown", "wheel", "touchstart", "keydown"]) w.addEventListener(ev, () => { driver = s.key; }, { passive: true });
+        w.addEventListener("keydown", (e) => onKey(e));
         w.addEventListener("scroll", () => {
           if (!sync || driver !== s.key) return;
           const y = w.scrollY;
           for (const o of sides) {
-            if (o.key === s.key || !shown.has(o.key)) continue;
+            if (o.key === s.key) continue;
             const ow = frames[o.key].querySelector("iframe").contentWindow;
             if (Math.abs(ow.scrollY - y) > 1) ow.scrollTo({ top: y, behavior: "instant" });
           }
         }, { passive: true });
       } catch (e) {}
     });
-    const t = document.createElement("button"); t.textContent = s.short || s.key.toUpperCase(); t.title = s.label; t.setAttribute("aria-pressed", "true");
-    t.addEventListener("click", () => {
-      if (shown.has(s.key)) { if (shown.size > 1) shown.delete(s.key); } else shown.add(s.key);
-      t.setAttribute("aria-pressed", String(shown.has(s.key))); layout();
-    });
-    $("show").appendChild(t);
-  }
-  function layout() {
-    for (const s of sides) frames[s.key].style.display = shown.has(s.key) ? "" : "none";
-    main.style.gridTemplateColumns = "repeat(" + shown.size + ", minmax(0, 1fr))";
-    fit();
   }
   function fit() {
     for (const s of sides) {
@@ -143,42 +189,99 @@
       f.style.transform = "scale(" + scale + ")"; f.style.left = Math.max(0, (sw - width * scale) / 2) + "px";
     }
   }
+  function mark() {
+    const v = store.votes[pairs[current].id] && store.votes[pairs[current].id].choice;
+    document.querySelectorAll(".choice").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === v)));
+    for (const s of sides) frames[s.key].classList.toggle("picked", v === s.label);
+    const done = pairs.filter((p) => store.votes[p.id]).length;
+    $("bar").style.width = (100 * done / pairs.length) + "%";
+  }
   function show(i) {
     current = i; const p = pairs[i];
+    $("end").hidden = true; $("compare").style.display = "contents";
+    $("step").textContent = (i + 1) + " of " + pairs.length + " · " + p.name;
     for (const s of sides) {
-      const el = frames[s.key], src = p[s.key] || "pages/" + p.id + "." + s.key + ".html";
+      const el = frames[s.key], src = "pages/" + p.id + "." + s.key + ".html";
       el.querySelector("iframe").src = src; el.querySelector("a").href = src;
-      el.querySelector(".name").textContent = (p.labels && p.labels[s.key]) || s.label;
-      const chip = el.querySelector('.chip[data-k="time"]'), t = p.time && p.time[s.key];
-      chip.hidden = !t; chip.textContent = !t ? "" : /^\d/.test(t) ? "Generated in " + t : t;
-      const cc = el.querySelector('.chip[data-k="cost"]'), c = p.cost && p.cost[s.key];
-      cc.hidden = !c; cc.textContent = c ? "Cost " + c : "";
+      const t = p.time && p.time[s.key], c = p.cost && p.cost[s.key];
+      const tc = el.querySelector('[data-k="time"]'), cc = el.querySelector('[data-k="cost"]');
+      tc.hidden = !t; tc.textContent = t ? "Generated in " + t : ""; cc.hidden = !c; cc.textContent = c ? "Cost " + c : "";
     }
+    const o = $("outcome"); o.hidden = !p.outcome; o.textContent = p.outcome || ""; o.className = "outcome " + (p.outcome || "").replace(/\s+/g, "-");
     promptEl.textContent = p.prompt; promptEl.classList.remove("open");
     more.hidden = promptEl.scrollHeight <= promptEl.clientHeight + 2; more.textContent = "Show full prompt";
-    note.hidden = !p.note; note.textContent = p.note || "";
-    [...tabs.children].forEach((b, n) => b.setAttribute("aria-pressed", String(n === i)));
+    $("back").disabled = i === 0;
     try { history.replaceState(null, "", "#" + p.id); } catch (e) {}
-    fit();
+    mark(); fit();
   }
-  more.addEventListener("click", () => { const o = promptEl.classList.toggle("open"); more.textContent = o ? "Show less" : "Show full prompt"; fit(); });
-  pairs.forEach((p, i) => {
-    const b = document.createElement("button"); b.textContent = p.name;
-    if (p.outcome) { const o = document.createElement("span"); o.className = "outcome " + p.outcome.replace(/\s+/g, "-"); o.textContent = p.outcome; b.appendChild(o); }
-    b.addEventListener("click", () => show(i)); tabs.appendChild(b);
+  function next() { if (current + 1 < pairs.length) show(current + 1); else finish(); }
+  function vote(v) {
+    store.votes[pairs[current].id] = { choice: v, at: new Date().toISOString() }; save(); mark();
+    setTimeout(next, 350);
+  }
+  function finish() {
+    $("compare").style.display = "none"; $("end").hidden = false;
+    $("step").textContent = "Done"; $("bar").style.width = "100%"; $("who").value = store.name || "";
+    const n = { A: 0, B: 0, Same: 0, None: 0 };
+    $("rows").innerHTML = "";
+    for (const p of pairs) {
+      const v = store.votes[p.id] ? store.votes[p.id].choice : "None"; n[v]++;
+      const tr = document.createElement("tr");
+      for (const t of [p.name, p.outcome || "", v === "None" ? "Skipped" : v === "Same" ? "About the same" : v]) { const td = document.createElement("td"); td.textContent = t; tr.appendChild(td); }
+      $("rows").appendChild(tr);
+    }
+    $("tally").innerHTML = "";
+    for (const [k, label] of [["A", "A"], ["B", "B"], ["Same", "About the same"], ["None", "Skipped"]]) {
+      if (k === "None" && !n.None) continue;
+      const d = document.createElement("div"); const b = document.createElement("b"); b.textContent = n[k]; d.appendChild(b); d.appendChild(document.createTextNode(label)); $("tally").appendChild(d);
+    }
+    $("reveal").textContent = cfg.reveal ? "A was: " + cfg.reveal.a + ". B was: " + cfg.reveal.b + "." : "";
+    try { history.replaceState(null, "", "#done"); } catch (e) {}
+  }
+  const esc = (s) => '"' + String(s == null ? "" : s).replace(/"/g, '""') + '"';
+  function csv() {
+    const head = ["name", "page_id", "page", "outcome", "choice", "answered_at", "a_seconds", "b_seconds", "a_cost_usd", "b_cost_usd", "prompt"];
+    const num = (x) => (String(x || "").match(/[\d.]+/) || [""])[0];
+    const lines = [head.join(",")];
+    for (const p of pairs) {
+      const v = store.votes[p.id] || {};
+      lines.push([store.name, p.id, p.name, p.outcome, v.choice || "", v.at || "", num(p.time && p.time.a), num(p.time && p.time.b), num(p.cost && p.cost.a), num(p.cost && p.cost.b), p.prompt].map(esc).join(","));
+    }
+    return lines.join("\r\n");
+  }
+  function onKey(e) {
+    if (!$("end").hidden || (e.target && e.target.closest && e.target.closest("input,textarea"))) return;
+    if (e.key === "1") vote("A"); else if (e.key === "2") vote("Same"); else if (e.key === "3") vote("B");
+    else if (e.key === "ArrowRight") next(); else if (e.key === "ArrowLeft" && current > 0) show(current - 1);
+  }
+  document.querySelectorAll(".choice").forEach((b) => b.addEventListener("click", () => vote(b.dataset.v)));
+  $("back").addEventListener("click", () => current > 0 && show(current - 1));
+  $("skip").addEventListener("click", next);
+  $("who").addEventListener("input", (e) => { store.name = e.target.value.trim(); save(); });
+  $("csv").addEventListener("click", () => {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv()], { type: "text/csv" }));
+    a.download = "page-comparison-" + (store.name || "answers").toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".csv"; document.body.appendChild(a); a.click(); a.remove();
   });
+  $("copy").addEventListener("click", async (e) => {
+    const text = (store.name || "Someone") + ": " + pairs.map((p) => p.name + " = " + ((store.votes[p.id] || {}).choice || "skipped")).join("; ");
+    try { await navigator.clipboard.writeText(text); e.currentTarget.textContent = "Copied"; } catch (err) { prompt("Copy this:", text); }
+  });
+  $("review").addEventListener("click", () => show(0));
+  $("reset").addEventListener("click", () => { if (confirm("Clear your answers and start again?")) { store = { name: "", votes: {} }; save(); show(0); } });
+  more.addEventListener("click", () => { const o = promptEl.classList.toggle("open"); more.textContent = o ? "Show less" : "Show full prompt"; fit(); });
   document.querySelectorAll("button[data-w]").forEach((b) => b.addEventListener("click", () => {
     width = Number(b.dataset.w);
     document.querySelectorAll("button[data-w]").forEach((o) => o.setAttribute("aria-pressed", String(o === b))); fit();
   }));
   $("sync").addEventListener("click", (e) => { sync = !sync; e.currentTarget.setAttribute("aria-pressed", String(sync)); });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight") show((current + 1) % pairs.length);
-    if (e.key === "ArrowLeft") show((current - 1 + pairs.length) % pairs.length);
-  });
+  document.addEventListener("keydown", onKey);
   window.addEventListener("resize", fit);
-  const start = pairs.findIndex((p) => "#" + p.id === location.hash);
-  layout(); show(start < 0 ? 0 : start);
+  if (location.hash === "#done") finish();
+  else {
+    const start = pairs.findIndex((p) => "#" + p.id === location.hash);
+    const firstOpen = pairs.findIndex((p) => !store.votes[p.id]);
+    show(start >= 0 ? start : firstOpen >= 0 ? firstOpen : 0);
+  }
 })();
 </script>
 </body>
