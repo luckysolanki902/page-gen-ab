@@ -3,301 +3,268 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Burst pipe in Leeds? A Hartley's plumber is on the way, any hour, for a price you know before we set off</title>
+<title>Burst pipe at 3am? A Leeds plumber at your door in 60 minutes — at a price fixed before we pick up a spanner.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo%20Black:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=Source%20Sans%203:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--primary:#0b2a4a;--secondary:#d9e4ec;--accent:#ffb000;--bg:#f6f3ec;--text:#14181c;
---h:'Archivo Black',Georgia,serif;--b:'Source Sans 3',Georgia,sans-serif}
+:root{--primary:#0e2a47;--secondary:#c9d6e3;--accent:#ffb000;--bg:#f6f2ea;--text:#14181f;--h:'Archivo Black',Georgia,serif;--b:'Source Sans 3',Georgia,sans-serif}
 *,*::before,*::after{box-sizing:border-box}
 html,body{overflow-x:hidden;max-width:100%;margin:0}
-body{background:var(--bg);color:var(--text);font-family:var(--b);font-size:18px;line-height:1.6}
-img{display:block;max-width:100%}
-a{color:inherit}
-.wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(20px,5vw,64px)}
+body{background:var(--bg);color:var(--text);font-family:var(--b);font-size:18px;line-height:1.6;padding-bottom:64px}
+@media(min-width:900px){body{padding-bottom:0}}
 h1,h2,h3{font-family:var(--h);font-weight:400;margin:0;line-height:1.02;letter-spacing:-.02em}
-.btn{display:inline-flex;align-items:center;gap:12px;background:var(--accent);color:var(--text);font-family:var(--h);text-decoration:none;border-radius:6px;padding:18px 28px;font-size:clamp(18px,2vw,22px);transition:transform .2s,box-shadow .2s;box-shadow:0 6px 0 #c98a00}
-.btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 #c98a00}
-.btn svg{width:24px;height:24px}
+p{margin:0}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(20px,5vw,64px)}
+section{position:relative}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--accent);color:var(--text);font-family:var(--h);text-decoration:none;border-radius:6px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.btn svg{width:22px;height:22px;flex:none}
 /* header */
-header{position:sticky;top:0;z-index:50;background:var(--primary);color:#fff}
-.nav{display:flex;align-items:center;justify-content:space-between;padding-block:16px;gap:24px}
-.brand{font-family:var(--h);font-size:19px;text-decoration:none;white-space:nowrap}
+header{position:absolute;top:0;left:0;right:0;z-index:20;color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:18px;gap:24px}
+.brand{font-family:var(--h);font-size:1.05rem;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
 .brand span{color:var(--accent)}
-.links{display:flex;gap:28px;font-weight:500;font-size:16px}
-.links a{text-decoration:none;opacity:.88}.links a:hover{opacity:1;text-decoration:underline}
-.nav .btn{padding:10px 18px;font-size:15px;box-shadow:none;white-space:nowrap}
-@media(max-width:900px){.links{display:none}}
-@media(max-width:520px){.brand{font-size:15px}.nav .btn{display:none}}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;font-weight:500;font-size:.95rem;opacity:.9}
+nav a:hover{opacity:1;text-decoration:underline}
+.hcta{padding:10px 18px;font-size:.9rem}
+@media(max-width:860px){nav{display:none}.hcta{padding:9px 14px;font-size:.8rem}}
 /* hero */
-#hero{position:relative;min-height:calc(100vh - 66px);display:flex;align-items:flex-end;color:#fff;overflow:hidden}
-#hero .bg{position:absolute;inset:0}
-#hero .bg img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
-#hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(11,42,74,.92) 0%,rgba(11,42,74,.78) 50%,rgba(11,42,74,.45) 100%),linear-gradient(0deg,rgba(8,20,36,.7),transparent 60%)}
-#hero .wrap{position:relative;z-index:2;width:100%;padding-block:clamp(60px,10vh,120px)}
-#hero h1{font-size:clamp(46px,8.4vw,124px);max-width:11ch;margin-bottom:24px}
-#hero .sub{font-size:clamp(19px,2vw,24px);max-width:36em;margin:0 0 36px;color:#eef3f7}
-#hero .btn{font-size:clamp(22px,3vw,34px);padding:24px 36px}
-#hero .note{margin-top:20px;font-size:16px;color:#d9e4ec}
-.hero-in{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
-.hero-in:nth-child(2){animation-delay:.12s}.hero-in:nth-child(3){animation-delay:.24s}.hero-in:nth-child(4){animation-delay:.32s}
-@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
-/* price board */
-#price-board{padding:clamp(80px,11vw,140px) 0}
-.pb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(32px,6vw,80px);align-items:start}
-.pb h2{font-size:clamp(34px,4.6vw,60px);margin-bottom:20px}
-.pb p{max-width:34em}
-.board{background:var(--primary);color:#fff;border-radius:10px;padding:clamp(24px,4vw,44px);box-shadow:0 24px 50px -24px rgba(11,42,74,.55)}
-.board-top{display:flex;justify-content:space-between;font-family:var(--h);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--secondary);border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:6px}
-.row{display:flex;align-items:baseline;gap:14px;padding:18px 0;border-bottom:1px dashed rgba(217,228,236,.3)}
-.row .n{flex:1;font-size:clamp(17px,1.7vw,20px);font-weight:600}
-.row .n small{display:block;font-weight:400;font-size:14px;color:var(--secondary)}
-.row .p{font-family:var(--h);font-size:clamp(24px,3vw,36px);white-space:nowrap}
-.row .p em{font-style:normal;font-family:var(--b);font-size:14px;margin-right:6px;color:var(--secondary)}
-.row.lead .p{color:var(--accent)}
-.agree{margin-top:24px;display:flex;gap:12px;align-items:flex-start;font-size:18px;font-weight:600}
-.agree svg{flex:none;width:24px;height:24px;color:var(--accent)}
-.pb .btn{margin-top:28px}
-.repair{margin-top:36px;border-radius:8px;overflow:hidden;aspect-ratio:1/1;max-width:340px}
-.repair img{width:100%;height:100%;object-fit:cover}
-.cap{font-size:13px;color:#4a5560;margin-top:10px}
-@media(max-width:860px){.pb{grid-template-columns:minmax(0,1fr)}.repair{display:none}}
+#hero{min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+#hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+#hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(8,18,32,.88) 0%,rgba(8,18,32,.7) 45%,rgba(8,18,32,.25) 100%),linear-gradient(0deg,rgba(8,18,32,.75),transparent 55%)}
+#hero .wrap{position:relative;z-index:2;width:100%;padding-top:120px;padding-bottom:clamp(48px,9vh,96px)}
+#hero h1{font-size:clamp(3rem,9vw,7.6rem);line-height:.95;letter-spacing:-.035em}
+#hero h1 em{font-style:normal;color:var(--accent)}
+#hero .sub{font-size:clamp(1.15rem,2vw,1.5rem);margin:22px 0 34px;max-width:40ch;color:#eef2f7}
+.bigcall{padding:22px 30px;font-size:clamp(1.05rem,2.2vw,1.55rem)}
+.note{margin-top:16px;font-size:1rem;color:#dfe6ee;display:flex;gap:8px;align-items:center}
+.note svg{width:18px;height:18px;color:var(--accent)}
 /* proof */
-#proof{background:var(--secondary);padding:clamp(80px,10vw,130px) 0}
-.stats{display:flex;flex-wrap:wrap;gap:16px 48px;align-items:baseline;border-bottom:2px solid var(--primary);padding-bottom:32px;margin-bottom:56px}
-.stat b{font-family:var(--h);font-weight:400;font-size:clamp(34px,4.4vw,56px);color:var(--primary);display:block;line-height:1}
-.stat span{font-size:15px;font-weight:500}
-.quotes{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}
-.q{background:#fff;border-radius:8px;padding:32px;box-shadow:0 10px 30px -18px rgba(11,42,74,.4);transition:transform .25s}
-.q:hover{transform:translateY(-4px)}
-.q.big{grid-row:span 2;background:var(--primary);color:#fff;display:flex;flex-direction:column;justify-content:space-between}
-.q blockquote{margin:0 0 20px;font-size:20px}
-.q.big blockquote{font-family:var(--h);font-size:clamp(26px,3vw,40px);line-height:1.15}
-.q cite{font-style:normal;font-size:14px;font-weight:600;display:flex;align-items:center;gap:10px}
-.av{width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--text);display:grid;place-items:center;font-family:var(--h);font-size:14px}
-.stars{color:var(--accent);letter-spacing:2px;margin-bottom:14px}
-.q:not(.big) .stars{color:#b37b00}
-.badges{display:flex;flex-wrap:wrap;gap:16px;margin-top:48px}
-.badge{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid rgba(11,42,74,.18);border-radius:6px;padding:10px 16px;font-weight:600;font-size:15px;color:var(--primary)}
-.badge svg{width:22px;height:22px}
-@media(max-width:760px){.quotes{grid-template-columns:minmax(0,1fr)}.q.big{grid-row:auto}}
+#proof-strip{background:var(--primary);color:#fff;padding:34px 0 0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.stat b{display:block;font-family:var(--h);font-weight:400;font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.1;color:#fff}
+.stat span{font-size:.92rem;color:var(--secondary)}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.marquee{margin-top:30px;border-top:1px solid rgba(201,214,227,.2);overflow:hidden;padding:14px 0;white-space:nowrap}
+.track{display:inline-flex;gap:40px;animation:mq 40s linear infinite;font-size:.95rem;color:var(--secondary);letter-spacing:.06em;text-transform:uppercase}
+.track span::before{content:"●";color:rgba(201,214,227,.4);margin-right:40px;font-size:.5em;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* pricing */
+#fixed-prices{padding:clamp(80px,11vw,140px) 0}
+.pgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,90px);align-items:start}
+.pgrid h2{font-size:clamp(2.2rem,4.6vw,3.8rem)}
+.pgrid .lede{margin:20px 0 28px;max-width:38ch}
+.pgrid figure{margin:0;aspect-ratio:4/3;border-radius:6px;overflow:hidden}
+.pgrid figure img{width:100%;height:100%;object-fit:cover}
+.pgrid figcaption{font-size:.85rem;color:#4a5260;margin-top:10px}
+.menu{list-style:none;margin:0;padding:0;border-top:3px solid var(--primary)}
+.menu li{display:flex;align-items:baseline;gap:12px;padding:20px 0;border-bottom:1px solid var(--secondary)}
+.menu .it{font-weight:600;font-size:clamp(1.05rem,1.8vw,1.25rem)}
+.menu .it small{display:block;font-weight:400;font-size:.88rem;color:#4a5260}
+.menu .dots{flex:1;border-bottom:2px dotted #8a96a4;transform:translateY(-6px);min-width:20px}
+.menu .pr{font-family:var(--h);font-size:clamp(1.4rem,2.6vw,2rem);color:var(--primary)}
+.pnote{margin:24px 0 32px;padding:18px 20px;background:#fff;border-left:4px solid var(--primary);font-size:1.02rem}
+.midcall{padding:18px 26px;font-size:clamp(.95rem,1.8vw,1.15rem)}
+@media(max-width:860px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+/* how */
+#how-it-works{background:var(--secondary);padding:clamp(80px,11vw,140px) 0}
+#how-it-works h2{font-size:clamp(2rem,4vw,3.2rem);max-width:16ch}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:56px;counter-reset:s}
+.step .n{font-family:var(--h);font-size:clamp(6rem,14vw,11rem);line-height:.8;color:transparent;-webkit-text-stroke:2px var(--primary);display:block;margin-bottom:18px}
+.step h3{font-size:1.35rem;margin-bottom:10px;color:var(--primary)}
+.tip{margin-top:64px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;background:var(--primary);color:#fff;padding:24px 28px;border-radius:6px;max-width:820px}
+.tip svg{width:40px;height:40px;color:var(--accent)}
+.tip b{font-family:var(--h);font-weight:400;display:block;font-size:1.15rem}
+.tip p{color:var(--secondary)}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
 /* family */
-#family{padding:clamp(90px,12vw,160px) 0}
-.fam{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:center}
-.fam figure{margin:0;position:relative}
-.fam figure img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
-.fam figure figcaption{font-size:13px;color:#4a5560;margin-top:10px}
-.fam h2{font-size:clamp(56px,9vw,128px);color:var(--primary);margin-left:clamp(0px,-6vw,0px)}
-.fam .yr{display:block;font-size:.34em;color:var(--text);letter-spacing:0;margin-top:8px}
-.fam p{max-width:32em}
-.facts{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
-.facts li{display:flex;gap:10px;align-items:center;font-weight:600}
-.facts svg{width:20px;height:20px;color:var(--primary);flex:none}
-@media(min-width:861px){.fam h2{margin-left:-14%;position:relative;z-index:2}}
-@media(max-width:860px){.fam{grid-template-columns:minmax(0,1fr)}}
-/* wait */
-#while-you-wait{background:var(--primary);color:#fff;padding:clamp(90px,11vw,150px) 0}
-#while-you-wait h2{font-size:clamp(36px,5vw,68px);margin-bottom:12px}
-#while-you-wait .lede{color:var(--secondary);margin:0 0 56px;max-width:34em}
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
-.steps li{display:grid;grid-template-columns:clamp(70px,10vw,140px) minmax(0,1fr);gap:24px;align-items:baseline;padding:28px 0;border-top:1px solid rgba(217,228,236,.25)}
-.steps .num{font-family:var(--h);font-size:clamp(56px,8vw,110px);line-height:.9;color:var(--secondary)}
-.steps h3{font-size:clamp(24px,3vw,38px);margin-bottom:6px}
-.steps p{margin:0;color:var(--secondary)}
-/* coverage */
-#coverage{padding:clamp(90px,11vw,150px) 0}
-#coverage h2{font-size:clamp(32px,4vw,52px);margin-bottom:36px;color:var(--primary)}
-.pcs{font-family:var(--h);font-size:clamp(22px,3.2vw,40px);line-height:1.3;color:var(--primary);letter-spacing:-.01em}
-.pcs span{color:rgba(11,42,74,.35)}
-.areas{margin-top:28px;font-size:clamp(18px,2vw,22px);font-weight:500}
-.straight{margin-top:40px;padding-left:20px;border-left:4px solid var(--primary);font-size:19px;max-width:36em}
+#family{padding:clamp(80px,11vw,150px) 0}
+.fam{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,7vw,110px);align-items:center}
+.fam figure{margin:0;aspect-ratio:4/5;overflow:hidden;border-radius:4px;box-shadow:24px 24px 0 var(--secondary)}
+.fam figure img{width:100%;height:100%;object-fit:cover}
+.fam h2{font-size:clamp(2.6rem,6vw,5rem);color:var(--primary)}
+.fam .story{font-size:clamp(1.15rem,1.8vw,1.35rem);margin:24px 0;max-width:42ch}
+.guar{display:flex;gap:16px;align-items:center;border-top:1px solid var(--secondary);padding-top:22px;max-width:480px}
+.guar svg{width:28px;height:28px;color:var(--primary);flex:none}
+@media(max-width:860px){.fam{grid-template-columns:minmax(0,1fr)}.fam figure{max-width:440px}}
+/* reviews */
+#reviews{background:var(--primary);color:#fff;padding:clamp(80px,11vw,150px) 0}
+.stars{color:var(--accent);letter-spacing:4px;font-size:1.2rem}
+blockquote{margin:0}
+.big q{display:block;font-family:var(--h);font-size:clamp(1.9rem,4.6vw,3.9rem);line-height:1.1;letter-spacing:-.02em;quotes:none;margin:20px 0 22px}
+.big cite,.small cite{font-style:normal;font-size:.95rem;color:var(--secondary)}
+.smalls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:72px;border-top:1px solid rgba(201,214,227,.25);padding-top:40px}
+.small q{display:block;quotes:none;font-size:1.3rem;margin:10px 0 12px;font-weight:500}
+@media(max-width:700px){.smalls{grid-template-columns:minmax(0,1fr)}}
 /* final */
-#final-call{background:var(--accent);color:var(--text);padding:clamp(90px,12vw,160px) 0;text-align:center}
-#final-call h2{font-size:clamp(24px,3vw,36px);margin-bottom:24px}
-.bignum{font-family:var(--h);font-size:clamp(42px,10.5vw,150px);line-height:1;text-decoration:none;display:inline-block;letter-spacing:-.03em;color:var(--primary)}
-.bignum:hover{text-decoration:underline}
-.risk{margin:32px auto 0;max-width:36em;font-size:19px;font-weight:600}
-#final-call .btn{background:var(--primary);color:#fff;box-shadow:none;margin-top:32px}
-footer{background:var(--text);color:#cfd6dc;font-size:14px;padding:32px 0 96px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-@media(min-width:761px){footer{padding-bottom:32px}}
-/* sticky mobile bar */
-.mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--accent);color:var(--text);font-family:var(--h);text-decoration:none;display:flex;justify-content:center;align-items:center;gap:10px;padding:12px 16px;min-height:52px;font-size:17px;box-shadow:0 -4px 16px rgba(0,0,0,.2)}
-.mbar svg{width:20px;height:20px}
-@media(min-width:761px){.mbar{display:none}}
-.rv-init{opacity:0;transform:translateY(32px)}
-.rv-on{opacity:1;transform:none;transition:opacity .65s ease-out,transform .65s cubic-bezier(.2,.7,.2,1)}
-@media(prefers-reduced-motion:reduce){.hero-in{animation:none}.rv-init{opacity:1;transform:none}*{transition:none!important}}
+#final-call{background:var(--accent);padding:clamp(80px,11vw,140px) 0;text-align:center}
+#final-call h2{font-size:clamp(2.4rem,7vw,5.5rem)}
+.num{display:block;font-family:var(--h);font-size:clamp(2.4rem,9vw,7.5rem);color:var(--primary);text-decoration:none;letter-spacing:-.03em;margin:22px 0 8px;line-height:1}
+.num:hover{text-decoration:underline}
+.endcall{background:var(--primary);color:#fff;padding:20px 30px;font-size:clamp(1rem,2vw,1.3rem);margin-top:18px}
+.reass{margin-top:22px;font-weight:600}
+footer{background:var(--text);color:var(--secondary);padding:48px 0;font-size:.9rem}
+footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:28px}
+footer b{color:#fff;font-family:var(--h);font-weight:400;display:block;margin-bottom:6px}
+footer .copy{grid-column:1/-1;border-top:1px solid #2b323d;padding-top:18px;font-size:.8rem}
+@media(max-width:700px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+/* sticky */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--accent);color:var(--text);display:flex;align-items:center;justify-content:center;gap:10px;height:56px;font-family:var(--h);text-decoration:none;font-size:1rem;box-shadow:0 -4px 16px rgba(0,0,0,.2)}
+.sticky svg{width:20px;height:20px}
+@media(min-width:900px){.sticky{display:none}}
+.rv{transition:opacity .65s ease-out,transform .65s ease-out}
+.rv.pre{opacity:0;transform:translateY(32px)}
+@media(prefers-reduced-motion:reduce){.track{animation:none}.rv{transition:none}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="ph" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
-<symbol id="ck" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></symbol>
-<symbol id="sh" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m9 12 2 2 4-4"/></symbol>
-</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol><symbol id="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol></svg>
 
 <header>
-  <div class="wrap nav">
-    <a class="brand" href="#hero">Hartley &amp; Sons Plumbing</a>
-    <nav class="links" aria-label="Main">
-      <a href="#price-board">Prices</a>
-      <a href="#proof">Reviews</a>
-      <a href="#family">The family</a>
-      <a href="#while-you-wait">Before we arrive</a>
-      <a href="#coverage">Areas</a>
-    </nav>
-    <a class="btn" href="tel:01134960198"><svg><use href="#ph"/></svg>0113 496 0198</a>
+  <div class="wrap">
+    <a class="brand" href="#hero">Hartley &amp; Sons Plumbing<span>.</span></a>
+    <nav aria-label="Primary"><ul>
+      <li><a href="#fixed-prices">Prices</a></li>
+      <li><a href="#how-it-works">How it works</a></li>
+      <li><a href="#family">About us</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+    </ul></nav>
+    <a class="btn hcta" href="tel:01134960198"><svg><use href="#ph"/></svg>0113 496 0198</a>
   </div>
 </header>
 
 <main>
 <section id="hero">
-  <div class="bg"><img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221600%22%20height%3D%22900%22%20viewBox%3D%220%200%201600%20900%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23c9ccd1%22%2F%3E%3C%2Fsvg%3E" alt="A Hartley &amp; Sons Plumbing van parked at night outside a Leeds terraced house, porch light on"></div>
+  <img class="bgimg" src="img/plumber.a.hero.jpg" alt="A Hartley &amp; Sons Plumbing van parked at night outside a Leeds terrace with the porch light on">
   <div class="wrap">
-    <h1 class="hero-in">Burst pipe? We're on our way.</h1>
-    <p class="sub hero-in">Leeds emergency plumbers, 24 hours a day. Fixed £95 call-out, family-run since 1998.</p>
-    <div class="hero-in"><a class="btn" href="tel:01134960198"><svg><use href="#ph"/></svg>Call now: 0113 496 0198</a></div>
-    <p class="note hero-in">Average arrival 47 minutes · No call-out surcharge at night</p>
+    <h1 class="hin">Leak now?<br><em>We're on our way.</em></h1>
+    <p class="sub hin">Fixed prices, 24 hours, family-run in Leeds since 1998.</p>
+    <a class="btn bigcall hin" href="tel:01134960198"><svg><use href="#ph"/></svg>Call 0113 496 0198 — answered 24/7</a>
+    <p class="note hin"><svg><use href="#ck"/></svg>No call-out surprise: price agreed on the phone.</p>
   </div>
 </section>
 
-<section id="price-board">
-  <div class="wrap pb">
+<section id="proof-strip" aria-label="Why Leeds trusts us">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><b>4.9★</b><span>from 1,180 Google reviews</span></div>
+      <div class="stat"><b><span class="cnt" data-to="47">47</span> min</b><span>average arrival across LS postcodes</span></div>
+      <div class="stat"><b><span class="cnt" data-to="26">26</span> years</b><span>trading in Leeds</span></div>
+      <div class="stat"><b>214587</b><span>Gas Safe registration</span></div>
+    </div>
+  </div>
+  <div class="marquee" aria-label="Areas covered: LS1 to LS29, Headingley, Roundhay, Horsforth, Morley, Pudsey">
+    <div class="track" aria-hidden="true">
+      <span>LS1–LS29</span><span>Headingley</span><span>Roundhay</span><span>Horsforth</span><span>Morley</span><span>Pudsey</span><span>Bramley</span><span>Chapel Allerton</span><span>City Centre</span>
+      <span>LS1–LS29</span><span>Headingley</span><span>Roundhay</span><span>Horsforth</span><span>Morley</span><span>Pudsey</span><span>Bramley</span><span>Chapel Allerton</span><span>City Centre</span>
+    </div>
+  </div>
+</section>
+
+<section id="fixed-prices">
+  <div class="wrap pgrid">
     <div class="rv">
-      <h2>The price, before anything else.</h2>
-      <p>Same tariff we've painted on the side of the van. Day or night, weekday or Christmas, you pay what's on the board.</p>
-      <a class="btn" href="tel:01134960198"><svg><use href="#ph"/></svg>Call for a fixed price</a>
-      <div class="repair"><img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221000%22%20height%3D%221000%22%20viewBox%3D%220%200%201000%201000%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23c9ccd1%22%2F%3E%3C%2Fsvg%3E" alt="Neatly finished copper pipe repair with clean soldered joints"></div>
-      <p class="cap">A Tuesday-night repair in Kirkstall. Tidy, labelled, done.</p>
+      <h2>Here's the price. Before we start.</h2>
+      <p class="lede">No hourly meter running in your hallway. Tell us what's wrong, we tell you what it costs — and that's what you pay.</p>
+      <figure><img src="img/plumber.a.repair-detail.jpg" alt="A neatly finished copper pipe repair under a sink, joints clean and area tidied"><figcaption>A typical isolate &amp; repair — clean joints, dust sheets down, mess gone.</figcaption></figure>
     </div>
-    <div class="board rv">
-      <div class="board-top"><span>Hartley &amp; Sons Plumbing</span><span>Tariff</span></div>
-      <div class="row lead"><div class="n">Emergency call-out + first hour<small>Day or night, same price</small></div><div class="p">£95</div></div>
-      <div class="row"><div class="n">Burst pipe repair</div><div class="p"><em>from</em>£145</div></div>
-      <div class="row"><div class="n">Blocked toilet / drain<small>Fixed price</small></div><div class="p">£110</div></div>
-      <div class="row"><div class="n">Leak trace and fix</div><div class="p"><em>from</em>£160</div></div>
-      <div class="row"><div class="n">Boiler no-heat diagnosis</div><div class="p">£85</div></div>
-      <p class="agree"><svg><use href="#ck"/></svg>Price agreed on the phone. If it changes, you say yes first.</p>
+    <div class="rv">
+      <ul class="menu">
+        <li><span class="it">Burst pipe — isolate &amp; repair<small>Water off, pipe fixed, area dried</small></span><span class="dots"></span><span class="pr">£149</span></li>
+        <li><span class="it">Blocked toilet or drain</span><span class="dots"></span><span class="pr">£95</span></li>
+        <li><span class="it">Leaking tap or valve</span><span class="dots"></span><span class="pr">£79</span></li>
+        <li><span class="it">No hot water / boiler diagnosis</span><span class="dots"></span><span class="pr">£120</span></li>
+        <li><span class="it">Out-of-hours (10pm–7am)<small>Flat add-on, whatever the job</small></span><span class="dots"></span><span class="pr">+£40</span></li>
+      </ul>
+      <p class="pnote">Price includes first hour labour and VAT. If it's more, we tell you before we start — you can say no and pay nothing.</p>
+      <a class="btn midcall" href="tel:01134960198"><svg><use href="#ph"/></svg>Call for your fixed price — 0113 496 0198</a>
     </div>
   </div>
 </section>
 
-<section id="proof">
+<section id="how-it-works">
   <div class="wrap">
-    <div class="stats rv">
-      <div class="stat"><b>4.9★</b><span>from 1,320 Google reviews</span></div>
-      <div class="stat"><b><span class="cu" data-to="26">26</span></b><span>years trading</span></div>
-      <div class="stat"><b><span class="cu" data-to="41000">41,000</span>+</b><span>jobs across LS postcodes</span></div>
+    <h2 class="rv">Three steps from panic to sorted.</h2>
+    <div class="steps">
+      <div class="step rv"><span class="n">1</span><h3>Ring and describe it</h3><p>Tell us what's leaking. We quote on the call — no "we'll see when we get there".</p></div>
+      <div class="step rv"><span class="n">2</span><h3>We text who's coming</h3><p>Your engineer's name, photo and ETA land on your phone, so you know who's knocking.</p></div>
+      <div class="step rv"><span class="n">3</span><h3>Fixed, tidied, paid</h3><p>Job done, floor wiped, pay by card on the doorstep. That's it.</p></div>
     </div>
-    <div class="quotes">
-      <figure class="q big rv" style="margin:0">
-        <div><div class="stars" aria-label="5 stars">★★★★★</div>
-        <blockquote>“Water through the kitchen ceiling at 2am. Dave was here in 40 minutes, £95 as promised.”</blockquote></div>
-        <cite><span class="av">SM</span>Sarah M., Headingley</cite>
-      </figure>
-      <figure class="q rv" style="margin:0">
-        <div class="stars" aria-label="5 stars">★★★★★</div>
-        <blockquote>“Six properties, one number. Never once had a surprise invoice.”</blockquote>
-        <cite><span class="av">IK</span>Imran K., landlord, Harehills</cite>
-      </figure>
-      <figure class="q rv" style="margin:0">
-        <div class="stars" aria-label="5 stars">★★★★★</div>
-        <blockquote>“Same family fixed my mum's boiler in 2003.”</blockquote>
-        <cite><span class="av">JP</span>Joan P., Roundhay</cite>
-      </figure>
-    </div>
-    <div class="badges rv">
-      <div class="badge"><svg><use href="#sh"/></svg>Gas Safe registered</div>
-      <div class="badge"><svg><use href="#sh"/></svg>WaterSafe approved</div>
-      <div class="badge"><svg><use href="#ck"/></svg>Checkatrade · Vetted &amp; monitored</div>
+    <div class="tip rv">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <div><b>While you wait: turn off the stopcock.</b><p>Usually under the kitchen sink. Turn it clockwise until it stops. Then switch off the immersion heater and open a cold tap to drain the pipes.</p></div>
     </div>
   </div>
 </section>
 
 <section id="family">
   <div class="wrap fam">
-    <figure class="rv">
-      <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22900%22%20viewBox%3D%220%200%201200%20900%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23c9ccd1%22%2F%3E%3C%2Fsvg%3E" alt="Mick Hartley and his son Dave in workwear beside the family van">
-      <figcaption>Mick and Dave Hartley, Bramley.</figcaption>
-    </figure>
+    <figure class="rv"><img src="img/plumber.a.family-van.jpg" alt="Dave Hartley and his son Tom standing beside the Hartley &amp; Sons Plumbing van"></figure>
     <div class="rv">
-      <h2>Mick &amp; Dave.<span class="yr">Since 1998, from a garage in Bramley.</span></h2>
-      <p>Mick Hartley started Hartley &amp; Sons Plumbing with one van and a garage full of copper. His son Dave runs nights now, so when you ring at 3am, it's a Hartley who picks up.</p>
-      <ul class="facts">
-        <li><svg><use href="#ck"/></svg>9 local plumbers</li>
-        <li><svg><use href="#ck"/></svg>All DBS-checked</li>
-        <li><svg><use href="#ck"/></svg>All directly employed, no subcontractors</li>
-      </ul>
+      <h2>Dave started it.<br>Tom carries it on.</h2>
+      <p class="story">Started by Dave Hartley in 1998 from a garage in Bramley. Now his son Tom and six engineers — all employed, none subcontracted. Same names on the van as on the invoice.</p>
+      <div class="guar"><svg><use href="#ck"/></svg><p><strong>12-month guarantee on all work.</strong> If our fix fails, we come back and sort it free.</p></div>
     </div>
   </div>
 </section>
 
-<section id="while-you-wait">
+<section id="reviews">
   <div class="wrap">
-    <h2 class="rv">Before we arrive.</h2>
-    <p class="lede rv">Three things that'll save your ceiling while the van's on the ring road.</p>
-    <ol class="steps">
-      <li class="rv"><span class="num">1</span><div><h3>Turn off the stopcock.</h3><p>Usually under the kitchen sink. Turn it clockwise until it stops.</p></div></li>
-      <li class="rv"><span class="num">2</span><div><h3>Switch off electrics near the leak.</h3><p>At the fuse box, if water is near sockets or light fittings.</p></div></li>
-      <li class="rv"><span class="num">3</span><div><h3>Open taps to drain the system.</h3><p>Cold taps first. Less water in the pipes means less through the ceiling.</p></div></li>
-    </ol>
-  </div>
-</section>
-
-<section id="coverage">
-  <div class="wrap">
-    <h2 class="rv">Where we go.</h2>
-    <p class="pcs rv">LS1 <span>·</span> LS2 <span>·</span> LS3 <span>·</span> LS4 <span>·</span> LS5 <span>·</span> LS6 <span>·</span> LS7 <span>·</span> LS8 <span>·</span> LS9 <span>·</span> LS10 <span>·</span> LS11 <span>·</span> LS12 <span>·</span> LS13 <span>·</span> LS14 <span>·</span> LS15 <span>·</span> LS16 <span>·</span> LS17 <span>·</span> LS18 <span>·</span> LS19 <span>·</span> LS20 <span>·</span> LS21 <span>·</span> LS22 <span>·</span> LS23 <span>·</span> LS24 <span>·</span> LS25 <span>·</span> LS26 <span>·</span> LS27 <span>·</span> LS28 <span>·</span> LS29</p>
-    <p class="areas rv">Including Headingley, Chapel Allerton, Horsforth, Morley, Pudsey, Garforth and Wetherby.</p>
-    <p class="straight rv">Not in Leeds? We'll tell you straight and give you a number who can help.</p>
+    <blockquote class="big rv">
+      <div class="stars" aria-label="5 stars">★★★★★</div>
+      <q>“Ceiling was coming through at 2am. Tom was here by 2:40 and it cost exactly what they said: £149.”</q>
+      <cite>— Sarah M., Headingley · Google review of Hartley &amp; Sons Plumbing</cite>
+    </blockquote>
+    <div class="smalls">
+      <blockquote class="small rv"><div class="stars" aria-label="5 stars">★★★★★</div><q>“Fixed price, no upsell, boiler going in 40 minutes.”</q><cite>— Raj P., landlord, Chapel Allerton</cite></blockquote>
+      <blockquote class="small rv"><div class="stars" aria-label="5 stars">★★★★★</div><q>“Third time we've used them in ten years.”</q><cite>— Margaret O., Roundhay</cite></blockquote>
+    </div>
   </div>
 </section>
 
 <section id="final-call">
   <div class="wrap">
-    <h2>Call now, a Hartley answers, not a call centre.</h2>
-    <a class="bignum" href="tel:01134960198">0113 496 0198</a>
-    <p class="risk">Fixed price agreed before we set off. 12-month guarantee on all work.</p>
-    <a class="btn" href="tel:01134960198"><svg><use href="#ph"/></svg>Call now: 0113 496 0198</a>
+    <h2>Still dripping? Ring now.</h2>
+    <a class="num" href="tel:01134960198">0113 496 0198</a>
+    <a class="btn endcall" href="tel:01134960198"><svg><use href="#ph"/></svg>Call 0113 496 0198 — answered 24/7</a>
+    <p class="reass">Price fixed on the phone. 12-month guarantee. No fix, no fee.</p>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>© 2024 Hartley &amp; Sons Plumbing · Bramley, Leeds</span>
-    <span>Gas Safe · WaterSafe · Checkatrade</span>
+    <div><b>Hartley &amp; Sons Plumbing</b>Unit 4, Stanningley Road, Bramley, Leeds LS13<br>24/7 emergency line: <a href="tel:01134960198">0113 496 0198</a></div>
+    <div><b>Accredited</b>Gas Safe reg. 214587<br>Which? Trusted Trader</div>
+    <div><b>Covering</b>LS1–LS29, Headingley, Roundhay, Horsforth, Morley, Pudsey</div>
+    <p class="copy">© 2024 Hartley &amp; Sons Plumbing. Family-run in Leeds since 1998.</p>
   </div>
 </footer>
 
-<a class="mbar" href="tel:01134960198"><svg><use href="#ph"/></svg>Call now: 0113 496 0198</a>
+<a class="sticky" href="tel:01134960198"><svg><use href="#ph"/></svg>Call 0113 496 0198 — 24/7</a>
 
 <script>
 (function(){
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce||!('IntersectionObserver' in window))return;
-  var els=[].slice.call(document.querySelectorAll('.rv'));
-  els.forEach(function(e){e.classList.add('rv-init')});
-  var io=new IntersectionObserver(function(en){
-    en.forEach(function(x){if(x.isIntersecting){
-      var sib=[].slice.call(x.target.parentNode.querySelectorAll(':scope > .rv'));
-      var d=Math.max(0,sib.indexOf(x.target))*110;
-      x.target.style.transitionDelay=d+'ms';
-      x.target.classList.add('rv-on');x.target.classList.remove('rv-init');io.unobserve(x.target);
-    }});
-  },{threshold:.12});
-  els.forEach(function(e){io.observe(e)});
-  setTimeout(function(){els.forEach(function(e){e.classList.add('rv-on');e.classList.remove('rv-init')})},1200);
-  var cu=document.querySelectorAll('.cu'),done=false;
-  var so=new IntersectionObserver(function(en){
-    if(done||!en[0].isIntersecting)return;done=true;
-    cu.forEach(function(c){var to=+c.dataset.to,t0=null;
-      function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1200);c.textContent=Math.round(to*(1-Math.pow(1-p,3))).toLocaleString('en-GB');if(p<1)requestAnimationFrame(f)}
-      requestAnimationFrame(f)});
-  },{threshold:.5});
-  if(cu.length)so.observe(cu[0].closest('.stats'));
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var h=document.querySelectorAll('.hin');
+  h.forEach(function(el,i){el.animate([{opacity:0,transform:'translateY(30px)'},{opacity:1,transform:'none'}],{duration:700,delay:120*i,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'})});
+  if(!('IntersectionObserver' in window))return;
+  var els=document.querySelectorAll('.rv');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}})},{threshold:.12});
+  els.forEach(function(el,i){
+    var r=el.getBoundingClientRect();
+    if(r.top<innerHeight)return;
+    el.style.transitionDelay=((i%3)*110)+'ms';
+    el.classList.add('pre');io.observe(el);
+  });
+  setTimeout(function(){els.forEach(function(el){el.classList.remove('pre')})},2500);
+  var cs=document.querySelectorAll('.cnt');
+  var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;co.unobserve(e.target);var t=+e.target.dataset.to,s=performance.now();(function f(n){var p=Math.min((n-s)/1200,1);e.target.textContent=Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(s)})});
+  cs.forEach(function(c){co.observe(c)});
 })();
 </script>
 </body>

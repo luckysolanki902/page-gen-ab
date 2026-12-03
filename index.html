@@ -68,8 +68,8 @@
   function show(i) {
     current = i;
     const p = pairs[i];
-    fa.src = "pages/" + p.id + ".a.html";
-    fb.src = "pages/" + p.id + ".b.html";
+    fa.src = p.a || "pages/" + p.id + ".a.html";
+    fb.src = p.b || "pages/" + p.id + ".b.html";
     document.getElementById("openA").href = fa.src;
     document.getElementById("openB").href = fb.src;
     prompt.textContent = p.prompt;

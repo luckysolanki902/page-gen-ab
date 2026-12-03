@@ -3,231 +3,269 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A first check-up that goes at your pace — book online in two minutes | Harbour Lane Dental</title>
+<title>A first check-up at your pace — Orchard Street Dental</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=Source%20Sans%203:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--primary:#1B4D89;--secondary:#E8F0F8;--accent:#0B7A5B;--bg:#FBFCFD;--text:#14213D;--muted:#3E4B66;--line:#D5E1EE;--r:10px}
+:root{--primary:#1B4D89;--secondary:#E8F0F8;--accent:#0B7A5B;--bg:#FBFCFD;--text:#14213D;--line:#D5E0EC;--muted:#3E4C68;--r:10px}
 *,*::before,*::after{box-sizing:border-box}
-html,body{overflow-x:hidden;max-width:100%;margin:0}
-body{background:var(--bg);color:var(--text);font-family:"Source Sans 3",sans-serif;font-size:18px;line-height:1.62}
-h1,h2,h3{font-family:Sora,sans-serif;color:var(--text);margin:0}
-h1{font-size:clamp(2.25rem,4.5vw,3.5rem);font-weight:700;line-height:1.14;letter-spacing:-.02em}
+html,body{overflow-x:hidden;max-width:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Source Sans 3",sans-serif;font-size:18px;line-height:1.62}
+h1,h2,h3{font-family:Sora,sans-serif;color:var(--primary);margin:0}
+h1{font-size:clamp(2.1rem,4.4vw,3.4rem);font-weight:700;line-height:1.15;letter-spacing:-.02em}
 h2{font-size:clamp(1.6rem,2.8vw,2.15rem);font-weight:700;line-height:1.2;letter-spacing:-.01em}
-h3{font-size:1.2rem;font-weight:700;line-height:1.3}
+h3{font-size:1.15rem;font-weight:700;line-height:1.3}
 p{margin:0}
 a{color:inherit}
-img{display:block;max-width:100%}
 .wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(20px,5vw,64px)}
 section{padding-block:clamp(56px,8vw,112px)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:1.05rem;border-radius:8px;transition:background .15s}
-.btn:hover{background:#086049}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;background:var(--accent);color:#fff;font-weight:600;font-size:17px;text-decoration:none;border-radius:var(--r);transition:background .15s}
+.btn:hover{background:#086247}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
-.placeholder{background:#FFF6D9;color:#5A4500;padding:0 4px;border-radius:4px;font-weight:600}
+.measure{max-width:64ch}
+.ph{display:inline-block;border:1px dashed var(--primary);border-radius:6px;padding:0 8px;font-size:.92em;color:var(--primary);background:#fff}
 /* header */
-header{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
-.hrow{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:16px}
-.brand{font-family:Sora,sans-serif;font-weight:700;font-size:1.1rem;color:var(--primary);text-decoration:none;white-space:nowrap}
-nav ul{display:flex;gap:28px;list-style:none;margin:0 0 0 auto;padding:0}
-nav a{text-decoration:none;font-size:16px;font-weight:500}
-nav a:hover{color:var(--primary)}
-.hcta{min-height:44px;padding:0 18px;font-size:16px;white-space:nowrap}
-@media(max-width:860px){nav{display:none}}
-@media(max-width:420px){.brand{font-size:.95rem}.hcta{padding:0 12px;font-size:15px}}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:16px}
+.brand{font-family:Sora;font-weight:700;color:var(--primary);text-decoration:none;font-size:1.1rem;white-space:nowrap}
+.links{display:flex;gap:28px;margin-left:auto;margin-right:12px}
+.links a{text-decoration:none;font-weight:500;font-size:16px}
+.links a:hover{color:var(--primary)}
+.bar .btn{min-height:44px;padding:10px 18px;font-size:16px;white-space:nowrap}
+@media(max-width:900px){.links{display:none}}
+@media(max-width:420px){.brand{font-size:.95rem}.bar .btn{padding:10px 12px;font-size:15px}}
 /* hero */
 #hero{padding-block:clamp(40px,6vw,88px)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center}
-.hero-copy .lede{font-size:1.2rem;color:var(--muted);margin:22px 0 30px;max-width:46ch}
-.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line);list-style:none;padding-left:0}
-.facts li{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600}
-.facts svg{width:20px;height:20px;flex:none;stroke:var(--text);fill:none;stroke-width:1.6}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero-copy .lede{font-size:clamp(18px,1.6vw,20px);margin:22px 0 30px;max-width:46ch}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:34px;padding-top:22px;border-top:1px solid var(--line);list-style:none;padding-left:0;font-size:15px;font-weight:600}
+.facts li{display:flex;gap:8px;align-items:center}
+.facts svg{width:18px;height:18px;flex:none;stroke:var(--text)}
 .hero-img{aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;background:var(--secondary)}
-.hero-img img{width:100%;height:100%;object-fit:cover}
-.hero-copy{animation:in .45s ease-out both}
-@keyframes in{from{opacity:0;transform:translateY(12px)}}
-@media(prefers-reduced-motion:reduce){.hero-copy{animation:none}}
-@media(max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.enter{animation:in .45s ease-out both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.enter{animation:none}}
+@media(max-width:820px){.hero-grid{grid-template-columns:minmax(0,1fr)}.hero-img{order:2}}
 /* nervous */
-#nervous{background:var(--secondary)}
-.nerv{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px)}
-.nerv .intro{color:var(--muted);margin-top:16px;max-width:36ch}
-.nerv ul{list-style:none;margin:0;padding:0}
-.nerv li{padding:20px 0;border-bottom:1px solid #C9D8E8;max-width:62ch}
-.nerv li:first-child{padding-top:0}
-.nerv li strong{color:var(--primary)}
-@media(max-width:820px){.nerv{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--secondary);border-radius:12px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(24px,5vw,64px)}
+.panel p{margin-top:16px;color:var(--muted)}
+.plist{list-style:none;margin:0;padding:0}
+.plist li{padding:16px 0 16px 34px;border-bottom:1px solid #C9D7E7;position:relative;font-size:19px}
+.plist li:last-child{border-bottom:0}
+.plist li::before{content:"";position:absolute;left:4px;top:25px;width:12px;height:7px;border-left:2px solid var(--primary);border-bottom:2px solid var(--primary);transform:rotate(-45deg)}
+@media(max-width:820px){.panel{grid-template-columns:minmax(0,1fr)}}
 /* steps */
-.steps-head{max-width:640px;margin-bottom:48px}
-.steps-head p{margin-top:14px;color:var(--muted)}
-ol.steps{list-style:none;margin:0;padding:0;max-width:760px;position:relative}
-ol.steps li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:22px;padding-bottom:36px;position:relative}
-ol.steps li:not(:last-child)::before{content:"";position:absolute;left:27px;top:52px;bottom:6px;width:2px;background:var(--line)}
-.num{width:56px;height:56px;border-radius:50%;border:2px solid var(--primary);color:var(--primary);display:grid;place-items:center;font-family:Sora;font-weight:700;font-size:1.2rem;background:var(--bg)}
-ol.steps li:first-child .num{background:var(--accent);border-color:var(--accent);color:#fff}
-ol.steps h3{margin:12px 0 6px}
-ol.steps p{color:var(--muted);max-width:58ch}
-.time{font-size:15px;font-weight:600;color:var(--primary)}
-/* team */
-#team{border-top:1px solid var(--line)}
-.team{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:center}
-.portrait{aspect-ratio:3/4;border-radius:var(--r);overflow:hidden;background:var(--secondary);max-width:440px}
-.portrait img{width:100%;height:100%;object-fit:cover}
-blockquote{margin:24px 0 28px;font-family:Sora;font-weight:300;font-size:clamp(1.5rem,2.8vw,2.3rem);line-height:1.3;letter-spacing:-.01em;color:var(--primary)}
-.who{font-weight:600;font-size:1.05rem}
-.note{font-size:14px;color:var(--muted);margin-top:14px}
-@media(max-width:820px){.team{grid-template-columns:minmax(0,1fr)}}
-/* costs */
-.costs{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:start}
-.panel{background:var(--secondary);border-radius:var(--r);padding:clamp(28px,4vw,48px)}
-.label{font-size:15px;font-weight:600;color:var(--primary)}
-.price{font-family:Sora;font-weight:700;font-size:clamp(2.4rem,5vw,3.4rem);margin:8px 0 16px;letter-spacing:-.02em}
-.panel ul{margin:0 0 28px;padding-left:20px}
-.panel li{margin-bottom:6px}
-.reviews{border:1px solid var(--line);border-radius:var(--r);padding:clamp(24px,3vw,36px);background:#fff}
-.rating{font-family:Sora;font-weight:700;font-size:1.25rem;margin-bottom:22px}
-.q{padding:18px 0;border-top:1px solid var(--line)}
-.q p{font-style:italic}
-.q span{display:block;font-size:14px;margin-top:8px;color:var(--muted)}
-@media(max-width:860px){.costs{grid-template-columns:minmax(0,1fr)}}
+.steps-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(24px,5vw,72px)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:20px;padding-bottom:36px;position:relative}
+.steps li::before{counter-increment:s;content:counter(s);width:44px;height:44px;border-radius:50%;border:2px solid var(--primary);color:var(--primary);font-family:Sora;font-weight:700;display:grid;place-items:center;background:var(--bg);z-index:1}
+.steps li::after{content:"";position:absolute;left:21px;top:46px;bottom:0;width:2px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps .time{display:block;font-size:15px;font-weight:600;color:var(--muted);margin:4px 0 6px}
+@media(max-width:820px){.steps-grid{grid-template-columns:minmax(0,1fr)}}
+/* dentist */
+#meet-dentist{background:var(--bg);border-top:1px solid var(--line)}
+.dent{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(28px,6vw,88px);align-items:center}
+.portrait{aspect-ratio:3/4;border-radius:var(--r);overflow:hidden;background:var(--secondary)}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+blockquote{margin:0 0 28px;font-family:Sora;font-weight:300;font-size:clamp(1.35rem,2.4vw,1.85rem);line-height:1.4;color:var(--text)}
+.creds{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;font-size:16px}
+.creds dt{font-weight:600;font-size:15px}
+.creds dd{margin:0}
+@media(max-width:820px){.dent{grid-template-columns:minmax(0,1fr)}.portrait{max-width:420px}}
+/* proof */
+.proof-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:36px}
+.rating{border:1px solid var(--line);border-radius:var(--r);padding:28px;background:#fff}
+.rating .big{font-family:Sora;font-size:2.4rem;font-weight:700;color:var(--primary);margin:8px 0}
+.quote{padding:28px;border-left:3px solid var(--primary)}
+.quote p{font-size:19px}
+.quote cite{display:block;margin-top:16px;font-style:normal;font-size:15px;font-weight:600}
+.note{font-size:14px;color:var(--muted);margin-top:24px}
+@media(max-width:900px){.proof-grid{grid-template-columns:minmax(0,1fr)}}
+/* prices */
+#prices{background:var(--bg)}
+.price-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.plist2{border:1px solid var(--line);border-radius:var(--r);background:#fff;padding:8px 28px}
+.row{display:flex;justify-content:space-between;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row small{display:block;font-size:15px;color:var(--muted)}
+.row .amt{font-family:Sora;font-weight:700;color:var(--primary);white-space:nowrap}
+@media(max-width:820px){.price-grid{grid-template-columns:minmax(0,1fr)}}
 /* faq */
-#questions{background:var(--secondary)}
-.faq{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(32px,6vw,96px)}
-details{border-bottom:1px solid #C9D8E8}
-summary{cursor:pointer;list-style:none;padding:22px 40px 22px 0;font-weight:600;font-size:1.1rem;position:relative;min-height:44px}
+#questions{border-top:1px solid var(--line)}
+.faq{max-width:820px;margin-top:32px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;font-family:Sora;font-weight:400;font-size:1.15rem;position:relative;min-height:44px}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";position:absolute;right:6px;top:18px;font-size:1.5rem;color:var(--primary);transition:transform .2s}
 details[open] summary::after{transform:rotate(45deg)}
-details p{padding:0 0 22px;color:var(--muted);max-width:62ch}
-@media(max-width:820px){.faq{grid-template-columns:minmax(0,1fr)}}
+details p{padding:0 0 22px;max-width:64ch;color:var(--muted)}
 /* close */
 #close{background:var(--primary);color:#fff}
 #close h2{color:#fff;font-size:clamp(2rem,4vw,3rem)}
-#close p{margin-top:20px;color:#DCE7F4;max-width:56ch}
-#close .btn{margin-top:32px}
-footer{background:var(--primary);color:#DCE7F4;font-size:14px;border-top:1px solid #2E5F99}
-footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.close-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+#close .btn{background:#fff;color:var(--primary);margin-top:28px}
+#close .btn:hover{background:var(--secondary)}
+#close .small{font-size:15px;margin-top:12px;color:#DCE7F4}
+.info dt{font-weight:600;font-size:15px;color:#DCE7F4;margin-top:18px}
+.info dd{margin:2px 0 0}
+#close .ph{background:transparent;border-color:#fff;color:#fff}
+#close a:focus-visible{outline-color:#fff}
+@media(max-width:820px){.close-grid{grid-template-columns:minmax(0,1fr)}}
+footer{padding-block:28px;font-size:14px;color:var(--muted)}
 </style>
 </head>
 <body>
 <header>
- <div class="wrap hrow">
-  <a class="brand" href="#hero">Harbour Lane Dental</a>
-  <nav aria-label="Main"><ul>
-   <li><a href="#nervous">If you're nervous</a></li>
-   <li><a href="#first-visit">Your first visit</a></li>
-   <li><a href="#costs-proof">Costs</a></li>
-   <li><a href="#questions">Questions</a></li>
-  </ul></nav>
-  <a class="btn hcta" href="#book">Book a check-up</a>
- </div>
+<div class="wrap bar">
+<a class="brand" href="#hero">Orchard Street Dental</a>
+<nav class="links" aria-label="Main">
+<a href="#nervous-plan">If you're nervous</a>
+<a href="#how-it-works">How it works</a>
+<a href="#prices">Prices</a>
+<a href="#questions">Questions</a>
+</nav>
+<a class="btn" href="#book">Book a check-up</a>
+</div>
 </header>
 <main>
 <section id="hero">
- <div class="wrap hero-grid">
-  <div class="hero-copy">
-   <h1>A first check-up that goes at your pace.</h1>
-   <p class="lede">New patients welcome, nervous ones especially. 45 minutes, no judgement about how long it's been.</p>
-   <a class="btn" id="book" href="#book">Book your first check-up</a>
-   <ul class="facts">
-    <li><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>GDC-registered dentists</li>
-    <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Open Mon–Sat, late Thursdays</li>
-    <li><svg viewBox="0 0 24 24"><path d="M4 18h16M6 18V9l6-4 6 4v9"/></svg>Step-free access</li>
-    <li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="placeholder">[Add your address]</span></li>
-   </ul>
-  </div>
-  <div class="hero-img"><img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22900%22%20viewBox%3D%220%200%201200%20900%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23c9ccd1%22%2F%3E%3C%2Fsvg%3E" alt="A dentist chatting with a seated patient before any treatment begins" width="1200" height="900"></div>
- </div>
+<div class="wrap hero-grid">
+<div class="hero-copy enter">
+<h1>A first check-up at your pace, with no judgement about how long it's been.</h1>
+<p class="lede">Book online in two minutes and tell us what makes you nervous — we'll plan around it.</p>
+<a class="btn" href="#book">Book your first check-up</a>
+<ul class="facts">
+<li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>45-minute first appointment</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Evening slots Tue &amp; Thu until 7pm</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg>Sedation available</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg>GDC no. <span class="ph">[GDC registration number]</span></li>
+</ul>
+</div>
+<div class="hero-img enter">
+<img src="img/dentist.b.hero-welcome.jpg" alt="The dentist sitting with a new patient, chatting calmly before the check-up begins" width="800" height="600">
+</div>
+</div>
 </section>
 
-<section id="nervous">
- <div class="wrap nerv">
-  <div>
-   <h2>If you're nervous, here's what changes.</h2>
-   <p class="intro">You don't need to explain why. These are just how we work with everyone who tells us.</p>
-  </div>
-  <ul>
-   <li><strong>You choose a stop signal.</strong> Raise a hand and we stop, straight away, every time.</li>
-   <li><strong>We explain before we touch anything.</strong> You'll know what's next and roughly how it will feel.</li>
-   <li><strong>Headphones and a blanket on request.</strong> Bring your own music or use ours.</li>
-   <li><strong>A longer first slot, so nothing is rushed.</strong> Forty-five minutes, with time to pause.</li>
-   <li><strong>No lecture about the gap.</strong> However long it's been, we start from today.</li>
-  </ul>
- </div>
+<section id="nervous-plan">
+<div class="wrap">
+<div class="panel">
+<div>
+<h2>If you're nervous, here's what we do.</h2>
+<p>You don't need to explain why. Tick a box when you book, or just tell us on the phone — these are standard for anyone who wants them.</p>
+</div>
+<ul class="plist">
+<li>We agree a stop signal before we start, and we stop when you use it.</li>
+<li>We explain each step before it happens — nothing is a surprise.</li>
+<li>Headphones and a blanket are offered, if you'd like them.</li>
+<li>No work on the first visit unless you ask for it.</li>
+<li>You can bring someone with you into the room.</li>
+</ul>
+</div>
+</div>
 </section>
 
-<section id="first-visit">
- <div class="wrap">
-  <div class="steps-head">
-   <h2>What happens on your first visit</h2>
-   <p>Five steps, in this order. You can stop at any of them.</p>
-  </div>
-  <ol class="steps">
-   <li><div class="num">1</div><div><h3>Book online, pick a time</h3><p>Choose a slot that suits you. <span class="time">About 2 minutes.</span></p></div></li>
-   <li><div class="num">2</div><div><h3>We call you the day before</h3><p>A quick, friendly call to ask what worries you, so we can plan around it.</p></div></li>
-   <li><div class="num">3</div><div><h3>Chat first, chair second</h3><p>We sit and talk before anything else. <span class="time">About 10 minutes of talking.</span></p></div></li>
-   <li><div class="num">4</div><div><h3>A gentle exam</h3><p>We look, explain what we see, and take X-rays only if they're needed.</p></div></li>
-   <li><div class="num">5</div><div><h3>You leave with a written plan and costs</h3><p>Take it home, think it over. There's no pressure to decide on the day.</p></div></li>
-  </ol>
- </div>
+<section id="how-it-works">
+<div class="wrap steps-grid">
+<div>
+<h2>How your first visit works</h2>
+<p class="measure" style="margin-top:16px;color:var(--muted)">Four steps, in this order. You'll know what's coming at each one.</p>
+</div>
+<ol class="steps">
+<li><div><h3>Book online and note any worries</h3><span class="time">About 2 minutes</span><p>Pick a time that suits you. There's a box to tell us what you're anxious about — as much or as little as you like.</p></div></li>
+<li><div><h3>We call you the day before</h3><span class="time">5–10 minutes</span><p>A short call to talk it through, answer questions and agree how you'd like things to go.</p></div></li>
+<li><div><h3>First visit: a chat, a check-up and a gentle clean</h3><span class="time">45 minutes</span><p>We start by talking, not by reclining the chair. Then a check-up and a gentle clean, at your pace.</p></div></li>
+<li><div><h3>A written plan with prices</h3><span class="time">To take home</span><p>If anything needs doing, you get it in writing with costs. No pressure to decide that day.</p></div></li>
+</ol>
+</div>
 </section>
 
-<section id="team">
- <div class="wrap team">
-  <div class="portrait"><img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%221200%22%20viewBox%3D%220%200%20900%201200%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23c9ccd1%22%2F%3E%3C%2Fsvg%3E" alt="Portrait of the principal dentist at Harbour Lane Dental" width="900" height="1200"></div>
-  <div>
-   <h2>Who you'll be seeing</h2>
-   <blockquote>“Most people who come to me nervous say the worst part was the waiting room. We'll keep that short.”</blockquote>
-   <p class="who"><span class="placeholder">[Dentist name]</span>, Principal dentist, <span class="placeholder">[GDC no.]</span></p>
-   <p class="note">Placeholder: replace with the clinician's real name and GDC registration number.</p>
-  </div>
- </div>
+<section id="meet-dentist">
+<div class="wrap dent">
+<div class="portrait"><img src="img/dentist.b.dentist-portrait.jpg" alt="Portrait of the dentist at Orchard Street Dental" width="600" height="800"></div>
+<div>
+<h2 style="margin-bottom:24px">Who you'll see</h2>
+<blockquote>“Most people who sit in my chair haven't been for years. I'd rather you came back than felt rushed.”</blockquote>
+<dl class="creds">
+<dt>Name</dt><dd><span class="ph">[Dentist's full name]</span></dd>
+<dt>Role</dt><dd>Dentist, Orchard Street Dental</dd>
+<dt>Qualifications</dt><dd><span class="ph">[Qualifications, e.g. BDS]</span></dd>
+<dt>GDC no.</dt><dd><span class="ph">[GDC registration number]</span></dd>
+</dl>
+</div>
+</div>
 </section>
 
-<section id="costs-proof" style="padding-top:0">
- <div class="wrap">
-  <h2 style="margin-bottom:32px">What it costs, and what patients say</h2>
-  <div class="costs">
-   <div class="panel">
-    <p class="label">New patient check-up</p>
-    <p class="price">£<span class="placeholder">[price]</span></p>
-    <ul>
-     <li>Full exam with time to talk first</li>
-     <li>X-rays if needed</li>
-     <li>A written plan with costs to take home</li>
-    </ul>
-    <a class="btn" href="#book">Book your first check-up</a>
-   </div>
-   <div class="reviews">
-    <p class="rating"><span class="placeholder">[Your Google rating]</span> from <span class="placeholder">[number]</span> reviews</p>
-    <div class="q"><p><span class="placeholder">[Patient review quote]</span></p><span><span class="placeholder">[Name]</span>, patient since <span class="placeholder">[year]</span></span></div>
-    <div class="q"><p><span class="placeholder">[Patient review quote]</span></p><span><span class="placeholder">[Name]</span>, patient since <span class="placeholder">[year]</span></span></div>
-   </div>
-  </div>
- </div>
+<section id="proof" style="background:var(--secondary)">
+<div class="wrap">
+<h2>What patients say</h2>
+<div class="proof-grid">
+<div class="rating">
+<p style="font-size:15px;font-weight:600">Google rating</p>
+<p class="big"><span class="ph">[X.X]</span> / 5</p>
+<p style="font-size:16px">from <span class="ph">[number]</span> reviews</p>
+</div>
+<figure class="quote" style="margin:0">
+<p>“<span class="ph">[Patient quote to be supplied by the practice]</span>”</p>
+<cite><span class="ph">[First name + initial]</span> · first visit in <span class="ph">[N]</span> years</cite>
+</figure>
+<figure class="quote" style="margin:0">
+<p>“<span class="ph">[Patient quote to be supplied by the practice]</span>”</p>
+<cite><span class="ph">[First name + initial]</span> · <span class="ph">[context, e.g. nervous patient]</span></cite>
+</figure>
+</div>
+<p class="note">Placeholders: Orchard Street Dental to replace with its real Google rating, review count and patient quotes (with permission).</p>
+</div>
+</section>
+
+<section id="prices">
+<div class="wrap price-grid">
+<div>
+<h2>Prices, before you book</h2>
+<p class="measure" style="margin:16px 0 28px">You'll always get a written quote before any treatment.</p>
+<a class="btn" href="#book">Book your first check-up</a>
+</div>
+<div class="plist2">
+<div class="row"><div>New patient check-up<small>45 minutes, includes a chat and examination</small></div><span class="amt"><span class="ph">£[—]</span></span></div>
+<div class="row"><div>Hygienist clean<small>Gentle scale and polish</small></div><span class="amt"><span class="ph">£[—]</span></span></div>
+<div class="row"><div>Emergency appointment<small>For pain or a sudden problem</small></div><span class="amt"><span class="ph">£[—]</span></span></div>
+</div>
+</div>
 </section>
 
 <section id="questions">
- <div class="wrap faq">
-  <h2>Questions people ask us</h2>
-  <div>
-   <details><summary>It's been 10 years, will you judge me?</summary><p>No. We see people after long gaps every week. We'll look at where things are now and go from there.</p></details>
-   <details><summary>Can I bring someone?</summary><p>Yes. A friend or family member is welcome to sit in with you for the whole appointment.</p></details>
-   <details><summary>What if I panic in the chair?</summary><p>Raise your hand and we stop. We'll sit you up, give you time, and only carry on if you want to.</p></details>
-   <details><summary>Do you see NHS or private patients?</summary><p><span class="placeholder">[Add your NHS / private details]</span> We'll confirm this clearly when you book.</p></details>
-   <details><summary>Can I cancel?</summary><p>Yes. Cancellation is free up to 24 hours before your appointment.</p></details>
-  </div>
- </div>
+<div class="wrap">
+<h2>Questions people ask us</h2>
+<div class="faq">
+<details><summary>It's been ten years — will you tell me off?</summary><p>No. Lots of our patients haven't been for a long time. We'll look at where things are now and talk about what, if anything, would help.</p></details>
+<details><summary>Can I stop if I need to?</summary><p>Yes, at any point. We agree a stop signal before we start — raise a hand, or whatever suits you — and we stop straight away.</p></details>
+<details><summary>Do you offer sedation?</summary><p>Yes, sedation is available for some treatments. We'll talk through whether it's right for you on the call before your visit.</p></details>
+<details><summary>Is there parking?</summary><p><span class="ph">[Parking details to be confirmed by the practice]</span></p></details>
+<details><summary>Can I change my booking?</summary><p>Yes. It's free to cancel or move your appointment up to 24 hours before — online or by phone.</p></details>
+</div>
+</div>
 </section>
 
 <section id="close">
- <div class="wrap">
-  <h2>Ready when you are.</h2>
-  <a class="btn" href="#book">Book your first check-up</a>
-  <p>Prefer to talk first? Call <span class="placeholder">[phone]</span>. Free cancellation up to 24 hours before.</p>
- </div>
+<div class="wrap close-grid" id="book">
+<div>
+<h2>Ready when you are.</h2>
+<p style="margin-top:16px;max-width:44ch">Book online in two minutes, or call us if you'd rather talk first.</p>
+<a class="btn" href="#book">Book your first check-up</a>
+<p class="small">Free to cancel or move up to 24 hours before.</p>
+</div>
+<dl class="info">
+<dt>Address</dt><dd>Orchard Street Dental, <span class="ph">[street address, town, postcode]</span></dd>
+<dt>Opening hours</dt><dd>Mon–Fri <span class="ph">[hours]</span> · Tue &amp; Thu until 7pm</dd>
+<dt>Phone</dt><dd><a href="tel:"><span class="ph">[phone number]</span></a></dd>
+</dl>
+</div>
 </section>
 </main>
-<footer><div class="wrap"><span>© 2025 Harbour Lane Dental</span><span><span class="placeholder">[Add your address]</span></span></div></footer>
+<footer><div class="wrap">© <span id="y">2025</span> Orchard Street Dental. GDC registration <span class="ph">[number]</span>.</div></footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
 </body>
 </html>
