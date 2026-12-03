@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stop Quoting Hourly: Price Your Next Design Project in 45 Minutes — The Rate Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=Lora:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#1b1f3b;--secondary:#c9c2b3;--accent:#ff5a1f;--bg:#f4efe6;--text:#16161a;--h:'Archivo',sans-serif;--b:'Lora',Georgia,serif}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:hidden;max-width:100%;margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--b);font-size:18px;line-height:1.6}
+h1,h2,h3{font-family:var(--h);margin:0;line-height:1}
+p{margin:0}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(20px,5vw,64px)}
+img{display:block;max-width:100%}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--h);font-weight:700;font-size:16px;background:var(--accent);color:var(--text);border:0;border-radius:4px;padding:16px 26px;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(255,90,31,.3)}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(244,239,230,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--secondary)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding-block:16px;gap:24px}
+.brand{font-family:var(--h);font-weight:900;font-size:20px;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.brand span{color:var(--accent)}
+.links{display:flex;gap:28px;margin-left:auto;margin-right:12px}
+.links a{text-decoration:none;font-family:var(--h);font-size:15px}
+.links a:hover{text-decoration:underline}
+.nav .btn{padding:11px 18px;font-size:14px}
+@media(max-width:760px){.links{display:none}}
+/* hero */
+#hero{padding:clamp(48px,8vw,104px) 0 clamp(56px,8vw,96px)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.chip{font-family:var(--h);font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border:1.5px solid var(--primary);color:var(--primary);padding:6px 12px;border-radius:999px}
+.mega{font-weight:900;font-size:clamp(56px,12.5vw,184px);letter-spacing:-.055em;line-height:.88;color:var(--primary)}
+.mega s{color:var(--accent);text-decoration-thickness:.09em;font-weight:300;font-style:italic}
+.hero-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,72px);margin-top:clamp(28px,4vw,48px);align-items:end}
+.sub{font-size:clamp(18px,1.6vw,21px);max-width:44ch}
+form.reg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) auto;gap:8px}
+form.reg input{font:16px var(--b);padding:15px 14px;border:1.5px solid var(--primary);border-radius:4px;background:#fff;color:var(--text);min-width:0}
+.risk{font-size:14px;margin-top:12px;color:#3a3a42}
+@media(max-width:860px){.hero-row{grid-template-columns:1fr}form.reg{grid-template-columns:1fr}.btn{width:100%}.nav .btn{width:auto}}
+/* proof */
+#proof-strip{background:var(--primary);color:var(--bg);padding:12px 0;overflow:hidden}
+.marq{display:flex;width:max-content;animation:m 40s linear infinite;font-family:var(--h);font-size:15px}
+.marq span{padding-right:56px;white-space:nowrap}
+.marq b{color:var(--accent)}
+@keyframes m{to{transform:translateX(-50%)}}
+/* agenda */
+#agenda{padding:clamp(80px,10vw,140px) 0}
+.ag-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:48px}
+.ag-head h2{font-size:clamp(36px,5vw,64px);letter-spacing:-.03em;font-weight:900;color:var(--primary)}
+.row{display:grid;grid-template-columns:120px minmax(0,1.3fr) minmax(0,1fr);gap:28px;padding:28px 0;border-top:1px solid var(--secondary)}
+.row:last-child{border-bottom:1px solid var(--secondary)}
+.min{font-family:var(--h);font-weight:900;font-size:28px;letter-spacing:-.02em;color:var(--primary)}
+.row h3{font-size:clamp(20px,2vw,26px);font-weight:700;margin-bottom:8px}
+.take{font-size:15px;color:#33333a;border-left:3px solid var(--accent);padding-left:14px}
+.take b{font-family:var(--h);font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block}
+.tiers{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.tiers span{font-family:var(--h);font-size:14px;padding:4px 10px;background:var(--secondary);border-radius:3px}
+.tiers span.mid{background:var(--primary);color:var(--bg)}
+@media(max-width:760px){.ag-head,.row{grid-template-columns:1fr;gap:10px}}
+/* before after */
+#before-after{padding:clamp(72px,9vw,120px) 0;background:#ebe4d7}
+.ba{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:0;border-radius:6px;overflow:hidden;box-shadow:0 20px 50px rgba(27,31,59,.12)}
+.side{padding:clamp(28px,4vw,52px)}
+.before{background:var(--bg)}
+.after{background:#fff;position:relative}
+.side h3{font-size:14px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:20px}
+.price{font-family:var(--h);font-weight:900;font-size:clamp(44px,6vw,80px);letter-spacing:-.04em;line-height:1}
+.before .price{color:#6b665d;text-decoration:line-through;text-decoration-color:var(--accent)}
+.after .price{color:var(--primary)}
+.calc{font-family:var(--h);font-size:16px;margin:8px 0 22px}
+.side ul{padding-left:18px;margin:0;font-size:16px}
+.delta{position:absolute;top:clamp(20px,3vw,40px);right:clamp(20px,3vw,40px);font-family:var(--h);font-weight:900;font-size:clamp(32px,4vw,52px);color:var(--accent);letter-spacing:-.03em}
+.ba-cta{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:40px}
+.ba-cta p{font-family:var(--h);font-size:clamp(20px,2.4vw,28px);font-weight:700;color:var(--primary)}
+.ba-head{font-size:clamp(32px,4.4vw,56px);font-weight:900;letter-spacing:-.03em;color:var(--primary);margin-bottom:40px;max-width:18ch}
+@media(max-width:760px){.ba{grid-template-columns:1fr}}
+/* image band */
+.band{height:clamp(320px,48vw,560px);background-image:url(data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221600%22%20height%3D%22900%22%20viewBox%3D%220%200%201600%20900%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23c9ccd1%22%2F%3E%3C%2Fsvg%3E);background-size:cover;background-position:center;position:relative;display:flex;align-items:flex-end}
+.band::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(22,22,26,.78),rgba(22,22,26,.2) 65%,rgba(22,22,26,0))}
+.band p{position:relative;color:#fff;font-family:var(--h);font-size:clamp(24px,3.4vw,44px);font-weight:700;letter-spacing:-.02em;line-height:1.1;padding-bottom:clamp(28px,5vw,64px);max-width:22ch}
+@media(min-width:900px) and (prefers-reduced-motion:no-preference){.band{background-attachment:fixed}}
+/* host */
+#host{padding:clamp(80px,10vw,140px) 0}
+.host-g{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,96px);align-items:center}
+.portrait{aspect-ratio:3/4;overflow:hidden;border-radius:4px}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.host-g h2{font-size:clamp(40px,5.4vw,72px);font-weight:900;letter-spacing:-.04em;color:var(--primary)}
+.role{font-family:var(--h);font-size:15px;margin:10px 0 28px;color:#4a4a52}
+.host-g .body p{margin-bottom:18px;max-width:52ch}
+.facts{display:flex;gap:32px;flex-wrap:wrap;margin-top:28px;border-top:1px solid var(--secondary);padding-top:22px}
+.facts div{font-family:var(--h);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.facts b{display:block;font-size:30px;font-weight:900;color:var(--primary);letter-spacing:-.02em;text-transform:none}
+@media(max-width:760px){.host-g{grid-template-columns:1fr}.portrait{max-width:420px}}
+/* testimonials */
+#testimonials{background:var(--primary);color:var(--bg);padding:clamp(88px,11vw,150px) 0}
+.big q{display:block;font-family:var(--b);font-style:italic;font-weight:400;font-size:clamp(32px,5.6vw,80px);line-height:1.08;letter-spacing:-.01em;quotes:none}
+.big q em{color:var(--accent);font-style:italic}
+.attr{font-family:var(--h);font-size:14px;margin-top:28px;letter-spacing:.04em}
+.smalls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:72px}
+.card{background:#252a4d;padding:28px;border-radius:6px;transition:transform .25s}
+.card:hover{transform:translateY(-4px)}
+.card p{font-size:19px;font-style:italic}
+.card .attr{margin-top:16px;font-size:13px;color:var(--secondary)}
+.card svg{width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:2;margin-bottom:12px}
+@media(max-width:760px){.smalls{grid-template-columns:1fr}}
+/* fit */
+#fit{padding:clamp(80px,10vw,140px) 0}
+#fit h2{font-size:clamp(34px,4.6vw,60px);font-weight:900;letter-spacing:-.03em;color:var(--primary);margin-bottom:44px}
+.fit-g{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
+.col{padding:32px;border-radius:6px}
+.yes{background:#fff;box-shadow:0 10px 30px rgba(27,31,59,.08)}
+.no{background:#ebe4d7}
+.col h3{font-size:22px;margin-bottom:18px}
+.col ul{list-style:none;padding:0;margin:0}
+.col li{display:flex;gap:12px;padding:10px 0;border-top:1px solid rgba(201,194,179,.6)}
+.col svg{flex:none;width:20px;height:20px;margin-top:4px;fill:none;stroke-width:2.2}
+.yes svg{stroke:var(--primary)}.no svg{stroke:#6b665d}
+.replay{margin-top:32px;font-family:var(--h);font-size:clamp(18px,2vw,22px);padding:20px 24px;border-left:4px solid var(--accent);background:#fff}
+@media(max-width:760px){.fit-g{grid-template-columns:1fr}}
+/* final */
+#final-cta{background:var(--primary);color:var(--bg);padding:clamp(88px,11vw,150px) 0}
+#final-cta h2{font-size:clamp(40px,6.4vw,92px);font-weight:900;letter-spacing:-.045em;line-height:.95;max-width:16ch}
+#final-cta h2 span{color:var(--accent)}
+.fc-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;margin-top:48px;align-items:end}
+.fc-row .when{font-family:var(--h);font-size:20px}
+.fc-row .when small{display:block;font-size:14px;color:var(--secondary);margin-top:8px}
+#final-cta form.reg input{border-color:var(--secondary)}
+#final-cta .risk{color:var(--secondary)}
+@media(max-width:860px){.fc-row{grid-template-columns:1fr}}
+footer{background:var(--text);color:var(--secondary);padding:24px 0;font-size:13px;font-family:var(--h)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.rv-init{opacity:0;transform:translateY(32px)}
+.rv-on{opacity:1;transform:none;transition:opacity .65s ease-out,transform .65s ease-out}
+@media(prefers-reduced-motion:reduce){.marq{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap nav">
+<a class="brand" href="#hero">The Rate Room<span>.</span></a>
+<nav class="links" aria-label="Primary"><a href="#agenda">Agenda</a><a href="#before-after">The math</a><a href="#host">Host</a><a href="#fit">Is it for you?</a></nav>
+<a class="btn" href="#final-cta">Save my free seat</a>
+</div>
+</header>
+
+<main>
+<section id="hero">
+<div class="wrap">
+<div class="chips"><span class="chip">Thu · date TBA</span><span class="chip">12pm ET</span><span class="chip">Live on Zoom · 45 min</span></div>
+<h1 class="mega hero-in">$4,000,<br>not <s>$60/hr</s>.</h1>
+<div class="hero-row">
+<p class="sub">A free 45-minute live Zoom session on value pricing for freelance designers — Thu, date TBA, 12pm ET.</p>
+<div>
+<form class="reg" onsubmit="return reg(this)">
+<input type="text" name="first" placeholder="First name" aria-label="First name" required>
+<input type="email" name="email" placeholder="you@studio.com" aria-label="Email" required>
+<button class="btn" type="submit">Save my free seat</button>
+</form>
+<p class="risk">Free. Replay sent to every registrant. No upsell call.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="proof-strip" aria-label="Social proof">
+<div class="marq"><span><b>3,100+</b> designers registered across 6 past sessions · <b>4.9★</b> from 812 post-session ratings · Attendees from Pentagram alumni, Dribbble Pro, and 40 countries</span><span aria-hidden="true"><b>3,100+</b> designers registered across 6 past sessions · <b>4.9★</b> from 812 post-session ratings · Attendees from Pentagram alumni, Dribbble Pro, and 40 countries</span></div>
+</section>
+
+<section id="agenda">
+<div class="wrap">
+<div class="ag-head rv">
+<h2>45 minutes, accounted for.</h2>
+<p>No warm-up, no life story. Every block ends with something you can use on your next proposal — and the full proposal template lands in your inbox afterward.</p>
+</div>
+<div class="rows">
+<div class="row rv"><div class="min">00–08</div><div><h3>Why hourly caps you</h3><p>Your income is welded to your speed. Get faster, earn less.</p></div><p class="take"><b>Takeaway</b>The one-line reframe that stops you opening with a rate.</p></div>
+<div class="row rv"><div class="min">08–20</div><div><h3>The 3-tier proposal</h3><p>Walk-through of a real brand-identity proposal, line by line.</p><div class="tiers"><span>Essential $2.5k</span><span class="mid">Signature $4.8k</span><span>Complete $9k</span></div></div><p class="take"><b>Takeaway</b>The proposal template, sent after the session.</p></div>
+<div class="row rv"><div class="min">20–32</div><div><h3>Scripting the price conversation</h3><p>Exact words for the call — including when they say “that's over budget.”</p></div><p class="take"><b>Takeaway</b>A three-sentence reply that trims scope, not price.</p></div>
+<div class="row rv"><div class="min">32–40</div><div><h3>Raising rates on existing clients</h3><p>Timing, notice period, and the email that does it.</p></div><p class="take"><b>Takeaway</b>A rate-increase email you can send Friday.</p></div>
+<div class="row rv"><div class="min">40–45</div><div><h3>Live Q&amp;A</h3><p>Bring the quote you're stuck on. Dana answers on screen.</p></div><p class="take"><b>Takeaway</b>A second opinion on your real number.</p></div>
+</div>
+</div>
+</section>
+
+<section id="before-after">
+<div class="wrap">
+<h2 class="ba-head rv">Same logo project. Same client. Different quote.</h2>
+<div class="ba rv">
+<div class="side before">
+<h3>Before · hourly</h3>
+<div class="price">$2,600</div>
+<p class="calc">40 hrs × $65</p>
+<ul><li>3 revision rounds, then a 4th “quick tweak”</li><li>Scope creep into social templates</li><li>Real hourly after overruns: ~$46</li></ul>
+</div>
+<div class="side after">
+<span class="delta">+85%</span>
+<h3>After · tiered package</h3>
+<div class="price">$4,800</div>
+<p class="calc">Client picked the middle tier</p>
+<ul><li>Three options: $2.5k / $4.8k / $9k</li><li>Revisions capped at 2, written into scope</li><li>Extras priced up front, not absorbed</li></ul>
+</div>
+</div>
+<div class="ba-cta rv"><p>Learn the exact proposal in 12 minutes.</p><a class="btn" href="#final-cta">Save my free seat</a></div>
+</div>
+</section>
+
+<div class="band" role="img" aria-label="A freelance designer at a desk working through a project quote">
+<div class="wrap" style="width:100%"><p>Tuesday night, a blank proposal, and a number you're not sure about.</p></div>
+</div>
+
+<section id="host">
+<div class="wrap host-g">
+<div class="portrait rv"><img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%221200%22%20viewBox%3D%220%200%20900%201200%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23c9ccd1%22%2F%3E%3C%2Fsvg%3E" alt="Portrait of Dana Okafor, independent brand designer and session host"></div>
+<div class="body rv">
+<h2>Dana Okafor</h2>
+<p class="role">Independent brand designer · Host of The Rate Room</p>
+<p>I billed $70 an hour for five years and thought that was the job. It wasn't. The work didn't change when I moved to $6–18k projects — the proposal did.</p>
+<p>I've now reviewed 400+ freelancer proposals. Most underprice by the same mistakes, in the same places. In 45 minutes I'll show you where yours are.</p>
+<div class="facts"><div><b>11 yrs</b>freelance</div><div><b>$6–18k</b>per project</div><div><b>400+</b>proposals reviewed</div></div>
+</div>
+</div>
+</section>
+
+<section id="testimonials">
+<div class="wrap">
+<blockquote class="big rv"><q>“I sent the 3-tier proposal the next Monday. Client picked <em>$7,200</em>. My old quote was $3,000.”</q>
+<p class="attr">— Priya S., freelance web designer, Leeds</p></blockquote>
+<div class="smalls">
+<div class="card rv"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg><p>“Raised my retainer 40%, nobody left.”</p><p class="attr">— Marco D., UI designer, Lisbon</p></div>
+<div class="card rv"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/></svg><p>“The ‘over budget’ script alone paid for my year. I cut a deliverable instead of my price.”</p><p class="attr">— Jess T., illustrator &amp; brand designer, Austin</p></div>
+</div>
+</div>
+</section>
+
+<section id="fit">
+<div class="wrap">
+<h2 class="rv">Honest fit check.</h2>
+<div class="fit-g">
+<div class="col yes rv"><h3>For you if</h3><ul>
+<li><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>You freelance — full-time or on the side.</li>
+<li><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>You quote projects at least monthly.</li>
+<li><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>You hate the money talk and wing it every time.</li></ul></div>
+<div class="col no rv"><h3>Not for you if</h3><ul>
+<li><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>You're salaried agency staff.</li>
+<li><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>You want a passive-income course.</li></ul></div>
+</div>
+<p class="replay rv">Can't make it live? Register anyway; replay + template emailed within 24h.</p>
+</div>
+</section>
+
+<section id="final-cta">
+<div class="wrap">
+<h2 class="rv">Your next quote goes out this week. <span>Make it the right number.</span></h2>
+<div class="fc-row">
+<p class="when">Thu, date TBA · 12pm ET<small>Free · 45 min · Live on Zoom · Replay included</small></p>
+<div>
+<form class="reg" onsubmit="return reg(this)">
+<input type="text" name="first" placeholder="First name" aria-label="First name" required>
+<input type="email" name="email" placeholder="you@studio.com" aria-label="Email" required>
+<button class="btn" type="submit">Save my free seat</button>
+</form>
+<p class="risk">Free. Replay sent to every registrant. No upsell call.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2025 The Rate Room. All rights reserved.</span><span>Value pricing for freelance designers.</span></div></footer>
+
+<script>
+function reg(f){var b=f.querySelector('button');b.textContent='Seat saved — check your inbox';b.disabled=true;return false}
+(function(){
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+var els=[].slice.call(document.querySelectorAll('.rv'));
+els.forEach(function(e){e.classList.add('rv-init')});
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){var i=els.indexOf(x.target)%4;setTimeout(function(){x.target.classList.add('rv-on');x.target.classList.remove('rv-init')},i*90);io.unobserve(x.target)}})},{threshold:.12});
+els.forEach(function(e){io.observe(e)});
+setTimeout(function(){els.forEach(function(e){e.classList.add('rv-on');e.classList.remove('rv-init')})},1200);
+var h=document.querySelector('.hero-in');h.animate([{opacity:0,transform:'translateY(36px)'},{opacity:1,transform:'none'}],{duration:700,easing:'cubic-bezier(.2,.7,.2,1)'});
+})();
+</script>
+</body>
+</html>
