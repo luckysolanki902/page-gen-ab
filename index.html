@@ -92,7 +92,7 @@
   const $ = (id) => document.getElementById(id);
   const tabs = $("tabs"), main = $("panes"), promptEl = $("prompt"), more = $("more"), note = $("note");
   $("foot").textContent = cfg.footnote || "";
-  let width = 1440, sync = true, current = 0, lock = false;
+  let width = 1440, sync = true, current = 0, driver = null;
   const shown = new Set(sides.map((s) => s.key)), frames = {};
 
   for (const s of sides) {
@@ -100,19 +100,25 @@
     sec.innerHTML = '<div class="head"><span class="name"></span><span class="chip" data-k="time" hidden></span><span class="chip" data-k="cost" hidden></span><a target="_blank" rel="noopener">Open full page ↗</a></div><div class="stage"><iframe></iframe></div>';
     main.appendChild(sec); frames[s.key] = sec;
     const f = sec.querySelector("iframe"); f.title = s.label;
+    // Only the version the pointer is over drives the others. Pages scroll smoothly on
+    // their own, so letting every frame answer every scroll event made them fight.
+    sec.addEventListener("pointerenter", () => { driver = s.key; });
+    sec.addEventListener("touchstart", () => { driver = s.key; }, { passive: true });
     f.addEventListener("load", () => {
       try {
-        f.contentWindow.addEventListener("scroll", () => {
-          if (!sync || lock) return;
-          const d = f.contentDocument.documentElement, max = d.scrollHeight - f.contentWindow.innerHeight;
-          const ratio = max > 0 ? f.contentWindow.scrollY / max : 0;
-          lock = true;
+        const w = f.contentWindow;
+        w.addEventListener("pointerdown", () => { driver = s.key; }, { passive: true });
+        w.addEventListener("wheel", () => { driver = s.key; }, { passive: true });
+        w.addEventListener("touchstart", () => { driver = s.key; }, { passive: true });
+        w.addEventListener("keydown", () => { driver = s.key; });
+        w.addEventListener("scroll", () => {
+          if (!sync || driver !== s.key) return;
+          const y = w.scrollY;
           for (const o of sides) {
             if (o.key === s.key || !shown.has(o.key)) continue;
-            const w = frames[o.key].querySelector("iframe").contentWindow, od = w.document.documentElement;
-            w.scrollTo(0, ratio * (od.scrollHeight - w.innerHeight));
+            const ow = frames[o.key].querySelector("iframe").contentWindow;
+            if (Math.abs(ow.scrollY - y) > 1) ow.scrollTo({ top: y, behavior: "instant" });
           }
-          requestAnimationFrame(() => requestAnimationFrame(() => { lock = false; }));
         }, { passive: true });
       } catch (e) {}
     });
