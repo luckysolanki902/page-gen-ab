@@ -33,6 +33,14 @@
   .tabs button:hover { color: var(--ink); }
   .tabs button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
 
+  .outcome { margin-left: 8px; font-size: 12px; font-weight: 700; }
+  .outcome::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: currentColor; margin-right: 5px; vertical-align: 1px; }
+  .outcome.deleted { color: #c0392b; }
+  .outcome.published { color: #1e7f4f; }
+  .outcome.left-unpublished { color: #a8690a; }
+  @media (prefers-color-scheme: dark) {
+    .outcome.deleted { color: #ff8a7a; } .outcome.published { color: #5fd39a; } .outcome.left-unpublished { color: #f0b455; }
+  }
   .brief { padding: 14px 20px; border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
   .brief .k { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   blockquote { margin: 0; padding: 2px 0 2px 14px; border-left: 3px solid var(--accent); font-size: 16px; line-height: 1.5; max-width: 110ch; white-space: pre-line; max-height: 4.6em; overflow: hidden; }
@@ -148,7 +156,11 @@
     fit();
   }
   more.addEventListener("click", () => { const o = promptEl.classList.toggle("open"); more.textContent = o ? "Show less" : "Show full prompt"; fit(); });
-  pairs.forEach((p, i) => { const b = document.createElement("button"); b.textContent = p.name; b.addEventListener("click", () => show(i)); tabs.appendChild(b); });
+  pairs.forEach((p, i) => {
+    const b = document.createElement("button"); b.textContent = p.name;
+    if (p.outcome) { const o = document.createElement("span"); o.className = "outcome " + p.outcome.replace(/\s+/g, "-"); o.textContent = p.outcome; b.appendChild(o); }
+    b.addEventListener("click", () => show(i)); tabs.appendChild(b);
+  });
   document.querySelectorAll("button[data-w]").forEach((b) => b.addEventListener("click", () => {
     width = Number(b.dataset.w);
     document.querySelectorAll("button[data-w]").forEach((o) => o.setAttribute("aria-pressed", String(o === b))); fit();
