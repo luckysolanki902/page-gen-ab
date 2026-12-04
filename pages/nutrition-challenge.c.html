@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Free 4 Day Menopause Nutrition Reset Challenge: four days, four plates, one new way to eat after 50</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=DM%20Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#5B1F3A;--secondary:#E8B4A0;--accent:#F2A541;--bg:#FBF4EC;--text:#2A1620;--line:rgba(42,22,32,.14)}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:hidden;max-width:100%;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;font-size:clamp(16px,1.1vw,18px);line-height:1.6}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:Fraunces,serif;margin:0;line-height:1.05;letter-spacing:-.02em;font-weight:400}
+p{margin:0 0 1em}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(20px,5vw,64px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:var(--text);font-weight:600;text-decoration:none;border:0;border-radius:999px;padding:16px 28px;font-size:1rem;font-family:inherit;cursor:pointer;transition:transform .2s,box-shadow .2s;text-align:center;min-height:52px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(42,22,32,.25)}
+.btn:focus-visible,input:focus-visible{outline:3px solid var(--secondary);outline-offset:3px}
+/* header */
+header{position:absolute;top:0;left:0;right:0;z-index:10;color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:16px}
+.brand{font-family:Fraunces,serif;font-weight:700;font-size:1.15rem;color:#fff;text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:28px;margin-left:auto;margin-right:28px}
+nav a{color:#fff;text-decoration:none;font-size:.95rem;opacity:.9}
+nav a:hover{opacity:1;text-decoration:underline}
+header .btn{padding:10px 20px;min-height:44px;font-size:.9rem}
+@media(max-width:860px){nav{display:none}}
+@media(max-width:480px){.brand{font-size:.95rem;white-space:normal;max-width:12ch;line-height:1.15}header .btn{padding:8px 14px;font-size:.8rem}}
+/* hero */
+#hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+#hero .bg{position:absolute;inset:0}
+#hero .bg img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+#hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(30,10,20,.88) 0%,rgba(30,10,20,.7) 45%,rgba(30,10,20,.35) 80%,rgba(30,10,20,.5) 100%)}
+#hero .wrap{position:relative;z-index:2;width:100%;padding-top:120px;padding-bottom:clamp(48px,8vh,96px)}
+.ribbon{display:inline-block;background:var(--primary);color:#fff;padding:8px 16px;font-size:.9rem;font-weight:500;margin-bottom:24px;border-left:4px solid var(--secondary)}
+#hero h1{font-size:clamp(2.4rem,7vw,6.2rem);font-weight:300;max-width:16ch;line-height:.98;letter-spacing:-.03em}
+#hero h1 em{font-style:italic;color:var(--secondary)}
+.hero-sub{font-size:clamp(1.05rem,1.6vw,1.3rem);max-width:46ch;margin:24px 0 32px;color:#fbefe6}
+.hero-meta{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.hero-meta span{font-size:.9rem;color:#f3dcd0}
+/* next round bar */
+#next-round{background:var(--primary);color:#fff}
+#next-round .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:12px;flex-wrap:wrap}
+#next-round p{margin:0;font-size:.95rem}
+#next-round strong{color:var(--secondary);font-weight:600}
+#next-round .btn{min-height:44px;padding:10px 20px;font-size:.9rem}
+/* four plates menu */
+#four-plates{padding-block:clamp(80px,12vw,160px)}
+.menu-head{text-align:center;margin-bottom:clamp(48px,7vw,88px)}
+.menu-head .script{font-family:Fraunces,serif;font-style:italic;color:var(--primary);font-size:1.15rem}
+.menu-head h2{font-size:clamp(2.2rem,5vw,4.2rem);margin:12px 0 16px}
+.menu-head p{max-width:52ch;margin-inline:auto;color:#5a4450}
+.courses{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,36px)}
+.course{background:#fff;border-radius:6px;box-shadow:0 1px 0 var(--line),0 18px 40px -24px rgba(91,31,58,.35);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s}
+.course:hover{transform:translateY(-4px)}
+.course.lead{grid-row:span 2}
+.course .ph{aspect-ratio:1/1;overflow:hidden}
+.course .ph img{width:100%;height:100%;object-fit:cover}
+.course.lead .ph{aspect-ratio:auto;flex:1;min-height:320px}
+.course .body{padding:clamp(20px,2.5vw,32px)}
+.day{display:flex;align-items:baseline;gap:12px;border-bottom:1px dotted var(--secondary);padding-bottom:10px;margin-bottom:14px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--primary);font-weight:600}
+.day .n{font-family:Fraunces,serif;font-size:1.6rem;letter-spacing:0;text-transform:none;font-weight:900}
+.course h3{font-size:clamp(1.4rem,2.2vw,2rem);margin-bottom:10px}
+.course .idea{font-family:Fraunces,serif;font-style:italic;font-size:1.1rem;color:var(--primary);margin:0}
+.course.lead h3{font-size:clamp(1.8rem,3vw,2.6rem)}
+.course.text{background:var(--primary);color:#fff}
+.course.text .day{color:var(--secondary);border-color:rgba(232,180,160,.5)}
+.course.text .idea{color:var(--secondary)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,36px)}
+.pair .course .body{height:100%}
+@media(max-width:860px){.courses,.pair{grid-template-columns:minmax(0,1fr)}.course.lead{grid-row:auto}.course.lead .ph{aspect-ratio:1/1;flex:none}}
+/* sample day */
+#sample-day{background:#f4e5da;padding-block:clamp(80px,11vw,140px)}
+.sample-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.letter{background:var(--bg);padding:clamp(24px,4vw,56px);border-radius:4px;box-shadow:0 30px 60px -36px rgba(42,22,32,.45)}
+.letter .from{font-size:.85rem;color:#6d5561;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:24px}
+.letter h2{font-size:clamp(1.9rem,3.6vw,3rem);margin-bottom:20px}
+.swap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:center;margin:28px 0}
+.swap div{padding:16px;border-radius:4px;font-size:.95rem}
+.swap .old{background:#efe3dc;text-decoration:line-through;text-decoration-color:rgba(91,31,58,.5);color:#6d5561}
+.swap .new{background:#fff;border-left:4px solid var(--primary)}
+.swap .arrow{font-family:Fraunces,serif;font-size:1.6rem;color:var(--primary)}
+.swap small{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;font-weight:600;margin-bottom:4px}
+.letter h3{font-size:1.25rem;margin:28px 0 12px;font-weight:700}
+.shop{columns:2;gap:24px;padding-left:20px;margin:0}
+.shop li{break-inside:avoid;margin-bottom:6px}
+.reflect{counter-reset:q;list-style:none;padding:0;margin:0}
+.reflect li{counter-increment:q;padding-left:40px;position:relative;margin-bottom:12px;font-family:Fraunces,serif;font-style:italic;font-size:1.1rem}
+.reflect li::before{content:counter(q);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--primary);color:#fff;font:600 .85rem/28px "DM Sans",sans-serif;text-align:center;font-style:normal}
+.included h2{font-size:clamp(1.6rem,2.6vw,2.2rem);margin-bottom:24px}
+.included ul{list-style:none;padding:0;margin:0 0 28px}
+.included li{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.included svg{flex:none;width:22px;height:22px;stroke:var(--primary);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:3px}
+.included li b{display:block;font-weight:600}
+.included li span{font-size:.92rem;color:#5a4450}
+.free{font-family:Fraunces,serif;font-size:clamp(2.4rem,4vw,3.4rem);font-weight:900;color:var(--primary);line-height:1}
+@media(max-width:860px){.sample-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.swap{grid-template-columns:minmax(0,1fr)}.swap .arrow{transform:rotate(90deg);justify-self:center}.shop{columns:1}}
+/* host */
+#host{padding-block:clamp(80px,12vw,160px)}
+.host-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.host-ph{aspect-ratio:4/3;overflow:hidden;border-radius:4px}
+.host-ph img{width:100%;height:100%;object-fit:cover}
+.host-copy blockquote{font-family:Fraunces,serif;font-style:italic;font-weight:300;font-size:clamp(1.6rem,3vw,2.5rem);line-height:1.2;margin:0 0 28px;color:var(--primary)}
+.host-copy h2{font-size:1.3rem;font-weight:700;margin-bottom:12px}
+.host-copy .role{font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:#7a5b69;margin-bottom:16px}
+@media(max-width:860px){.host-grid{grid-template-columns:minmax(0,1fr)}}
+/* who */
+#who-its-for{padding-block:clamp(72px,10vw,128px);border-top:1px solid var(--line)}
+#who-its-for h2{font-size:clamp(2rem,4.5vw,3.6rem);max-width:18ch;margin-bottom:48px}
+.who{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,48px)}
+.who .col{padding:clamp(24px,3vw,40px);border-radius:6px}
+.who .yes{background:#fff;box-shadow:0 18px 40px -26px rgba(91,31,58,.35)}
+.who .no{background:#efe3dc}
+.who h3{font-size:1.5rem;margin-bottom:18px}
+.who ul{list-style:none;padding:0;margin:0}
+.who li{display:flex;gap:12px;padding:10px 0;font-size:1.05rem}
+.who svg{flex:none;width:22px;height:22px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-top:3px}
+.yes svg{stroke:var(--primary)}.no svg{stroke:#8a6a77}
+.note{margin-top:36px;font-family:Fraunces,serif;font-style:italic;font-size:1.25rem;color:var(--primary)}
+@media(max-width:760px){.who{grid-template-columns:minmax(0,1fr)}}
+/* register */
+#register{background:var(--primary);color:#fff;padding-block:clamp(80px,12vw,150px)}
+.reg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.reg h2{font-size:clamp(2.2rem,5vw,4.4rem);font-weight:300}
+.reg h2 em{color:var(--secondary)}
+.reg p{color:#f3dcd0;margin-top:20px;max-width:44ch}
+form{background:rgba(255,255,255,.06);border:1px solid rgba(232,180,160,.35);border-radius:8px;padding:clamp(22px,3vw,36px)}
+label{display:block;font-size:.9rem;font-weight:500;margin-bottom:6px}
+input{width:100%;padding:14px 16px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:#fff;color:var(--text);font:inherit;margin-bottom:18px;min-height:50px}
+form .btn{width:100%}
+.risk{text-align:center;font-size:.85rem;color:#f3dcd0;margin:14px 0 0}
+.msg{margin-top:14px;font-size:.95rem;min-height:1.4em}
+.msg.err{color:#ffd0c0}
+.success{text-align:center;padding:20px 0}
+.success h3{font-size:1.8rem;margin-bottom:10px;color:var(--secondary)}
+@media(max-width:860px){.reg{grid-template-columns:minmax(0,1fr)}}
+footer{background:#3d1427;color:#e9cfc3;font-size:.85rem;padding-block:28px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:#e9cfc3}
+.rv{transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.pre{opacity:0;transform:translateY(32px)}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+#hero .ribbon,#hero h1{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+#hero h1{animation-delay:.12s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv.pre{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<a class="brand" href="#hero">Menopause Nutrition Reset</a>
+<nav aria-label="Primary"><a href="#four-plates">The four plates</a><a href="#sample-day">Sample day</a><a href="#host">Your host</a></nav>
+<a class="btn" href="#register">Join the list</a>
+</div>
+</header>
+<main>
+<section id="hero">
+<div class="bg"><img src="img/nutrition-challenge.c5.hero.jpg" alt="Overhead view of a single breakfast plate of yogurt, berries and walnuts in soft morning light on a wooden table"></div>
+<div class="wrap">
+<div class="ribbon">The November 9, 2026 round has finished.</div>
+<h1>The Free 4 Day Menopause Nutrition <em>Reset</em> Challenge</h1>
+<p class="hero-sub">Four days, four plates, one new way to eat after 50. Join the list and we'll email you the dates of the next round.</p>
+<div class="hero-meta"><a class="btn" href="#register">Join the list for the next round</a><span>Free · By email · One click to unsubscribe</span></div>
+</div>
+</section>
+
+<section id="next-round" aria-label="Next round notice">
+<div class="wrap">
+<p>The challenge started <strong>November 9, 2026</strong> and has finished. There's no countdown right now. Join the list and you'll get the next start date first.</p>
+<a class="btn" href="#register">Join the list for the next round</a>
+</div>
+</section>
+
+<section id="four-plates">
+<div class="wrap">
+<div class="menu-head rv">
+<span class="script">Today's menu, served over four mornings</span>
+<h2>Four days. Four plates.</h2>
+<p>Each day is one plate and one lesson. Not a diet to follow, but a way of seeing what's on your fork now that your hormones have changed the rules.</p>
+</div>
+<div class="courses">
+<article class="course lead rv">
+<div class="ph"><img src="img/nutrition-challenge.c5.plate-day-1.jpg" alt="A protein-rich breakfast plate with Greek yogurt, berries, walnuts and ground flax"></div>
+<div class="body">
+<div class="day"><span class="n">1</span> First course · Breakfast</div>
+<h3>Protein first at breakfast</h3>
+<p class="idea">"Your breakfast was built for a body you had at 35."</p>
+</div>
+</article>
+<div class="pair">
+<article class="course text rv">
+<div class="body">
+<div class="day"><span class="n">2</span> Second course · Lunch</div>
+<h3>Fibre and the gut–hormone link</h3>
+<p class="idea">"Your gut now helps decide what happens to your oestrogen."</p>
+</div>
+</article>
+<article class="course text rv" style="background:#3d1427">
+<div class="body">
+<div class="day"><span class="n">4</span> Final course · Every day</div>
+<h3>Building a plate you can repeat</h3>
+<p class="idea">"The best plate is the one you'll make on a tired Tuesday."</p>
+</div>
+</article>
+</div>
+<article class="course rv">
+<div class="ph" style="aspect-ratio:16/10"><img src="img/nutrition-challenge.c5.plate-day-3.jpg" alt="A blood-sugar-steady afternoon plate with protein, greens and whole grains"></div>
+<div class="body">
+<div class="day"><span class="n">3</span> Third course · Afternoon</div>
+<h3>Blood sugar and the 4pm crash</h3>
+<p class="idea">"That 4pm slump isn't a willpower problem. It started at noon."</p>
+</div>
+</article>
+</div>
+</div>
+</section>
+
+<section id="sample-day">
+<div class="wrap sample-grid">
+<article class="letter rv" aria-label="Day 1 sample lesson">
+<div class="from">From: Menopause Nutrition Reset · Subject: Day 1 — Protein first</div>
+<h2>Day 1: change one plate, not your whole life.</h2>
+<p>Most of us grew up on a light, carb-led breakfast. After 50, falling oestrogen makes muscle harder to keep, and a breakfast without protein leaves you hungry by ten. Today's job is one swap.</p>
+<div class="swap">
+<div class="old"><small>Before</small>Toast and jam</div>
+<span class="arrow" aria-hidden="true">→</span>
+<div class="new"><small>Day 1 plate</small>Greek yogurt, berries, walnuts and ground flax</div>
+</div>
+<h3>Shopping list</h3>
+<ul class="shop"><li>Plain Greek yogurt</li><li>Mixed berries (frozen is fine)</li><li>Walnuts</li><li>Ground flaxseed</li><li>Eggs, for tomorrow</li><li>A lemon</li></ul>
+<h3>Two questions for tonight</h3>
+<ol class="reflect"><li>When did you first feel hungry after breakfast today?</li><li>How was your energy at 11am compared with yesterday?</li></ol>
+</article>
+<aside class="included rv">
+<h2>What arrives in your inbox</h2>
+<ul>
+<li><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><div><b>A daily lesson email</b><span>One short read each morning, four days in a row.</span></div></li>
+<li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.4 6.4"/></svg><div><b>A printable plate guide</b><span>Pin it to the fridge and build from it.</span></div></li>
+<li><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg><div><b>A shopping list for each day</b><span>Short, ordinary, supermarket-friendly.</span></div></li>
+<li><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg><div><b>The reflection prompts</b><span>Two questions a day to notice what changed.</span></div></li>
+</ul>
+<p class="free">All of it is free.</p>
+</aside>
+</div>
+</section>
+
+<section id="host">
+<div class="wrap host-grid">
+<div class="host-ph rv"><img src="img/nutrition-challenge.c5.host-kitchen.jpg" alt="The host chopping vegetables at her kitchen counter while preparing a plate"></div>
+<div class="host-copy rv">
+<blockquote>"I didn't change what I knew about food. I changed what I put on the plate first."</blockquote>
+<h2>Meet your host</h2>
+<p class="role">Menopause Nutrition Reset</p>
+<p>She works with women in midlife on one thing: how to eat now that the old rules have stopped working. She writes the daily lessons, tests every plate in her own kitchen, and keeps the advice simple enough to use on a busy weekday.</p>
+</div>
+</div>
+</section>
+
+<section id="who-its-for">
+<div class="wrap">
+<h2 class="rv">Is there a place for you at this table?</h2>
+<div class="who">
+<div class="col yes rv">
+<h3>For you if</h3>
+<ul>
+<li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>You're over 50</li>
+<li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Your energy dips mid-afternoon</li>
+<li><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Eating less hasn't helped</li>
+</ul>
+</div>
+<div class="col no rv">
+<h3>Not for you if</h3>
+<ul>
+<li><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>You want a crash diet</li>
+<li><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>You want a meal-replacement plan</li>
+</ul>
+</div>
+</div>
+<p class="note rv">It's free, comes by email, and you can unsubscribe in one click.</p>
+</div>
+</section>
+
+<section id="register">
+<div class="wrap reg">
+<div>
+<h2>Save your seat for the <em>next</em> four plates.</h2>
+<p>The November round has finished. Leave your name and email and we'll send the next start date as soon as it's set, before anyone else hears.</p>
+</div>
+<form id="regForm" novalidate>
+<div id="fields">
+<label for="name">First name</label>
+<input id="name" name="name" type="text" autocomplete="given-name" required>
+<label for="email">Email</label>
+<input id="email" name="email" type="email" autocomplete="email" required>
+<button class="btn" type="submit">Join the list for the next round</button>
+<p class="risk">Free. No card. One click to unsubscribe.</p>
+<p class="msg" id="msg" role="status" aria-live="polite"></p>
+</div>
+</form>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap"><span>© 2026 Menopause Nutrition Reset. All rights reserved.</span><a href="#hero">Back to top</a></div>
+</footer>
+<script>
+(function(){
+var els=[].slice.call(document.querySelectorAll('.rv'));
+if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+els.forEach(function(e,i){var r=e.getBoundingClientRect();if(r.top>innerHeight){e.classList.add('pre');e.style.transitionDelay=(i%3)*0.1+'s';}});
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.remove('pre');io.unobserve(x.target);}});},{threshold:.12});
+els.forEach(function(e){io.observe(e)});
+setTimeout(function(){els.forEach(function(e){e.classList.remove('pre')})},2500);
+}
+var f=document.getElementById('regForm'),m=document.getElementById('msg');
+f.addEventListener('submit',function(ev){
+ev.preventDefault();
+var n=f.name.value.trim(),e=f.email.value.trim();
+if(!n||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){m.className='msg err';m.textContent='Please add your first name and a valid email address.';return;}
+var btn=f.querySelector('button');btn.disabled=true;btn.textContent='Adding you…';m.className='msg';m.textContent='';
+var endpoint=f.getAttribute('action');
+function done(){f.innerHTML='<div class="success"><h3>You\u2019re on the list, '+n.replace(/[<>&"]/g,'')+'.</h3><p>We\u2019ll email '+e.replace(/[<>&"]/g,'')+' with the next start date as soon as it\u2019s set.</p></div>';}
+function fail(){btn.disabled=false;btn.textContent='Join the list for the next round';m.className='msg err';m.textContent='We couldn\u2019t save your details just now. Please try again in a moment.';}
+if(endpoint){fetch(endpoint,{method:'POST',body:new FormData(f)}).then(function(r){r.ok?done():fail()}).catch(fail);}
+else{try{var l=JSON.parse(localStorage.getItem('mnr_list')||'[]');l.push({name:n,email:e,t:Date.now()});localStorage.setItem('mnr_list',JSON.stringify(l));done();}catch(x){fail();}}
+});
+})();
+</script>
+</body>
+</html>

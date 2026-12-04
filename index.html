@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>A or B?</title>
+<title>A, B or C?</title>
 <style>
   :root {
     --bg:#f3f2ee; --panel:#ffffff; --ink:#15171a; --muted:#666c74; --line:#dedcd5; --soft:#ebe9e3;
     --accent:#2b59c3; --accent-ink:#ffffff; --fill:#dbe5fb; --fill-mine:#b9cdf8; --chip:#eef1f6; --chip-ink:#2a3550;
-    --a:#8a8f98; --deleted:#c0392b; --published:#1e7f4f; --unpublished:#a8690a; --win:#1e7f4f;
+    --a:#8a8f98; --c:#c2571a; --deleted:#c0392b; --published:#1e7f4f; --unpublished:#a8690a; --win:#1e7f4f;
   }
   @media (prefers-color-scheme: dark) {
     :root { --bg:#121315; --panel:#1b1d20; --ink:#eceef0; --muted:#9aa0a8; --line:#2b2e33; --soft:#202327;
       --accent:#8fb0ff; --accent-ink:#0f1420; --fill:#26324d; --fill-mine:#34487a; --chip:#232830; --chip-ink:#c9d4ea;
-      --a:#6f7580; --deleted:#ff8a7a; --published:#5fd39a; --unpublished:#f0b455; --win:#5fd39a; }
+      --a:#6f7580; --c:#f0935a; --deleted:#ff8a7a; --published:#5fd39a; --unpublished:#f0b455; --win:#5fd39a; }
   }
   * { box-sizing: border-box; }
   html, body { height: 100%; margin: 0; }
@@ -46,7 +46,7 @@
   blockquote.open { max-height: none; }
   .more { justify-self: start; border: 0; background: none; padding: 0; color: var(--accent); font-size: 13px; }
 
-  main { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 12px; }
+  main { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 12px; padding: 12px; }
   .pane { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; }
   .pane.mine { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
   .head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
@@ -90,23 +90,25 @@
   .big div { flex: 1; min-width: 150px; background: var(--soft); border-radius: 12px; padding: 14px 16px; }
   .big b { display: block; font-size: 30px; letter-spacing: -0.02em; }
   .res { display: grid; gap: 10px; }
-  .res .r { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 330px) 34px; gap: 14px; align-items: center; }
+  .res .r { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 380px) 34px; gap: 14px; align-items: center; }
   .res .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .poll { display: grid; grid-template-columns: 58px minmax(0, 1fr) 58px; gap: 8px; align-items: center; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .poll .lb { text-align: right; }
+  .poll { display: grid; gap: 5px; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .poll .nums { display: flex; justify-content: space-between; gap: 10px; }
   .poll .win { color: var(--ink); } .poll .lose { color: var(--muted); font-weight: 600; }
-  .track { height: 12px; border-radius: 6px; background: var(--soft); overflow: hidden; display: flex; }
-  .track .sa { background: var(--a); } .track .sb { background: var(--accent); margin-left: auto; }
+  .track { height: 12px; border-radius: 6px; background: var(--soft); overflow: hidden; display: flex; gap: 2px; }
+  .track .sa { background: var(--a); } .track .sb { background: var(--accent); } .track .sc { background: var(--c); }
   .pill { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; font-weight: 800; font-size: 13px; border: 1.5px solid var(--line); color: var(--muted); }
   .pill.b { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
   .pill.a { border-color: var(--a); color: var(--ink); }
+  .pill.c { background: var(--c); border-color: var(--c); color: #fff; }
   .people { display: grid; gap: 6px; }
-  .person { display: grid; grid-template-columns: minmax(0, 1fr) auto 44px; gap: 12px; align-items: center; padding: 6px 8px; border-radius: 8px; }
+  .person { display: grid; grid-template-columns: minmax(0, 1fr) auto 92px; gap: 12px; align-items: center; padding: 6px 8px; border-radius: 8px; }
   .person.me { background: var(--fill); }
   .person .cells { display: flex; gap: 4px; }
   .person .cells i { width: 20px; height: 20px; border-radius: 5px; display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 800; border: 1.5px solid var(--line); color: var(--muted); }
   .person .cells i.b { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
   .person .cells i.a { border-color: var(--a); color: var(--ink); }
+  .person .cells i.c { background: var(--c); border-color: var(--c); color: #fff; }
   .person .sum { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
   .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--muted); }
   .small { font-size: 12px; color: var(--muted); }
@@ -127,14 +129,14 @@
 <body>
 <div class="top">
   <div class="bar">
-    <span class="title">A or B?</span>
+    <span class="title">A, B or C?</span>
     <div class="dots" id="dots" aria-hidden="true"></div>
     <span class="score" id="score"></span>
     <span class="crowd" id="crowd"></span>
     <div class="spacer"></div>
     <div class="seg" role="group" aria-label="Screen size" id="sizes">
       <button data-w="1440" aria-pressed="true">Desktop</button><button data-w="390" aria-pressed="false">Phone</button></div>
-    <div class="seg sync"><button id="sync" aria-pressed="true" title="Scroll both pages together">Scroll together</button></div>
+    <div class="seg sync"><button id="sync" aria-pressed="true" title="Scroll the pages together">Scroll together</button></div>
   </div>
 </div>
 
@@ -158,7 +160,7 @@
     <h1>Last step. Who's voting?</h1>
     <p>Add your name and submit to see how everyone else voted.</p>
     <div class="row">
-      <input id="who" autocomplete="given-name" maxlength="16" placeholder="Your first name" aria-label="Your first name">
+      <input id="who" autocomplete="given-name" maxlength="15" placeholder="Your first name" aria-label="Your first name">
       <button class="primary" id="submit" type="submit">Submit</button>
     </div>
     <p class="small">Your name and picks will be visible to everyone who opens the results.</p>
@@ -173,12 +175,12 @@
     </div>
     <div class="card">
       <h2>How each page split</h2>
-      <div class="legend"><span>Grey is A, blue is B</span><span>The square is your pick</span></div>
+      <div class="legend"><span>Grey is A, blue is B, orange is C</span><span>The square is your pick</span></div>
       <div class="res" id="res"></div>
     </div>
     <div class="card">
       <h2 id="peopleTitle">Everyone's picks</h2>
-      <div class="legend"><span>One square per page, in order</span><span>Filled blue is B, outlined is A, a dot is skipped</span></div>
+      <div class="legend"><span>One square per page, in order</span><span>Outlined is A, blue is B, orange is C, a dot is skipped</span></div>
       <div class="people" id="people"></div>
       <p class="small" id="foot"></p>
     </div>
@@ -206,17 +208,20 @@
   async function num(verb, k, q) {
     try { const r = await fetch(url(verb, k, q)); if (r.ok) return (await r.json()).value || 0; return r.status === 404 ? 0 : null; } catch (e) { return null; }
   }
-  async function read(id) { const [a, b] = await Promise.all([num("get", id + "-a"), num("get", id + "-b")]); return { a, b }; }
+  const KEYS = sides.map((s) => s.key), PICK = [""].concat(KEYS), BASE = PICK.length;
+  async function read(id) { const v = await Promise.all(KEYS.map((k) => num("get", id + "-" + k))); const c = {}; KEYS.forEach((k, i) => { c[k] = v[i]; }); return c; }
+  const known = (c) => Boolean(c) && KEYS.every((k) => c[k] != null);
+  const sum = (c) => KEYS.reduce((n, k) => n + (c[k] || 0), 0);
 
-  const ALPHA = " abcdefghijklmnopqrstuvwxyz0123456789-.'", B3 = 19683;
-  const clean = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9\-.' ]/g, " ").replace(/\s+/g, " ").trim().slice(0, 16);
+  const ALPHA = " abcdefghijklmnopqrstuvwxyz0123456789-.'", B3 = Math.pow(BASE, pairs.length), NX = 6;
+  const clean = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9\-.' ]/g, " ").replace(/\s+/g, " ").trim().slice(0, 15);
   const pack = (s) => [...s].reduce((n, ch, i) => n + Math.max(0, ALPHA.indexOf(ch)) * Math.pow(40, i), 0);
   const unpack = (n, len) => { let s = ""; for (let i = 0; i < len; i++) { s += ALPHA[n % 40]; n = Math.floor(n / 40); } return s; };
-  const ballot = () => pairs.reduce((n, p, i) => n + (mine(p) === "a" ? 1 : mine(p) === "b" ? 2 : 0) * Math.pow(3, i), 0);
+  const ballot = () => pairs.reduce((n, p, i) => n + Math.max(0, PICK.indexOf(mine(p) || "")) * Math.pow(BASE, i), 0);
   function decode(x, y) {
     const v = x - 1, b = v % B3, picks = []; let t = b;
-    for (let i = 0; i < pairs.length; i++) { picks.push(["", "a", "b"][t % 3]); t = Math.floor(t / 3); }
-    const raw = (unpack(Math.floor(v / B3), 7) + (y ? unpack(y - 1, 9) : "")).trim();
+    for (let i = 0; i < pairs.length; i++) { picks.push(PICK[t % BASE]); t = Math.floor(t / BASE); }
+    const raw = (unpack(Math.floor(v / B3), NX) + (y ? unpack(y - 1, 9) : "")).trim();
     return { picks, name: raw ? raw.replace(/(^|[ \-'])([a-z])/g, (m, p, c) => p + c.toUpperCase()) : "Anonymous" };
   }
 
@@ -227,6 +232,7 @@
   }
   meta("started", false); meta("finished", false);
 
+  main.style.setProperty("--n", sides.length);
   $("dots").innerHTML = pairs.map(() => "<i></i>").join("");
   for (const s of sides) {
     const sec = document.createElement("section"); sec.className = "pane";
@@ -266,8 +272,8 @@
   }
   function mine(p) { return store.votes[p.id] && store.votes[p.id].choice; }
   function withCrowd(p) {
-    const c = counts[p.id], m = mine(p); if (!c || !m || c.a == null || c.b == null) return null;
-    const other = m === "a" ? "b" : "a"; return c[m] === c[other] ? null : c[m] > c[other];
+    const c = counts[p.id], m = mine(p); if (!m || !known(c)) return null;
+    const best = Math.max(...KEYS.filter((k) => k !== m).map((k) => c[k])); return c[m] === best ? null : c[m] > best;
   }
   function header() {
     const done = pairs.filter(mine).length, agree = pairs.filter((p) => withCrowd(p) === true).length, voting = $("end").hidden;
@@ -276,7 +282,7 @@
   }
   function paint() {
     const p = pairs[current], m = mine(p), c = counts[p.id];
-    const total = c && c.a != null && c.b != null ? c.a + c.b : null;
+    const total = known(c) ? sum(c) : null;
     for (const s of sides) {
       const el = frames[s.key], b = el.querySelector(".pick");
       el.classList.toggle("mine", m === s.key);
@@ -343,9 +349,9 @@
     for (let attempt = 0; attempt < 2; attempt++) {
       if (!store.n || attempt) { const n = await num("hit", "people-started"); if (n) store.n = n; }
       if (!store.n) break;
-      const x = await num("create", "voter-" + store.n + "-x", "?initializer=" + (1 + ballot() + B3 * pack(store.name.slice(0, 7))));
+      const x = await num("create", "voter-" + store.n + "-x", "?initializer=" + (1 + ballot() + B3 * pack(store.name.slice(0, NX))));
       if (x == null) continue;
-      if (store.name.length > 7) await num("create", "voter-" + store.n + "-y", "?initializer=" + (1 + pack(store.name.slice(7))));
+      if (store.name.length > NX) await num("create", "voter-" + store.n + "-y", "?initializer=" + (1 + pack(store.name.slice(NX))));
       await meta("finished", true); break;
     }
     store.submitted = true; save(); btn.disabled = false; btn.textContent = "Submit";
@@ -353,33 +359,36 @@
   }
   async function results(viewOnly) {
     $("results").hidden = false;
-    const missing = (p) => !counts[p.id] || counts[p.id].a == null || counts[p.id].b == null;
+    const missing = (p) => !known(counts[p.id]);
     for (let round = 0; round < 3 && pairs.some(missing); round++) {
       if (round) await sleep(2500);
       for (const p of pairs) if (missing(p)) { counts[p.id] = await read(p.id); await sleep(150); }
     }
-    const n = { a: 0, b: 0 }; let agree = 0, judged = 0, ta = 0, tb = 0;
+    const n = {}, all = {}; KEYS.forEach((k) => { n[k] = 0; all[k] = 0; }); let agree = 0, judged = 0;
     const res = $("res"); res.innerHTML = "";
     const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
     for (const p of pairs) {
       const m = mine(p), c = counts[p.id] || {}; if (m) n[m]++;
       const w = withCrowd(p); if (w !== null) { judged++; if (w) agree++; }
-      const a = c.a || 0, b = c.b || 0, tot = a + b, pb = tot ? Math.round(100 * b / tot) : 0; ta += a; tb += b;
-      const row = el("div", "r"), poll = el("div", "poll"), track = el("div", "track");
-      const sa = el("i", "sa"), sb = el("i", "sb"); sa.style.width = (tot ? 100 - pb : 0) + "%"; sb.style.width = pb + "%";
-      track.appendChild(sa); track.appendChild(sb);
-      poll.appendChild(el("span", tot && a >= b ? "win" : "lose", tot ? "A " + (100 - pb) + "%" : "A"));
-      poll.appendChild(track);
-      poll.appendChild(el("span", "lb " + (tot && b >= a ? "win" : "lose"), tot ? "B " + pb + "%" : "B"));
+      const tot = sum(c), top = Math.max(...KEYS.map((k) => c[k] || 0));
+      const row = el("div", "r"), poll = el("div", "poll"), nums = el("div", "nums"), track = el("div", "track");
+      for (const sd of sides) {
+        const v = c[sd.key] || 0, pct = tot ? Math.round(100 * v / tot) : 0; all[sd.key] += v;
+        nums.appendChild(el("span", tot && v === top ? "win" : "lose", tot ? sd.short + " " + pct + "%" : sd.short));
+        const seg = el("i", "s" + sd.key); seg.style.width = (tot ? 100 * v / tot : 0) + "%"; if (v) track.appendChild(seg);
+      }
+      poll.appendChild(nums); poll.appendChild(track);
       const name = el("span", "nm", p.name); name.title = tot + (tot === 1 ? " vote" : " votes");
       row.appendChild(name); row.appendChild(poll); row.appendChild(el("span", "pill " + (m || ""), m ? m.toUpperCase() : "·")); res.appendChild(row);
     }
-    const lean = n.b > n.a ? "B" : n.a > n.b ? "A" : null, big = $("big"); big.innerHTML = "";
+    const answered = KEYS.reduce((t, k) => t + n[k], 0), most = Math.max(...KEYS.map((k) => n[k]));
+    const leaders = KEYS.filter((k) => n[k] === most), lean = answered && leaders.length === 1 ? leaders[0].toUpperCase() : null, big = $("big"); big.innerHTML = "";
     const add = (v, t) => { const d = el("div"); d.appendChild(el("b", "", v)); d.appendChild(document.createTextNode(t)); big.appendChild(d); };
-    if (viewOnly && !n.a && !n.b) $("headline").textContent = "The results so far";
-    else { $("headline").textContent = (store.name ? decode(1 + B3 * pack(store.name.slice(0, 7)), store.name.length > 7 ? 1 + pack(store.name.slice(7)) : 0).name + ", you're " : "You're ") + (lean ? "a " + lean + " person." : "split down the middle."); add(n.a + " – " + n.b, "your picks, A to B"); if (judged) add(agree + " of " + judged, "times you were with the crowd"); }
-    if (ta + tb) add(Math.round(100 * tb / (ta + tb)) + "%", "of all " + (ta + tb) + " votes went to B");
-    $("reveal").textContent = cfg.reveal ? "A was: " + cfg.reveal.a + ". B was: " + cfg.reveal.b + "." : "";
+    if (viewOnly && !answered) $("headline").textContent = "The results so far";
+    else { $("headline").textContent = (store.name ? decode(1 + B3 * pack(store.name.slice(0, NX)), store.name.length > NX ? 1 + pack(store.name.slice(NX)) : 0).name + ", you're " : "You're ") + (lean ? "a " + lean + " person." : "split between them."); add(KEYS.map((k) => n[k]).join(" – "), "your picks, " + sides.map((sd) => sd.short).join(" to ")); if (judged) add(agree + " of " + judged, "times you were with the crowd"); }
+    const votes = sum(all);
+    if (votes) { const lead = sides.reduce((x, sd) => (all[sd.key] > all[x.key] ? sd : x), sides[0]); add(Math.round(100 * all[lead.key] / votes) + "%", "of all " + votes + " votes went to " + lead.short); }
+    $("reveal").textContent = cfg.reveal ? sides.map((sd) => sd.short + " was: " + cfg.reveal[sd.key] + ".").join(" ") : "";
     header(); everyone();
   }
   let loading = false;
@@ -395,11 +404,11 @@
       const nm = document.createElement("span"); nm.textContent = v.name + (n === store.n ? " (you)" : "");
       const cells = document.createElement("span"); cells.className = "cells";
       v.picks.forEach((k, i) => { const c = document.createElement("i"); c.className = k; c.textContent = k ? k.toUpperCase() : "·"; c.title = pairs[i].name; cells.appendChild(c); });
-      const sum = document.createElement("span"); sum.className = "sum"; sum.textContent = v.picks.filter((k) => k === "b").length + " B";
-      row.appendChild(nm); row.appendChild(cells); row.appendChild(sum); box.insertBefore(row, note); shown++;
+      const sm = document.createElement("span"); sm.className = "sum"; sm.textContent = sides.map((sd) => v.picks.filter((k) => k === sd.key).length + sd.short).join(" ");
+      row.appendChild(nm); row.appendChild(cells); row.appendChild(sm); box.insertBefore(row, note); shown++;
       $("peopleTitle").textContent = "Everyone's picks · " + shown + " submitted";
       // Longer names keep their tail in a second number; fetch it without blocking the list.
-      if (Math.floor((x - 1) / B3) >= Math.pow(40, 6)) num("get", "voter-" + n + "-y").then((y) => { if (y) nm.textContent = decode(x, y).name + (n === store.n ? " (you)" : ""); });
+      if (Math.floor((x - 1) / B3) >= Math.pow(40, NX - 1)) num("get", "voter-" + n + "-y").then((y) => { if (y) nm.textContent = decode(x, y).name + (n === store.n ? " (you)" : ""); });
     }
     note.textContent = shown ? "" : "Nobody has submitted yet."; if (!note.textContent) note.remove(); loading = false;
   }
@@ -407,7 +416,7 @@
   function onKey(e) {
     if (!$("end").hidden || (e.target && e.target.closest && e.target.closest("input,textarea")) || e.metaKey || e.ctrlKey || e.altKey) return;
     const k = e.key.toLowerCase();
-    if (k === "a" || k === "1") vote("a"); else if (k === "b" || k === "2") vote("b");
+    const hit = sides.findIndex((sd, i) => k === sd.key || k === String(i + 1)); if (hit >= 0) vote(sides[hit].key);
     else if (k === "arrowright" || k === "enter") next(); else if (k === "arrowleft" && current > 0) show(current - 1);
   }
   $("back").addEventListener("click", () => current > 0 && show(current - 1));

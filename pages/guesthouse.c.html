@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Apartments, a Handful of Villas, One Host Who Answers · Casa Alisio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=Karla:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#0E4D5C;--secondary:#E9B98A;--accent:#E2552E;--bg:#F7F1E6;--text:#1F2A2C;--wrap:1240px;--gut:clamp(20px,5vw,64px)}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:hidden;max-width:100%}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Karla,sans-serif;font-size:clamp(16px,1.1vw,18px);line-height:1.6}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:Fraunces,serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:-.02em}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gut)}
+section{padding-block:clamp(72px,10vw,140px)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fff;font-weight:600;text-decoration:none;padding:15px 24px;border-radius:999px;border:0;font:600 16px Karla,sans-serif;cursor:pointer;transition:transform .2s,box-shadow .2s;min-height:48px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(226,85,46,.3)}
+.btn.ghost{background:transparent;color:var(--primary);border:1.5px solid var(--primary)}
+.link{font-weight:600;text-underline-offset:5px}
+/* header */
+header{position:absolute;top:0;left:0;right:0;z-index:20}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:18px;color:#fff}
+.brand{font-family:Fraunces,serif;font-size:22px;font-weight:700;text-decoration:none;white-space:nowrap}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{text-decoration:none;font-weight:500}
+.nav .btn{padding:11px 18px;min-height:44px;font-size:15px;white-space:nowrap}
+@media(max-width:860px){.nav ul{display:none}}
+@media(max-width:400px){.brand{font-size:18px}.nav .btn{padding:10px 14px;font-size:14px}}
+/* hero */
+#hero{position:relative;min-height:100svh;padding:0;display:flex;align-items:flex-end;color:#fff}
+#hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%}
+#hero::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,22,24,.82) 0%,rgba(10,22,24,.55) 45%,rgba(10,22,24,.25) 75%,rgba(10,22,24,.45) 100%);z-index:1}
+#hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:clamp(48px,9vh,110px);padding-top:120px}
+#hero h1{font-size:clamp(2.6rem,8.2vw,7.4rem);font-weight:300;max-width:14ch;letter-spacing:-.035em}
+#hero h1 em{font-style:italic;color:var(--secondary)}
+#hero p{font-size:clamp(1.05rem,1.6vw,1.35rem);max-width:40ch;margin:24px 0 32px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:22px;align-items:center}
+.hero-actions .link{color:#fff}
+/* key */
+.key-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:start}
+.key-grid h2{font-size:clamp(2rem,4.4vw,3.6rem)}
+.lead{font-size:clamp(1.15rem,1.6vw,1.4rem);font-family:Fraunces,serif;font-weight:300;margin:26px 0}
+.photos{position:relative;padding-bottom:18%}
+.photos .env{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.photos .fob{position:absolute;width:42%;aspect-ratio:1;object-fit:cover;right:-2%;bottom:0;border:8px solid var(--bg);border-radius:4px;box-shadow:0 20px 40px rgba(0,0,0,.15)}
+.notes{margin-top:40px;border-top:1px solid rgba(31,42,44,.2)}
+.notes h3{font-size:1.1rem;font-style:italic;font-weight:400;margin:18px 0 6px;color:var(--primary)}
+.notes ol{list-style:none;padding:0;margin:0}
+.notes li{display:grid;grid-template-columns:72px 1fr;gap:14px;padding:14px 0;border-bottom:1px dashed rgba(31,42,44,.2)}
+.notes li b{font-family:Fraunces,serif;font-weight:400;font-style:italic;color:var(--accent)}
+@media(max-width:820px){.key-grid{grid-template-columns:1fr}}
+/* fob label */
+.fob-tag{display:inline-flex;align-items:center;gap:10px;background:var(--secondary);color:var(--text);padding:8px 16px 8px 10px;border-radius:999px 8px 8px 999px;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.fob-tag i{width:14px;height:14px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px var(--primary)}
+/* stays */
+#stays{background:#fff8ee}
+.stays-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:56px}
+.stays-head h2{font-size:clamp(2.2rem,5vw,4.2rem)}
+.stay{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,64px);align-items:center;margin-bottom:80px}
+.stay.flip{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.stay.flip .stay-img{order:2}
+.stay-img img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.stay h3{font-size:clamp(1.8rem,3.4vw,2.8rem);margin:16px 0 10px}
+.amen{list-style:none;padding:0;margin:18px 0 28px}
+.amen li{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(31,42,44,.12)}
+.amen svg{width:20px;height:20px;flex:none;stroke:var(--primary);fill:none;stroke-width:1.6}
+@media(max-width:820px){.stay,.stay.flip{grid-template-columns:1fr}.stay.flip .stay-img{order:0}}
+/* enquiry */
+.enquiry{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(28px,4vw,60px);background:var(--bg);border-radius:6px;padding:clamp(24px,4vw,52px);box-shadow:0 2px 0 rgba(31,42,44,.06)}
+.enquiry h3{font-size:clamp(1.6rem,2.8vw,2.2rem)}
+.preview{font-family:Fraunces,serif;font-style:italic;font-weight:300;background:#fff;padding:20px;border-left:3px solid var(--secondary);margin-top:20px;font-size:1.05rem}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+input,select,textarea{font:inherit;font-weight:400;padding:12px;border:1px solid rgba(31,42,44,.3);border-radius:4px;background:#fff;width:100%;min-width:0;color:var(--text)}
+.full{grid-column:1/-1}
+.form-note{font-size:14px;margin:0;opacity:.8}
+#out{display:none;grid-column:1/-1;background:#fff;padding:18px;border-radius:4px;border:1px solid var(--secondary)}
+#out pre{white-space:pre-wrap;font:inherit;margin:8px 0 14px}
+@media(max-width:820px){.enquiry{grid-template-columns:1fr}}
+@media(max-width:480px){form{grid-template-columns:1fr}}
+/* villas */
+#villas{background:var(--primary);color:var(--bg)}
+#villas h2{font-size:clamp(2.4rem,6vw,5.4rem);font-style:italic;font-weight:300;max-width:16ch}
+#villas .intro{max-width:52ch;margin:22px 0 56px;opacity:.9}
+.mosaic{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px;align-items:end}
+.villa img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.villa.small{margin-bottom:60px}
+.villa h3{font-size:1.6rem;margin:18px 0 6px;color:var(--secondary)}
+.villa p{margin:0;opacity:.9}
+#villas .btn{margin-top:48px}
+@media(max-width:760px){.mosaic{grid-template-columns:1fr}.villa.small{margin-bottom:0}}
+/* letter */
+#welcome-letter .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(30px,5vw,90px);align-items:start}
+#welcome-letter h2{font-size:clamp(2rem,4vw,3.4rem)}
+.letter{background:#fffdf8;padding:clamp(28px,5vw,64px);box-shadow:0 30px 60px rgba(31,42,44,.12);transform:rotate(-.6deg);font-family:Fraunces,serif;font-weight:300;font-size:clamp(1.02rem,1.3vw,1.18rem);line-height:1.7}
+.letter p{margin:0 0 1em}
+.letter .sig{font-style:italic;font-size:1.5em;color:var(--primary)}
+.letter .ps{font-size:.9em;border-top:1px solid rgba(31,42,44,.15);padding-top:1em}
+@media(max-width:820px){#welcome-letter .wrap{grid-template-columns:1fr}.letter{transform:none}}
+/* guestbook */
+#guestbook{background:var(--secondary)}
+#guestbook .wrap{max-width:980px;text-align:center}
+#guestbook blockquote{margin:0;font-family:Fraunces,serif;font-style:italic;font-weight:300;font-size:clamp(2rem,5.4vw,4.4rem);line-height:1.12;letter-spacing:-.02em}
+#guestbook cite{display:block;margin-top:24px;font-style:normal;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+#guestbook .link{display:inline-block;margin-top:36px;font-size:1.1rem}
+/* team */
+.team{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(30px,5vw,80px);align-items:center}
+.team img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+.team h2{font-size:clamp(2.2rem,5vw,4rem);margin-bottom:34px}
+.role{padding:24px 0;border-top:1px solid rgba(31,42,44,.18)}
+.role h3{font-size:1.5rem;margin:12px 0 6px}
+@media(max-width:780px){.team{grid-template-columns:1fr}.team img{max-height:70vh}}
+/* close */
+#close{position:relative;color:#fff;background:#1a2a2c url(img/guesthouse.c5.environment.jpg) center/cover no-repeat;text-align:center}
+#close::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(14,30,34,.6),rgba(14,30,34,.78))}
+#close .wrap{position:relative}
+#close h2{font-size:clamp(2.2rem,6vw,5rem);font-weight:300;max-width:18ch;margin:0 auto 32px}
+.close-actions{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+#close .ghost{color:#fff;border-color:#fff}
+footer{padding:28px 0;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+.rv{transition:opacity .7s ease-out,transform .7s ease-out}
+.rv.pre{opacity:0;transform:translateY(32px)}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap nav">
+<a class="brand" href="#hero">Casa Alisio</a>
+<ul><li><a href="#the-key">The key</a></li><li><a href="#stays">Stays</a></li><li><a href="#villas">Villas</a></li><li><a href="#team">Hosts</a></li></ul>
+<a class="btn" href="#enquire" data-enquire>Ask about your dates</a>
+</div>
+</header>
+
+<section id="hero">
+<img src="img/guesthouse.c5.hero.jpg" alt="A shaded wooden veranda with a turquoise Caribbean sea beyond">
+<div class="wrap">
+<h1 class="rv">Your key is waiting on the <em>veranda.</em></h1>
+<p class="rv">Two apartments and a few villas, all booked directly with the host.</p>
+<div class="hero-actions rv">
+<a class="btn" href="#enquire" data-enquire>Ask about your dates</a>
+<a class="link" href="#stays">See the stays</a>
+</div>
+</div>
+</section>
+
+<section id="the-key">
+<div class="wrap key-grid">
+<div class="rv">
+<span class="fob-tag"><i></i>Every stay starts here</span>
+<h2 style="margin-top:22px">A key on a painted wooden fob.</h2>
+<p class="lead">Each door at Casa Alisio has its own key, tied to a hand-painted fob with its number. You'll find yours on the veranda table, beside a glass and a note.</p>
+<p>The island is small and slow. The beach is a four-minute walk down a sandy lane, and the trade winds — the <em>alisios</em> the house is named for — come off the sea every afternoon and cool the rooms better than any machine.</p>
+<div class="notes">
+<h3>From the veranda — the host's notes</h3>
+<ol>
+<li><b>7:00</b><span>Morning sea swim. The water is glass-flat before the wind picks up; go left at the end of the lane.</span></li>
+<li><b>8:30</b><span>The fish market at the harbour. Ask for whatever came in that night and they'll clean it for you.</span></li>
+<li><b>17:45</b><span>The sunset spot: the low wall past the church. Bring something cold.</span></li>
+</ol>
+</div>
+</div>
+<div class="photos rv">
+<img class="env" src="img/guesthouse.c5.environment.jpg" alt="The sandy lane down to the beach, palms bending in the trade wind">
+<img class="fob" src="img/guesthouse.c5.key-fob.jpg" alt="A brass key on a hand-painted wooden fob resting on a wooden table">
+</div>
+</div>
+</section>
+
+<section id="stays">
+<div class="wrap">
+<div class="stays-head rv">
+<h2>Two keys,<br>two apartments.</h2>
+<p style="max-width:38ch;margin:0">Both sit in the same old house above the lane, each with its own door and its own outdoor space. Write to the host about the one that fits.</p>
+</div>
+
+<article class="stay rv">
+<div class="stay-img"><img src="img/guesthouse.c5.apt-one-bed.jpg" alt="The one-bedroom apartment: bright room with linen bed and shuttered window"></div>
+<div>
+<span class="fob-tag"><i></i>Key 1</span>
+<h3>The One-Bedroom</h3>
+<p>For two. A cool, high-ceilinged room and a small terrace that catches the morning sun.</p>
+<ul class="amen">
+<li><svg viewBox="0 0 24 24"><path d="M3 18v-6h18v6M3 12V7h8v5M3 18v2M21 18v2"/></svg>1 bedroom, queen bed · sleeps 2</li>
+<li><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7l14 10M19 7L5 17"/></svg>Air conditioning in the bedroom</li>
+<li><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M4 10h16M8 6h2"/></svg>Full kitchen with gas hob and fridge</li>
+<li><svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0120 0M5 13a10 10 0 0114 0M9 17a4 4 0 016 0"/></svg>Fast Wi-Fi</li>
+<li><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21h16M12 12v9"/></svg>Private terrace with table for two</li>
+</ul>
+<a class="btn" href="#enquire" data-enquire data-stay="The One-Bedroom">Email the host about the One-Bedroom</a>
+</div>
+</article>
+
+<article class="stay flip rv">
+<div class="stay-img"><img src="img/guesthouse.c5.apt-two-bed.jpg" alt="The two-bedroom apartment: living space opening onto a shaded veranda"></div>
+<div>
+<span class="fob-tag"><i></i>Key 2</span>
+<h3>The Two-Bedroom</h3>
+<p>For a small family or two couples. The big veranda is where everyone ends up at dinner.</p>
+<ul class="amen">
+<li><svg viewBox="0 0 24 24"><path d="M3 18v-6h18v6M3 12V7h8v5M3 18v2M21 18v2"/></svg>2 bedrooms (queen + twins) · sleeps 4</li>
+<li><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7l14 10M19 7L5 17"/></svg>Air conditioning in both bedrooms</li>
+<li><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M4 10h16M8 6h2"/></svg>Full kitchen with oven and dining table</li>
+<li><svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0120 0M5 13a10 10 0 0114 0M9 17a4 4 0 016 0"/></svg>Fast Wi-Fi</li>
+<li><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21h16M12 12v9"/></svg>Wide shaded veranda with sea glimpse</li>
+</ul>
+<a class="btn" href="#enquire" data-enquire data-stay="The Two-Bedroom">Email the host about the Two-Bedroom</a>
+</div>
+</article>
+
+<div class="enquiry rv" id="enquire">
+<div>
+<h3>What to write</h3>
+<p>Three things help the host answer in one reply: your dates, how many of you, and roughly when you'll land.</p>
+<div class="preview">"Hello — we'd love Key 2 from 14 to 24 March, two adults and a seven-year-old, landing around 4 pm. Is it free?"</div>
+</div>
+<form id="enq">
+<label class="full">Which key?
+<select name="stay" id="stay"><option>The One-Bedroom</option><option>The Two-Bedroom</option><option>A managed villa</option><option>Not sure yet — suggest one</option></select></label>
+<label>Arriving<input type="date" name="from" required></label>
+<label>Leaving<input type="date" name="to" required></label>
+<label>Guests<input type="number" name="guests" min="1" max="12" value="2" required></label>
+<label>Arrival time<input type="text" name="arrival" placeholder="e.g. around 4 pm"></label>
+<label>Your name<input type="text" name="name" required autocomplete="name"></label>
+<label>Your email<input type="email" name="email" required autocomplete="email"></label>
+<label class="full">Anything else<textarea name="msg" rows="3"></textarea></label>
+<p class="form-note full" id="fnote">The host replies to the email address you give here.</p>
+<button class="btn full" type="submit" id="sendBtn">Write to the host</button>
+<div id="out" role="status"></div>
+</form>
+</div>
+</div>
+</section>
+
+<section id="villas">
+<div class="wrap">
+<h2 class="rv">Keys we hold for neighbours.</h2>
+<p class="intro rv">A few owners nearby trust us with their houses. Same welcome, same note on the table, same person answering when you write — just more room and a pool.</p>
+<div class="mosaic">
+<div class="villa rv"><img src="img/guesthouse.c5.villa-pool.jpg" alt="A whitewashed pool villa with loungers under palms">
+<h3>The pool villas</h3><p>Single-storey houses around a private pool, three to four bedrooms, a short drive from the beach. Made for long lazy weeks.</p></div>
+<div class="villa small rv"><img src="img/guesthouse.c5.villa-hillside.jpg" alt="A hillside villa terrace looking out over the bay">
+<h3>The hillside villas</h3><p>Up the slope with the breeze and the whole bay below. Steps, views, and the quietest nights on the island.</p></div>
+</div>
+<a class="btn rv" href="#enquire" data-enquire data-stay="A managed villa">Ask which villas are free for your dates</a>
+</div>
+</section>
+
+<section id="welcome-letter">
+<div class="wrap">
+<div class="rv">
+<h2>The note on the table.</h2>
+<p style="margin-top:22px">Every guest finds one beside their key — written for your stay, in pen. Here's the kind of thing it says.</p>
+</div>
+<article class="letter rv" aria-label="Sample welcome letter">
+<p>Welcome — you made it.</p>
+<p>Your key is on its fob in the blue bowl; it opens the gate and your door. If you go out, hang it on the hook inside the shutter.</p>
+<p>The air conditioning remote is in the bedside drawer. Set it to 24 and close the shutters by day — the house stays cool. Most nights you'll find the trade wind is enough.</p>
+<p>Bread: the bakery on the corner opens at 6:30. The coconut rolls go first.</p>
+<p>Tonight, walk down to the low wall past the church at quarter to six. Sit, don't talk much. You'll see why.</p>
+<p class="sig">— your host at Casa Alisio</p>
+<p class="ps">P.S. Anything at all, message me. I'm two streets away.</p>
+</article>
+</div>
+</section>
+
+<section id="guestbook">
+<div class="wrap rv">
+<blockquote>"You'll find the key, a note, and someone who answers when you write."</blockquote>
+<cite>The promise on every arrival note · Casa Alisio</cite>
+<a class="link" id="gbLink" href="#close">Read what guests have written</a>
+</div>
+</section>
+
+<section id="team">
+<div class="wrap team">
+<img class="rv" src="img/guesthouse.c5.host.jpg" alt="The host of Casa Alisio standing at the garden gate">
+<div class="rv">
+<h2>Who holds the keys</h2>
+<div class="role"><span class="fob-tag"><i></i>The host</span>
+<h3>Meets you on arrival</h3>
+<p>Answers every message personally, hands over the keys or leaves them on the veranda if you land late, and writes your note.</p></div>
+<div class="role"><span class="fob-tag"><i></i>House &amp; repairs</span>
+<h3>Fixes things the same day</h3>
+<p>Keeps the apartments and villas fresh between guests and comes by the same day if a tap drips or the AC sulks.</p></div>
+</div>
+</div>
+</section>
+
+<section id="close">
+<div class="wrap rv">
+<h2>Tell us your dates, we'll tell you which key.</h2>
+<div class="close-actions">
+<a class="btn" href="#enquire" data-enquire>Email the host about your dates</a>
+<a class="btn ghost" id="waBtn" href="#enquire" data-enquire>Message the host on WhatsApp</a>
+</div>
+<p style="margin-top:26px">Booking direct with Casa Alisio — a real person reads and replies.</p>
+</div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Casa Alisio</span><span>Two apartments, a handful of villas, one host who answers.</span></div></footer>
+
+<script>
+// Owner settings: fill these in to send straight to the host.
+var HOST_EMAIL = "";      // e.g. host@example.com
+var WHATSAPP = "";        // e.g. 15551234567 (digits only)
+var LISTING_URL = "";     // existing listing profile URL
+
+(function(){
+  var sel=document.getElementById('stay');
+  document.querySelectorAll('[data-enquire]').forEach(function(a){
+    a.addEventListener('click',function(){var s=a.getAttribute('data-stay');if(s)sel.value=s;});
+  });
+  if(WHATSAPP){var w=document.getElementById('waBtn');w.href='https://wa.me/'+WHATSAPP;w.removeAttribute('data-enquire');w.target='_blank';w.rel='noopener';}
+  if(LISTING_URL){var g=document.getElementById('gbLink');g.href=LISTING_URL;g.target='_blank';g.rel='noopener';}
+  if(!HOST_EMAIL){document.getElementById('sendBtn').textContent='Prepare my note to the host';
+    document.getElementById('fnote').textContent='We\'ll put your note together so you can copy it and send it to the host; the host replies to the email you give here.';}
+  document.getElementById('enq').addEventListener('submit',function(e){
+    e.preventDefault();var f=e.target,d=new FormData(f);
+    var subj='Casa Alisio enquiry: '+d.get('stay');
+    var body='Hello,\n\nI\'d like to ask about '+d.get('stay')+'.\nDates: '+d.get('from')+' to '+d.get('to')+'\nGuests: '+d.get('guests')+'\nArrival time: '+(d.get('arrival')||'not sure yet')+'\n'+(d.get('msg')?'\n'+d.get('msg')+'\n':'')+'\nThank you,\n'+d.get('name')+'\n'+d.get('email');
+    if(HOST_EMAIL){location.href='mailto:'+HOST_EMAIL+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);return;}
+    var o=document.getElementById('out');o.style.display='block';o.innerHTML='';
+    var h=document.createElement('strong');h.textContent='Your note is ready to copy:';
+    var p=document.createElement('pre');p.textContent='Subject: '+subj+'\n\n'+body;
+    var b=document.createElement('button');b.type='button';b.className='btn';b.textContent='Copy my note';
+    b.onclick=function(){if(navigator.clipboard){navigator.clipboard.writeText(p.textContent).then(function(){b.textContent='Copied';},function(){b.textContent='Select the text above to copy';});}};
+    o.append(h,p,b);
+  });
+  // reveal (enhancement only)
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+  var els=[].slice.call(document.querySelectorAll('.rv'));
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.remove('pre');io.unobserve(x.target);}});},{threshold:.12});
+  els.forEach(function(el,i){var r=el.getBoundingClientRect();if(r.top>innerHeight){el.classList.add('pre');el.style.transitionDelay=(i%3)*0.12+'s';io.observe(el);}});
+  setTimeout(function(){els.forEach(function(el){el.classList.remove('pre');});},2500);
+})();
+</script>
+</body>
+</html>

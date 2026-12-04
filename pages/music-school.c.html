@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pick an instrument. Book your first lesson. — Open Strings Music School</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=Work%20Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#1f2a44;--secondary:#b5562f;--accent:#e8b33a;--bg:#f6efe3;--text:#1b1a17;--rule:rgba(27,26,23,.18);--paper:#fbf7ef}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:hidden;max-width:100%}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Work Sans",sans-serif;font-size:17px;line-height:1.6}
+img{display:block;max-width:100%}
+h1,h2,h3,h4{font-family:Fraunces,serif;margin:0;line-height:1.05}
+a{color:inherit}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(20px,5vw,64px)}
+section{padding-block:clamp(72px,10vw,136px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--accent);color:var(--text);font-weight:600;text-decoration:none;padding:15px 26px;border-radius:3px;border:0;font-family:inherit;font-size:16px;cursor:pointer;transition:transform .2s,box-shadow .2s;min-height:48px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(31,42,68,.2)}
+.btn:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--secondary);outline-offset:3px}
+/* header */
+header.site{position:absolute;top:0;left:0;right:0;z-index:20;color:#fff}
+header .row{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:18px}
+.brand{font-family:Fraunces,serif;font-weight:700;font-size:20px;text-decoration:none;white-space:nowrap}
+.brand i{font-weight:300;color:var(--accent)}
+nav.links{display:flex;gap:28px;margin-left:auto;margin-right:32px}
+nav.links a{text-decoration:none;font-size:15px;font-weight:500;opacity:.9}
+nav.links a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+header .btn{padding:11px 18px;font-size:15px;min-height:42px}
+@media(max-width:860px){nav.links{display:none}}
+@media(max-width:420px){.brand{font-size:16px;white-space:normal;line-height:1.1}header .btn{padding:10px 12px;font-size:14px}}
+/* hero */
+#hero{position:relative;min-height:100svh;padding:0;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+#hero .bg{position:absolute;inset:0}
+#hero .bg img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+#hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,18,28,.82) 0%,rgba(15,18,28,.6) 50%,rgba(15,18,28,.2) 100%),linear-gradient(0deg,rgba(15,18,28,.75) 0%,rgba(15,18,28,0) 55%)}
+#hero .wrap{position:relative;width:100%;padding-block:140px clamp(56px,8vw,96px)}
+.programme-line{font-family:Fraunces,serif;font-style:italic;font-weight:300;font-size:clamp(16px,1.6vw,20px);color:#f3dfb4;margin:0 0 18px}
+#hero h1{font-weight:400;font-size:clamp(42px,8.2vw,124px);letter-spacing:-.025em;line-height:.98;max-width:13ch}
+#hero h1 em{font-weight:300;color:#fff}
+#hero .sub{font-size:clamp(17px,1.6vw,21px);max-width:44ch;margin:26px 0 34px;color:#f4ede0}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
+.textlink{font-weight:500;text-underline-offset:6px;text-decoration-thickness:1px}
+/* instruments — programme */
+#instruments{background:var(--paper)}
+.prog-head{text-align:center;border-bottom:1px solid var(--rule);padding-bottom:40px;margin-bottom:24px}
+.prog-head .kicker{font-family:Fraunces,serif;font-style:italic;color:var(--secondary);font-size:18px}
+.prog-head h2{font-size:clamp(36px,5.5vw,72px);font-weight:400;letter-spacing:-.02em;margin:10px 0 14px}
+.prog-head p{max-width:56ch;margin:0 auto;color:#4a463e}
+.mvt-group{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);padding-block:clamp(40px,6vw,72px);border-bottom:1px solid var(--rule);align-items:start}
+.mvt-group:nth-of-type(even) .photo{order:2}
+.mvt-group .photo{position:sticky;top:24px}
+.mvt-group .photo img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:2px}
+.mvt-group .photo figcaption{font-size:13px;color:#6a645a;margin-top:10px;font-style:italic}
+.mvt{padding-block:22px;border-top:1px dotted var(--rule)}
+.mvt:first-child{border-top:0;padding-top:0}
+.mvt-title{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.mvt-title .num{font-family:Fraunces,serif;font-size:clamp(28px,3vw,40px);color:var(--secondary);font-weight:300;min-width:2.2ch}
+.mvt-title h3{font-size:clamp(26px,3vw,38px);font-weight:700}
+.mvt-title .tempo{font-family:Fraunces,serif;font-style:italic;color:#6a645a;font-size:17px}
+.mvt dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 28px;margin:16px 0 18px}
+.mvt dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--primary)}
+.mvt dd{margin:4px 0 0;font-size:16px}
+.btn-line{display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid var(--primary);color:var(--primary);padding:10px 16px;font-family:inherit;font-weight:600;font-size:15px;border-radius:3px;cursor:pointer;text-decoration:none;min-height:44px;transition:background .2s,color .2s}
+.btn-line:hover{background:var(--primary);color:#fff}
+@media(max-width:860px){.mvt-group{grid-template-columns:minmax(0,1fr)}.mvt-group:nth-of-type(even) .photo{order:0}.mvt-group .photo{position:static}.mvt dl{grid-template-columns:minmax(0,1fr)}}
+/* first lesson */
+#first-lesson .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:center}
+#first-lesson .ph img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:2px}
+#first-lesson h2{font-size:clamp(34px,4.8vw,64px);font-weight:400;letter-spacing:-.02em}
+#first-lesson h2 em{font-weight:300;color:var(--secondary)}
+#first-lesson .lede{margin:16px 0 36px;max-width:50ch;color:#4a463e}
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:46px;top:8px;bottom:8px;width:1px;background:var(--rule)}
+.timeline li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;padding-bottom:28px;position:relative}
+.timeline .t{font-family:Fraunces,serif;font-weight:700;font-size:15px;color:var(--primary);background:var(--bg);text-align:center;padding:4px 0;position:relative;z-index:1;align-self:start;border:1px solid var(--primary);border-radius:20px}
+.timeline h3{font-size:22px;font-weight:700;margin-bottom:4px}
+.timeline p{margin:0;font-size:16px;color:#3c3934}
+@media(max-width:860px){#first-lesson .grid{grid-template-columns:minmax(0,1fr)}#first-lesson .ph img{aspect-ratio:4/5;max-height:560px}}
+@media(max-width:420px){.timeline li{grid-template-columns:72px minmax(0,1fr)}.timeline::before{left:36px}}
+/* practice card */
+#practice-card{background:var(--primary);color:#f4ede0}
+#practice-card .grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,6vw,88px);align-items:center}
+#practice-card h2{font-size:clamp(34px,4.5vw,60px);font-weight:400;color:#fff}
+#practice-card .intro p{color:#d9d3c6;max-width:40ch}
+#practice-card .intro .note{font-family:Fraunces,serif;font-style:italic;font-size:20px;color:var(--accent);border-left:2px solid var(--accent);padding-left:16px;margin-top:28px}
+.card{background:var(--paper);color:var(--text);padding:clamp(22px,4vw,44px);border-radius:3px;box-shadow:0 30px 60px rgba(0,0,0,.35);transform:rotate(-1deg)}
+.card-top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;border-bottom:2px solid var(--text);padding-bottom:12px}
+.card-top h3{font-size:clamp(22px,2.6vw,30px)}
+.card-top span{font-size:13px;font-style:italic;font-family:Fraunces,serif;color:#6a645a}
+.chords{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0}
+.chord{text-align:center}
+.chord h4{font-size:26px;margin-bottom:6px}
+.chord svg{width:100%;max-width:130px;height:auto}
+.chord p{font-size:12px;margin:4px 0 0;color:#6a645a}
+.strum{background:#efe5d2;padding:14px 16px;border-radius:2px;margin-bottom:22px}
+.strum .lab{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--primary)}
+.strum .pat{font-family:Fraunces,serif;font-weight:700;font-size:clamp(22px,3.6vw,36px);letter-spacing:.08em;word-spacing:.2em;margin-top:4px;overflow-wrap:anywhere}
+.strum .beats{font-size:13px;color:#6a645a}
+.routine{list-style:none;padding:0;margin:0}
+.routine li{display:flex;gap:14px;padding:8px 0;border-top:1px dotted var(--rule);font-size:15px}
+.routine b{font-family:Fraunces,serif;min-width:4.5ch;color:var(--secondary)}
+@media(max-width:860px){#practice-card .grid{grid-template-columns:minmax(0,1fr)}.card{transform:none}}
+/* proof */
+#proof{padding-bottom:0}
+#proof .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:48px}
+#proof h2{font-size:clamp(34px,4.6vw,60px);font-weight:400;letter-spacing:-.02em}
+#proof .head p{color:#4a463e;max-width:48ch;margin:0}
+.faculty{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:0;border-top:2px solid var(--text)}
+.fac{padding:28px 24px 28px 0;border-bottom:1px solid var(--rule)}
+.fac+.fac{padding-left:24px;border-left:1px solid var(--rule)}
+.fac.lead{grid-row:span 2}
+.fac.lead h3{font-size:clamp(26px,3vw,36px)}
+.fac h3{font-size:22px;margin-bottom:8px}
+.fac .fam{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--secondary);margin-bottom:8px}
+.fac p{margin:0;font-size:15.5px;color:#3c3934}
+.fac.lead p{font-size:17px}
+.fac svg{width:24px;height:24px;stroke:var(--secondary);fill:none;stroke-width:1.6;margin-bottom:12px}
+@media(max-width:860px){#proof .head{grid-template-columns:minmax(0,1fr)}.faculty{grid-template-columns:minmax(0,1fr)}.fac,.fac+.fac{padding:22px 0;border-left:0}.fac.lead{grid-row:auto}}
+.recital{position:relative;margin-top:clamp(64px,9vw,120px);min-height:clamp(420px,62vw,720px);background-image:url(img/music-school.c5.recital.jpg);background-size:cover;background-position:center 40%;display:flex;align-items:flex-end;color:#fff}
+@media(min-width:900px) and (prefers-reduced-motion:no-preference){.recital{background-attachment:fixed}}
+.recital::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,18,28,.85) 0%,rgba(15,18,28,.45) 45%,rgba(15,18,28,.1) 100%)}
+.recital .wrap{position:relative;width:100%;padding-block:48px}
+.recital p.big{font-family:Fraunces,serif;font-style:italic;font-weight:300;font-size:clamp(28px,4.4vw,58px);line-height:1.1;margin:0;max-width:20ch}
+.recital p.small{margin:14px 0 0;max-width:52ch;color:#ece4d4}
+/* choose */
+#choose h2{font-size:clamp(34px,4.6vw,60px);font-weight:400;text-align:center}
+#choose .lede{text-align:center;max-width:52ch;margin:14px auto 52px;color:#4a463e}
+.compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.plan{background:var(--paper);border-radius:4px;padding:clamp(26px,4vw,44px);box-shadow:0 2px 0 var(--rule),0 18px 40px rgba(31,42,68,.08);display:flex;flex-direction:column}
+.plan.adult{background:#fff8ea;border-top:4px solid var(--secondary)}
+.plan.child{border-top:4px solid var(--primary)}
+.plan .who{font-family:Fraunces,serif;font-style:italic;color:var(--secondary)}
+.plan h3{font-size:clamp(28px,3.4vw,42px);margin:6px 0 10px}
+.plan ul{list-style:none;padding:0;margin:18px 0 28px;flex:1}
+.plan li{display:flex;gap:12px;padding:10px 0;border-top:1px dotted var(--rule);font-size:16px}
+.plan li svg{flex:0 0 20px;width:20px;height:20px;stroke:var(--secondary);fill:none;stroke-width:2;margin-top:3px}
+.rates{font-size:14px;color:#5a554c;margin:14px 0 0}
+@media(max-width:760px){.compare{grid-template-columns:minmax(0,1fr)}}
+/* signup */
+#signup{background:var(--secondary);color:#fff}
+#signup .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,88px);align-items:start}
+#signup h2{font-size:clamp(38px,6vw,84px);font-weight:400;letter-spacing:-.02em;line-height:1}
+#signup h2 em{font-weight:300}
+#signup .intro p{color:#fbeee4;max-width:42ch}
+form{background:var(--paper);color:var(--text);padding:clamp(22px,4vw,40px);border-radius:4px}
+.field{margin-bottom:16px}
+.field label,.field legend{display:block;font-size:13px;font-weight:600;letter-spacing:.04em;margin-bottom:6px;color:var(--primary)}
+.field input,.field select{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #b9b0a0;border-radius:3px;background:#fff;color:var(--text);min-height:48px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+fieldset{border:0;padding:0;margin:0}
+.days{display:flex;flex-wrap:wrap;gap:8px}
+.days label{display:inline-flex;align-items:center;gap:6px;font-weight:500;font-size:15px;border:1px solid #b9b0a0;border-radius:3px;padding:8px 12px;cursor:pointer;color:var(--text);letter-spacing:0;margin:0;background:#fff}
+.days input{accent-color:var(--primary)}
+.submit-row{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;margin-top:22px}
+.submit-row p{margin:0;font-size:14px;color:#4a463e;flex:1 1 200px}
+.status{margin-top:16px;padding:14px 16px;border-radius:3px;font-size:15px;display:none}
+.status.ok{display:block;background:#e5efe0;color:#1f3b1a}
+.status.err{display:block;background:#f7e1d8;color:#6a2410}
+.error-msg{color:#9a3a14;font-size:13px;margin-top:4px;display:none}
+.invalid .error-msg{display:block}
+.invalid input,.invalid select{border-color:#9a3a14}
+@media(max-width:860px){#signup .grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.two{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--text);color:#cfc8ba;padding-block:40px;font-size:13px}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer .brand{color:#fff;font-size:18px}
+.reveal-init{opacity:0;transform:translateY(32px)}
+.reveal-on{opacity:1;transform:none;transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1)}
+@media(prefers-reduced-motion:reduce){.reveal-init{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap row">
+    <a class="brand" href="#hero">Open Strings <i>Music School</i></a>
+    <nav class="links" aria-label="Primary">
+      <a href="#instruments">The programme</a>
+      <a href="#first-lesson">First lesson</a>
+      <a href="#practice-card">Practice card</a>
+      <a href="#choose">Children &amp; adults</a>
+    </nav>
+    <a class="btn" href="#signup">Book a first lesson</a>
+  </div>
+</header>
+
+<main>
+<section id="hero">
+  <div class="bg"><img src="img/music-school.c5.hero.jpg" alt="A warm teaching room at dusk at Open Strings Music School, a guitar, cello and piano resting under lamplight"></div>
+  <div class="wrap">
+    <p class="programme-line">Open Strings Music School · tonight's programme: yours</p>
+    <h1 class="hero-anim">Pick an instrument. <em>Book your first lesson.</em></h1>
+    <p class="sub hero-anim">Guitar, bass, strings, winds, piano and voice — one-to-one, at your pace.</p>
+    <div class="hero-ctas hero-anim">
+      <a class="btn" href="#signup">Book a first lesson</a>
+      <a class="textlink" href="#instruments">See the six instruments</a>
+    </div>
+  </div>
+</section>
+
+<section id="instruments">
+  <div class="wrap">
+    <div class="prog-head reveal">
+      <div class="kicker">The programme, in six movements</div>
+      <h2>Choose your movement</h2>
+      <p>Every student at Open Strings Music School plays one programme at a time — weekly, one-to-one, with a teacher who specialises in that instrument. Read who each movement suits, and what the first month covers.</p>
+    </div>
+
+    <div class="mvt-group reveal">
+      <figure class="photo" style="margin:0">
+        <img src="img/music-school.c5.instrument-guitar-bass.jpg" alt="An acoustic guitar and an electric bass resting on stands in a teaching room">
+        <figcaption>Movements I &amp; II — the fretted instruments</figcaption>
+      </figure>
+      <div>
+        <article class="mvt">
+          <div class="mvt-title"><span class="num">I.</span><h3>Guitar</h3><span class="tempo">acoustic · electric · classical</span></div>
+          <dl><div><dt>Who it suits</dt><dd>Song-lovers, campfire hopefuls, and adults who own a guitar that has waited years.</dd></div>
+          <div><dt>First month</dt><dd>Three open chords, clean changes, a steady strum, and one full song start to finish.</dd></div></dl>
+          <button class="btn-line pick" data-inst="Guitar">Book a guitar lesson</button>
+        </article>
+        <article class="mvt">
+          <div class="mvt-title"><span class="num">II.</span><h3>Bass</h3><span class="tempo">electric · upright</span></div>
+          <dl><div><dt>Who it suits</dt><dd>Anyone who hears the groove first and wants to hold a band together.</dd></div>
+          <div><dt>First month</dt><dd>Root notes, locking to a drum loop, a walking line, and reading simple tab.</dd></div></dl>
+          <button class="btn-line pick" data-inst="Bass">Book a bass lesson</button>
+        </article>
+      </div>
+    </div>
+
+    <div class="mvt-group reveal">
+      <figure class="photo" style="margin:0">
+        <img src="img/music-school.c5.instrument-strings-winds.jpg" alt="A violin, cello, flute and saxophone arranged together near a music stand">
+        <figcaption>Movements III &amp; IV — strings and winds</figcaption>
+      </figure>
+      <div>
+        <article class="mvt">
+          <div class="mvt-title"><span class="num">III.</span><h3>Strings</h3><span class="tempo">violin · viola · cello</span></div>
+          <dl><div><dt>Who it suits</dt><dd>Patient listeners drawn to a singing tone; children from 7 with a correctly sized instrument.</dd></div>
+          <div><dt>First month</dt><dd>Posture and bow hold, open strings with a clear sound, first finger patterns, a short melody.</dd></div></dl>
+          <button class="btn-line pick" data-inst="Strings">Book a strings lesson</button>
+        </article>
+        <article class="mvt">
+          <div class="mvt-title"><span class="num">IV.</span><h3>Winds</h3><span class="tempo">flute · clarinet · saxophone</span></div>
+          <dl><div><dt>Who it suits</dt><dd>Breathers and melody-makers; returners who played in a school band.</dd></div>
+          <div><dt>First month</dt><dd>Breath support, a steady first tone, five notes of the scale, and a tune you'll recognise.</dd></div></dl>
+          <button class="btn-line pick" data-inst="Winds">Book a winds lesson</button>
+        </article>
+      </div>
+    </div>
+
+    <div class="mvt-group reveal">
+      <figure class="photo" style="margin:0">
+        <img src="img/music-school.c5.instrument-piano-voice.jpg" alt="An upright piano with a singer standing beside it reading from a score">
+        <figcaption>Movements V &amp; VI — piano and voice</figcaption>
+      </figure>
+      <div>
+        <article class="mvt">
+          <div class="mvt-title"><span class="num">V.</span><h3>Piano</h3><span class="tempo">classical · pop · accompaniment</span></div>
+          <dl><div><dt>Who it suits</dt><dd>Readers and harmony-lovers; the clearest map of how music fits together.</dd></div>
+          <div><dt>First month</dt><dd>Hand position, middle C and its neighbours, both hands together, a first piece with chords.</dd></div></dl>
+          <button class="btn-line pick" data-inst="Piano">Book a piano lesson</button>
+        </article>
+        <article class="mvt">
+          <div class="mvt-title"><span class="num">VI.</span><h3>Voice</h3><span class="tempo">pop · musical theatre · classical</span></div>
+          <dl><div><dt>Who it suits</dt><dd>Shower singers, choir hopefuls, and anyone who wants their voice to feel freer.</dd></div>
+          <div><dt>First month</dt><dd>Breath and warm-ups, finding your range, pitch-matching, and one song in a comfortable key.</dd></div></dl>
+          <button class="btn-line pick" data-inst="Voice">Book a voice lesson</button>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="first-lesson">
+  <div class="wrap grid">
+    <div class="ph reveal"><img src="img/music-school.c5.lesson-in-progress.jpg" alt="A teacher guiding an adult student's hand position on a guitar during a first lesson"></div>
+    <div>
+      <h2 class="reveal">Your first <em>rehearsal</em></h2>
+      <p class="lede reveal">Forty-five minutes, no audition, no experience needed. Here is exactly what happens.</p>
+      <ol class="timeline">
+        <li class="reveal"><span class="t">0 min</span><div><h3>Hello, and what you love</h3><p>Your teacher asks what you listen to and why you're here — then plays you something on your instrument.</p></div></li>
+        <li class="reveal"><span class="t">10 min</span><div><h3>Holding the instrument</h3><p>Posture, grip, and setup, adjusted to your hands and height — so nothing aches next week.</p></div></li>
+        <li class="reveal"><span class="t">20 min</span><div><h3>First notes</h3><p>You make real sound early. Slowly, then together with your teacher playing alongside.</p></div></li>
+        <li class="reveal"><span class="t">40 min</span><div><h3>Leave with a practice piece</h3><p>A short piece and a printed card for the week, written for where you are today.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="practice-card">
+  <div class="wrap grid">
+    <div class="intro reveal">
+      <h2>Try week one, tonight.</h2>
+      <p>This is a real first-week card for guitar. Pick up any guitar and play these three shapes: dots are fingers (numbered), O means play the open string, X means don't strum it.</p>
+      <p class="note">Every student leaves lesson one with their own card.</p>
+      <a class="btn" href="#signup" style="margin-top:20px">Book a first lesson</a>
+    </div>
+    <div class="card reveal" aria-label="Guitar practice card, week one">
+      <div class="card-top"><h3>Guitar · Week one</h3><span>Open Strings Music School</span></div>
+      <div class="chords">
+        <div class="chord"><h4>Em</h4>
+          <svg viewBox="0 0 120 150" role="img" aria-label="E minor: all strings open, finger 2 on A string fret 2, finger 3 on D string fret 2">
+            <g font-family="Work Sans" font-size="11" text-anchor="middle" fill="#1b1a17"><text x="10" y="12">O</text><text x="30" y="12">O</text><text x="50" y="12">O</text><text x="70" y="12">O</text><text x="90" y="12">O</text><text x="110" y="12">O</text></g>
+            <rect x="10" y="20" width="100" height="4" fill="#1b1a17"/>
+            <g stroke="#1b1a17" stroke-width="1"><line x1="10" y1="22" x2="10" y2="142"/><line x1="30" y1="22" x2="30" y2="142"/><line x1="50" y1="22" x2="50" y2="142"/><line x1="70" y1="22" x2="70" y2="142"/><line x1="90" y1="22" x2="90" y2="142"/><line x1="110" y1="22" x2="110" y2="142"/><line x1="10" y1="52" x2="110" y2="52"/><line x1="10" y1="82" x2="110" y2="82"/><line x1="10" y1="112" x2="110" y2="112"/><line x1="10" y1="142" x2="110" y2="142"/></g>
+            <g fill="#1f2a44"><circle cx="30" cy="67" r="9"/><circle cx="50" cy="67" r="9"/></g>
+            <g fill="#fff" font-family="Work Sans" font-size="11" text-anchor="middle" font-weight="600"><text x="30" y="71">2</text><text x="50" y="71">3</text></g>
+          </svg><p>Two fingers, all six strings</p></div>
+        <div class="chord"><h4>G</h4>
+          <svg viewBox="0 0 120 150" role="img" aria-label="G major: finger 2 on low E fret 3, finger 1 on A fret 2, finger 3 on high E fret 3">
+            <g font-family="Work Sans" font-size="11" text-anchor="middle" fill="#1b1a17"><text x="50" y="12">O</text><text x="70" y="12">O</text><text x="90" y="12">O</text></g>
+            <rect x="10" y="20" width="100" height="4" fill="#1b1a17"/>
+            <g stroke="#1b1a17" stroke-width="1"><line x1="10" y1="22" x2="10" y2="142"/><line x1="30" y1="22" x2="30" y2="142"/><line x1="50" y1="22" x2="50" y2="142"/><line x1="70" y1="22" x2="70" y2="142"/><line x1="90" y1="22" x2="90" y2="142"/><line x1="110" y1="22" x2="110" y2="142"/><line x1="10" y1="52" x2="110" y2="52"/><line x1="10" y1="82" x2="110" y2="82"/><line x1="10" y1="112" x2="110" y2="112"/><line x1="10" y1="142" x2="110" y2="142"/></g>
+            <g fill="#1f2a44"><circle cx="10" cy="97" r="9"/><circle cx="30" cy="67" r="9"/><circle cx="110" cy="97" r="9"/></g>
+            <g fill="#fff" font-family="Work Sans" font-size="11" text-anchor="middle" font-weight="600"><text x="10" y="101">2</text><text x="30" y="71">1</text><text x="110" y="101">3</text></g>
+          </svg><p>Strum all six</p></div>
+        <div class="chord"><h4>D</h4>
+          <svg viewBox="0 0 120 150" role="img" aria-label="D major: low E and A muted, D open, finger 1 G fret 2, finger 3 B fret 3, finger 2 high E fret 2">
+            <g font-family="Work Sans" font-size="11" text-anchor="middle" fill="#1b1a17"><text x="10" y="12">X</text><text x="30" y="12">X</text><text x="50" y="12">O</text></g>
+            <rect x="10" y="20" width="100" height="4" fill="#1b1a17"/>
+            <g stroke="#1b1a17" stroke-width="1"><line x1="10" y1="22" x2="10" y2="142"/><line x1="30" y1="22" x2="30" y2="142"/><line x1="50" y1="22" x2="50" y2="142"/><line x1="70" y1="22" x2="70" y2="142"/><line x1="90" y1="22" x2="90" y2="142"/><line x1="110" y1="22" x2="110" y2="142"/><line x1="10" y1="52" x2="110" y2="52"/><line x1="10" y1="82" x2="110" y2="82"/><line x1="10" y1="112" x2="110" y2="112"/><line x1="10" y1="142" x2="110" y2="142"/></g>
+            <g fill="#1f2a44"><circle cx="70" cy="67" r="9"/><circle cx="90" cy="97" r="9"/><circle cx="110" cy="67" r="9"/></g>
+            <g fill="#fff" font-family="Work Sans" font-size="11" text-anchor="middle" font-weight="600"><text x="70" y="71">1</text><text x="90" y="101">3</text><text x="110" y="71">2</text></g>
+          </svg><p>Top four strings only</p></div>
+      </div>
+      <div class="strum">
+        <div class="lab">Strumming pattern</div>
+        <div class="pat">D - D U - U D U</div>
+        <div class="beats">1 &amp; 2 &amp; 3 &amp; 4 &amp; — D = down, U = up, dash = miss the strings but keep your hand moving</div>
+      </div>
+      <ul class="routine">
+        <li><b>1 min</b>Tune up and shake out your hands.</li>
+        <li><b>1 min</b>Em → G, slowly, four changes each way.</li>
+        <li><b>1 min</b>G → D, same again — watch your third finger.</li>
+        <li><b>1 min</b>Pattern on Em only, counting aloud.</li>
+        <li><b>1 min</b>Em – G – D – Em with the pattern. Stop happy.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="proof">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>Who teaches here</h2>
+      <p>Specialists, not generalists: each family of instruments has its own teachers, trained on that instrument and used to teaching beginners of every age.</p>
+    </div>
+    <div class="faculty">
+      <div class="fac lead reveal">
+        <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        <div class="fam">The approach, across every room</div>
+        <h3>Start with the music you love, then build the technique to play it.</h3>
+        <p>Lessons at Open Strings Music School are one-to-one and weekly. Teachers write each practice card by hand for the student in front of them, and adjust the pace lesson by lesson — no fixed syllabus to keep up with, graded exams only if you want them.</p>
+      </div>
+      <div class="fac reveal"><div class="fam">Guitar &amp; bass</div><h3>Ears first</h3><p>Chords and grooves from songs you know, with reading added once playing feels natural.</p></div>
+      <div class="fac reveal"><div class="fam">Strings</div><h3>Tone before speed</h3><p>Careful setup and bow work so the sound is warm from the first weeks.</p></div>
+      <div class="fac reveal"><div class="fam">Winds</div><h3>Breath as the engine</h3><p>Short, regular breathing work that makes notes steady and practice less tiring.</p></div>
+      <div class="fac reveal"><div class="fam">Piano &amp; voice</div><h3>Read, hear, sing</h3><p>Notation, harmony and pitch learned together — each one makes the others easier.</p></div>
+    </div>
+  </div>
+  <div class="recital" role="img" aria-label="A small student recital: a young cellist performs for families seated in a warm hall">
+    <div class="wrap">
+      <p class="big">The finale: our term-end recital.</p>
+      <p class="small">Every student may join — a relaxed, friendly concert for family and friends at the close of each term. Playing is invited, never required.</p>
+    </div>
+  </div>
+</section>
+
+<section id="choose">
+  <div class="wrap">
+    <h2 class="reveal">Choose your program</h2>
+    <p class="lede reveal">Same teachers, same instruments, same weekly one-to-one lesson — shaped differently for children and for adults.</p>
+    <div class="compare">
+      <article class="plan child reveal">
+        <span class="who">For ages 7 and up</span>
+        <h3>Child lessons</h3>
+        <p>Short, lively lessons built around attention span and small hands.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Weekly one-to-one lesson, 30 or 45 minutes</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>A parent is welcome to sit in on any lesson</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Help choosing a correctly sized instrument</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Weekly practice card for home</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>A place in the term-end recital</li>
+        </ul>
+        <button class="btn pick" data-age="Child (7–12)">Book a child's first lesson</button>
+      </article>
+      <article class="plan adult reveal">
+        <span class="who">Beginners and returners</span>
+        <h3>Adult lessons</h3>
+        <p>Your goals, your music, your pace — whether it's day one or twenty years since.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Weekly one-to-one lesson, 45 or 60 minutes</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Evening and weekend times</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>A plan built on the music you want to play</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Weekly practice card sized for busy weeks</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>A place in the term-end recital, if you'd like</li>
+        </ul>
+        <button class="btn pick" data-age="Adult">Book an adult first lesson</button>
+      </article>
+    </div>
+    <p class="rates reveal" style="text-align:center">Rates depend on lesson length. Ask for current rates in the form below — we'll send them with your confirmed time.</p>
+  </div>
+</section>
+
+<section id="signup">
+  <div class="wrap grid">
+    <div class="intro reveal">
+      <h2>Encore: <em>book your first lesson</em></h2>
+      <p>Tell us the instrument and a day that suits. A teacher from Open Strings Music School will email you to confirm a time.</p>
+    </div>
+    <form id="lessonForm" novalidate>
+      <div class="two">
+        <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required><div class="error-msg">Please add your name.</div></div>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><div class="error-msg">Please add a valid email.</div></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="instrument">Instrument</label>
+          <select id="instrument" name="instrument" required>
+            <option value="">Choose one…</option>
+            <option>Guitar</option><option>Bass</option><option>Strings</option><option>Winds</option><option>Piano</option><option>Voice</option>
+          </select><div class="error-msg">Please choose an instrument.</div></div>
+        <div class="field"><label for="age">Student age group</label>
+          <select id="age" name="age" required>
+            <option value="">Choose one…</option>
+            <option>Child (7–12)</option><option>Teen (13–17)</option><option>Adult</option>
+          </select><div class="error-msg">Please choose an age group.</div></div>
+      </div>
+      <fieldset class="field">
+        <legend>Preferred weekday</legend>
+        <div class="days">
+          <label><input type="radio" name="day" value="Monday">Mon</label>
+          <label><input type="radio" name="day" value="Tuesday">Tue</label>
+          <label><input type="radio" name="day" value="Wednesday">Wed</label>
+          <label><input type="radio" name="day" value="Thursday">Thu</label>
+          <label><input type="radio" name="day" value="Friday">Fri</label>
+          <label><input type="radio" name="day" value="Saturday">Sat</label>
+        </div>
+      </fieldset>
+      <label style="display:flex;gap:10px;align-items:flex-start;font-size:15px"><input type="checkbox" name="rates" checked style="margin-top:5px;accent-color:#1f2a44"> Send me the current rates with my confirmation</label>
+      <div class="submit-row">
+        <button class="btn" type="submit">Request my first lesson</button>
+        <p>We reply to confirm a time — no payment taken on this form.</p>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <span class="brand">Open Strings Music School</span>
+    <span>© 2026 Open Strings Music School. One-to-one lessons in guitar, bass, strings, winds, piano and voice.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var form=document.getElementById('lessonForm'),inst=document.getElementById('instrument'),age=document.getElementById('age'),status=document.getElementById('status');
+  document.querySelectorAll('.pick').forEach(function(b){
+    b.addEventListener('click',function(){
+      if(b.dataset.inst) inst.value=b.dataset.inst;
+      if(b.dataset.age) age.value=b.dataset.age;
+      document.getElementById('signup').scrollIntoView({behavior:'smooth'});
+      setTimeout(function(){document.getElementById('name').focus({preventScroll:true})},600);
+    });
+  });
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var ok=true;
+    ['name','email','instrument','age'].forEach(function(id){
+      var el=document.getElementById(id),f=el.closest('.field'),v=el.value.trim();
+      var bad=!v||(id==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+      f.classList.toggle('invalid',bad); if(bad&&ok){el.focus();ok=false}
+    });
+    if(!ok){status.className='status err';status.textContent='Please complete the highlighted fields.';return;}
+    var d=new FormData(form),day=d.get('day')||'any weekday';
+    var body='Name: '+d.get('name')+'\nEmail: '+d.get('email')+'\nInstrument: '+d.get('instrument')+'\nAge group: '+d.get('age')+'\nPreferred day: '+day+'\nSend current rates: '+(d.get('rates')?'Yes':'No');
+    status.className='status ok';
+    status.innerHTML='Your request is ready to send. <a href="mailto:?subject='+encodeURIComponent('First lesson request — '+d.get('instrument'))+'&body='+encodeURIComponent(body)+'">Open it in your email app</a> to send it to Open Strings Music School; we reply to '+d.get('email').replace(/[<>&"]/g,'')+' to confirm a time.';
+  });
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!('IntersectionObserver' in window))return;
+  var els=[].slice.call(document.querySelectorAll('.reveal'));
+  els.forEach(function(el){el.classList.add('reveal-init')});
+  var io=new IntersectionObserver(function(en){
+    en.forEach(function(x){if(x.isIntersecting){var i=els.indexOf(x.target)%4;x.target.style.transitionDelay=(i*90)+'ms';x.target.classList.add('reveal-on');x.target.classList.remove('reveal-init');io.unobserve(x.target)}});
+  },{threshold:.12});
+  els.forEach(function(el){io.observe(el)});
+  setTimeout(function(){els.forEach(function(el){el.classList.add('reveal-on');el.classList.remove('reveal-init')})},2500);
+  document.querySelectorAll('.hero-anim').forEach(function(el,i){
+    el.animate([{opacity:0,transform:'translateY(28px)'},{opacity:1,transform:'none'}],{duration:800,delay:120+i*140,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get on the List Before the Doors Do — Pink Hour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=DM%20Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#0A0A0A;--secondary:#FFFFFF;--accent:#FF2E93;--bg:#0A0A0A;--text:#F7F2F4;--h:'Anton',Impact,sans-serif;--b:'DM Sans',sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:hidden;max-width:100%;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--b);font-size:18px;line-height:1.6}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(20px,5vw,64px)}
+h1,h2,h3{font-family:var(--h);font-weight:400;margin:0;line-height:.95;text-transform:uppercase;overflow-wrap:break-word}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 26px;background:var(--accent);color:#0A0A0A;font-family:var(--b);font-weight:600;font-size:16px;border:0;border-radius:2px;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s;text-align:center}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,46,147,.35)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(10,10,10,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(247,242,244,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:16px}
+.brand{font-family:var(--h);font-size:24px;letter-spacing:.04em;text-decoration:none;text-transform:uppercase;white-space:nowrap}
+.brand span{color:var(--accent)}
+.links{display:flex;gap:28px;margin-left:auto;margin-right:28px}
+.links a{text-decoration:none;font-size:15px;opacity:.8}
+.links a:hover{opacity:1}
+.nav .btn{min-height:44px;padding:10px 18px;font-size:14px;white-space:nowrap}
+@media(max-width:820px){.links{display:none}}
+@media(max-width:380px){.brand{font-size:19px}.nav .btn{padding:10px 12px;font-size:13px}}
+/* hero */
+#hero{position:relative;min-height:calc(100svh - 77px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+#hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+#hero::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,10,.92) 0%,rgba(10,10,10,.7) 45%,rgba(10,10,10,.25) 100%);z-index:1}
+#hero .wrap{position:relative;z-index:2;width:100%;padding-top:80px;padding-bottom:36px}
+#hero h1{font-size:clamp(46px,10.5vw,156px);letter-spacing:-.005em;max-width:11ch;color:#fff}
+#hero .sub{font-size:clamp(17px,1.6vw,21px);margin:22px 0 28px;max-width:46ch;color:var(--text)}
+.status{position:relative;z-index:2;background:#000;border-top:1px solid rgba(255,46,147,.4)}
+.status .wrap{display:flex;align-items:center;gap:14px;min-height:46px;padding-block:10px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;flex-wrap:wrap}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(255,46,147,.2)}
+.status em{font-style:normal;color:var(--accent);font-weight:600}
+.status small{margin-left:auto;opacity:.6;letter-spacing:.08em}
+/* list */
+#the-list{padding:clamp(80px,10vw,140px) 0;background:var(--primary)}
+#the-list h2{font-size:clamp(48px,8vw,110px);margin-bottom:clamp(36px,5vw,64px)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.sheet{background:#F7F2F4;color:#0A0A0A;padding:clamp(22px,3vw,36px);border-radius:2px;box-shadow:0 30px 60px rgba(0,0,0,.5);transform:rotate(-1.2deg)}
+.sheet-head{display:flex;justify-content:space-between;border-bottom:2px solid #0A0A0A;padding-bottom:10px;margin-bottom:6px;font-family:var(--h);font-size:22px;text-transform:uppercase;gap:10px;flex-wrap:wrap}
+.sheet-head span{font-family:var(--b);font-size:13px;letter-spacing:.12em;align-self:center}
+.sheet ol{list-style:none;margin:0;padding:0;font-family:ui-monospace,'SFMono-Regular',Menlo,monospace;font-size:15px}
+.sheet li{display:flex;gap:14px;padding:11px 0;border-bottom:1px dashed rgba(10,10,10,.25);min-width:0}
+.sheet li b{color:#b3005e;min-width:2.2em}
+.sheet li .nm{flex:1;min-width:0;overflow-wrap:anywhere}
+.sheet li .tk{font-size:12px;letter-spacing:.1em;opacity:.6}
+.sheet li.you{background:rgba(255,46,147,.14);margin-inline:-10px;padding-inline:10px}
+.sheet li.you .nm{font-weight:700}
+.sheet .note{font-family:var(--b);font-size:13px;margin:14px 0 0;opacity:.7}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.count div{border-top:2px solid var(--accent);padding-top:10px}
+.count b{display:block;font-family:var(--h);font-weight:400;color:var(--accent);font-size:clamp(44px,8vw,104px);line-height:1}
+.count span{font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.count-wrap p{font-size:15px;opacity:.75}
+form{display:grid;gap:18px}
+label{display:grid;gap:7px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+input{width:100%;min-height:52px;padding:12px 14px;background:#fff;color:#0A0A0A;border:2px solid #fff;border-radius:2px;font:16px var(--b);transition:border-color .2s,box-shadow .2s}
+input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(255,46,147,.3)}
+input[aria-invalid=true]{border-color:var(--accent)}
+.fine{font-size:14px;opacity:.75;margin:0}
+.msg{font-size:15px;min-height:1.4em;margin:0}
+.ok{border:2px solid var(--accent);padding:24px;border-radius:2px}
+.ok h3{font-size:clamp(30px,4vw,46px);color:var(--accent);margin-bottom:8px}
+/* about */
+#about{background:var(--secondary);color:#0A0A0A;padding:clamp(80px,10vw,140px) 0}
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) 3px minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.rule{background:var(--accent)}
+#about h2{font-size:clamp(40px,5.5vw,76px);margin-bottom:24px}
+#about p{max-width:60ch;color:#222}
+#about .lead{font-size:clamp(20px,2vw,24px);color:#0A0A0A;font-weight:500}
+.ticks{list-style:none;padding:0;margin:0;display:grid;gap:22px}
+.ticks li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px}
+.ticks svg{width:24px;height:24px;margin-top:4px}
+.ticks strong{display:block;font-size:19px}
+.ticks span{font-size:16px;color:#333}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}.rule{height:3px;width:80px}}
+/* run of night */
+#run-of-night{padding:clamp(80px,10vw,140px) 0}
+.ron-top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+#run-of-night h2{font-size:clamp(44px,7vw,96px)}
+.ron-top p{max-width:34ch;margin:0;opacity:.75}
+.stages{list-style:none;margin:0;padding:0;border-top:1px solid rgba(247,242,244,.2);font-family:ui-monospace,'SFMono-Regular',Menlo,monospace}
+.stages li{display:grid;grid-template-columns:minmax(0,90px) minmax(0,260px) minmax(0,1fr);gap:24px;padding:28px 0;border-bottom:1px solid rgba(247,242,244,.2);align-items:baseline;transition:background .3s}
+.stages li:hover{background:rgba(255,46,147,.06)}
+.stages .n{font-family:var(--h);color:var(--accent);font-size:clamp(36px,4vw,52px);line-height:1}
+.stages h3{font-size:clamp(28px,3.4vw,44px);color:#fff}
+.stages p{margin:0;font-size:15px;opacity:.85;font-family:var(--b);font-size:17px}
+@media(max-width:700px){.stages li{grid-template-columns:minmax(0,60px) minmax(0,1fr)}.stages p{grid-column:2}}
+/* venue */
+#venue{padding:clamp(80px,10vw,140px) 0;background:#111}
+#venue h2{font-size:clamp(48px,8vw,112px);margin-bottom:12px}
+#venue .intro{margin:0 0 44px;opacity:.75;max-width:52ch}
+.mosaic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:auto auto;gap:16px}
+.mosaic figure{margin:0;position:relative;overflow:hidden;background:#000}
+.mosaic figure:first-child{grid-row:span 2}
+.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.mosaic figure:hover img{transform:scale(1.04)}
+.mosaic figure:first-child img{aspect-ratio:3/4}
+.mosaic figure:not(:first-child) img{aspect-ratio:4/3}
+figcaption{position:absolute;left:14px;bottom:14px;background:#0A0A0A;color:#fff;font-family:ui-monospace,Menlo,monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;border-left:3px solid var(--accent)}
+@media(max-width:700px){.mosaic{grid-template-columns:minmax(0,1fr)}.mosaic figure:first-child{grid-row:auto}}
+/* proof */
+#proof{background:var(--accent);color:#0A0A0A;padding:clamp(80px,10vw,140px) 0}
+#proof h2{font-size:clamp(40px,6vw,80px);margin-bottom:48px;max-width:16ch}
+.promises{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:0;border-top:3px solid #0A0A0A}
+.promises div{padding:28px 24px 28px 0;border-bottom:3px solid #0A0A0A}
+.promises div:first-child{grid-row:span 2;border-right:3px solid #0A0A0A;padding-right:32px}
+.promises div:not(:first-child){padding-left:28px}
+.promises h3{font-size:clamp(28px,3vw,40px);margin-bottom:10px}
+.promises div:first-child h3{font-size:clamp(40px,5.5vw,76px)}
+.promises p{margin:0;font-size:17px;max-width:42ch}
+@media(max-width:760px){.promises{grid-template-columns:minmax(0,1fr)}.promises div:first-child{grid-row:auto;border-right:0}.promises div:not(:first-child){padding-left:0}}
+/* final */
+#final-cta{padding:clamp(100px,13vw,180px) 0}
+#final-cta h2{font-size:clamp(52px,11vw,170px);color:#fff;margin-bottom:44px}
+#final-cta h2 span{display:block}
+.fin-row{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.fin-row p{margin:0;max-width:40ch;opacity:.8;font-size:16px}
+footer{border-top:1px solid rgba(247,242,244,.12);padding:28px 0;font-size:13px;opacity:.7}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+/* motion */
+.rv{transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1)}
+.rv.pre{opacity:0;transform:translateY(32px)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#hero">Pink<span>·</span>Hour</a>
+    <nav class="links" aria-label="Primary">
+      <a href="#about">The Night</a>
+      <a href="#run-of-night">Run of Night</a>
+      <a href="#venue">The Room</a>
+    </nav>
+    <a class="btn" href="#signup">Add my name to the list</a>
+  </div>
+</header>
+
+<main>
+<section id="hero">
+  <img class="bg" src="img/launch-event.c5.hero.jpg" alt="The Pink Hour venue doorway at night, a velvet rope line glowing pink outside the entrance">
+  <div class="wrap">
+    <h1 class="rv">Get on the List Before the Doors Do.</h1>
+    <p class="sub rv">Early registration puts your name on the door list first.</p>
+    <a class="btn rv" href="#signup">Add my name to the list</a>
+  </div>
+  <div class="status">
+    <div class="wrap"><i class="dot" aria-hidden="true"></i><span>Guest list: <em id="listState">open</em></span><small>Pink Hour · one night only</small></div>
+  </div>
+</section>
+
+<section id="the-list">
+  <div class="wrap">
+    <h2 class="rv">The Door List</h2>
+    <div class="grid2">
+      <div class="rv">
+        <div class="count-wrap" id="countWrap" hidden>
+          <div class="count" role="timer" aria-live="off">
+            <div><b id="cd-d">00</b><span>Days</span></div>
+            <div><b id="cd-h">00</b><span>Hrs</span></div>
+            <div><b id="cd-m">00</b><span>Min</span></div>
+            <div><b id="cd-s">00</b><span>Sec</span></div>
+          </div>
+          <p>Until early registration closes.</p>
+        </div>
+        <div class="sheet" id="sheet">
+          <div class="sheet-head">Pink Hour — Door List <span>EARLY NAMES</span></div>
+          <ol id="listRows">
+            <li><b>01</b><span class="nm">M. Okafor</span><span class="tk">IN</span></li>
+            <li><b>02</b><span class="nm">S. Lindqvist</span><span class="tk">IN</span></li>
+            <li><b>03</b><span class="nm">R. Alvarez</span><span class="tk">IN</span></li>
+            <li class="you"><b>04</b><span class="nm" id="youName">Your name here</span><span class="tk" id="youTk">NEXT</span></li>
+          </ol>
+          <p class="note">Type your name in the form — this is the line the door will read.</p>
+        </div>
+      </div>
+      <div class="rv" id="signup">
+        <form id="form" novalidate>
+          <label>Name<input id="f-name" name="name" autocomplete="name" required></label>
+          <label>Email address<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+          <label>Telephone number<input id="f-tel" name="tel" type="tel" autocomplete="tel" required></label>
+          <button class="btn" type="submit" id="submitBtn">Add my name to the list</button>
+          <p class="fine">Free to register. No payment taken. We only contact you about this event.</p>
+          <p class="msg" id="msg" role="status" aria-live="polite"></p>
+        </form>
+        <div class="ok" id="ok" hidden tabindex="-1">
+          <h3>You're on the list.</h3>
+          <p style="margin:0">Your name is saved on this device's copy of the Pink Hour door list. We'll contact you at the email and number you gave as soon as tickets release.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div class="rv">
+      <h2>The Night</h2>
+      <p class="lead">Pink Hour is one night in one room — a door, a rope, a floor lit pink from the ceiling down.</p>
+      <p>It's built for the city's makers and planners: designers, photographers, DJs, and the friend who always books the table. The music runs loud but the room stays close enough to find the people you came with.</p>
+      <p>Expect low light, a long bar, and a crowd that dresses like they meant it. The list decides who walks in first.</p>
+    </div>
+    <div class="rule" aria-hidden="true"></div>
+    <div class="rv">
+      <h2>Your Wristband Includes</h2>
+      <ul class="ticks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#FF2E93" stroke-width="3" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><div><strong>Early entry to the queue</strong><span>Listed names line up ahead of the door crowd.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#FF2E93" stroke-width="3" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><div><strong>First notice when tickets release</strong><span>You hear before public sale opens.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#FF2E93" stroke-width="3" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><div><strong>First look at the line-up</strong><span>The names behind the decks, sent to you first.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="run-of-night">
+  <div class="wrap">
+    <div class="ron-top rv">
+      <h2>Run of Night</h2>
+      <p>The sheet the door staff carry. Four stages, start to finish.</p>
+    </div>
+    <ol class="stages">
+      <li class="rv"><span class="n">01</span><h3>Doors</h3><p>The rope drops, the list gets read, and early names walk straight past the queue.</p></li>
+      <li class="rv"><span class="n">02</span><h3>Warm-up</h3><p>The floor fills slowly, drinks land, and the room turns from talking to moving.</p></li>
+      <li class="rv"><span class="n">03</span><h3>Headline set</h3><p>Lights drop to pink, the headliner takes over, and nobody checks their phone.</p></li>
+      <li class="rv"><span class="n">04</span><h3>Last call</h3><p>One final round at the bar, numbers swapped, and the doors open out to the street.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="venue">
+  <div class="wrap">
+    <h2 class="rv">Walk the Room</h2>
+    <p class="intro rv">From the rope to the bar — see the space before you're standing in it.</p>
+    <div class="mosaic">
+      <figure class="rv"><img src="img/launch-event.c5.venue-entrance.jpg" alt="The Pink Hour entrance with the rope line and door staff under pink light" loading="lazy"><figcaption>A · The Entrance</figcaption></figure>
+      <figure class="rv"><img src="img/launch-event.c5.venue-main-floor.jpg" alt="The main floor full of people under pink stage lighting" loading="lazy"><figcaption>B · The Main Floor</figcaption></figure>
+      <figure class="rv"><img src="img/launch-event.c5.venue-bar.jpg" alt="Guests talking along a long lit bar" loading="lazy"><figcaption>C · The Bar</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="proof">
+  <div class="wrap">
+    <h2 class="rv">What the list guarantees.</h2>
+    <div class="promises">
+      <div class="rv"><h3>Registration takes three fields</h3><p>Name, email, phone. Nothing to pay, no account to make — count them in the form above.</p></div>
+      <div class="rv"><h3>Early names hear first</h3><p>Ticket release goes to the list before the public.</p></div>
+      <div class="rv"><h3>Unsubscribe in one click</h3><p>Every message carries a single link to leave the list.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="final-cta">
+  <div class="wrap">
+    <h2 class="rv"><span>Your name.</span><span>Our door.</span><span style="color:var(--accent)">Be first.</span></h2>
+    <div class="fin-row rv">
+      <a class="btn" href="#signup">Add my name to the list</a>
+      <p>Free to register. No payment taken. We only contact you about this event.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Pink Hour. All rights reserved.</span><span>One night. One door. One list.</span></div>
+</footer>
+
+<script>
+(function(){
+  /* Set close of early registration here (ISO). Empty = guest-list preview shown. */
+  var CLOSE_DATE = "";
+  var nameIn=document.getElementById('f-name'),you=document.getElementById('youName');
+  nameIn.addEventListener('input',function(){var v=nameIn.value.trim();you.textContent=v||'Your name here';});
+
+  if(CLOSE_DATE){
+    var end=new Date(CLOSE_DATE).getTime();
+    if(!isNaN(end)){
+      var cw=document.getElementById('countWrap'),sh=document.getElementById('sheet');
+      var pad=function(n){return String(n).padStart(2,'0')};
+      var tick=function(){
+        var d=end-Date.now();
+        if(d<=0){cw.hidden=true;sh.hidden=false;document.getElementById('listState').textContent='early list closed';clearInterval(t);return;}
+        cw.hidden=false;sh.hidden=true;
+        document.getElementById('cd-d').textContent=pad(Math.floor(d/864e5));
+        document.getElementById('cd-h').textContent=pad(Math.floor(d/36e5)%24);
+        document.getElementById('cd-m').textContent=pad(Math.floor(d/6e4)%60);
+        document.getElementById('cd-s').textContent=pad(Math.floor(d/1e3)%60);
+      };
+      var t=setInterval(tick,1000);tick();
+    }
+  }
+
+  var form=document.getElementById('form'),msg=document.getElementById('msg');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var f=[['f-name',function(v){return v.length>1}],['f-email',function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)}],['f-tel',function(v){return v.replace(/\D/g,'').length>=7}]];
+    var bad=null;
+    f.forEach(function(x){var el=document.getElementById(x[0]),ok=x[1](el.value.trim());el.setAttribute('aria-invalid',!ok);if(!ok&&!bad)bad=el;});
+    if(bad){msg.textContent='Check the highlighted field — the door needs all three.';bad.focus();return;}
+    var btn=document.getElementById('submitBtn');btn.disabled=true;btn.textContent='Adding your name…';
+    try{
+      var rec={name:nameIn.value.trim(),email:document.getElementById('f-email').value.trim(),tel:document.getElementById('f-tel').value.trim(),at:new Date().toISOString()};
+      var list=JSON.parse(localStorage.getItem('pinkHourList')||'[]');list.push(rec);
+      localStorage.setItem('pinkHourList',JSON.stringify(list));
+      if(localStorage.getItem('pinkHourList')){
+        document.getElementById('youTk').textContent='IN';
+        form.hidden=true;var ok=document.getElementById('ok');ok.hidden=false;ok.focus();
+      }
+    }catch(err){
+      btn.disabled=false;btn.textContent='Add my name to the list';
+      msg.textContent="We couldn't save your name in this browser. Please try again.";
+    }
+  });
+
+  /* reveal — enhancement only */
+  var els=[].slice.call(document.querySelectorAll('.rv'));
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.remove('pre');io.unobserve(x.target);}})},{threshold:.12});
+    els.forEach(function(el,i){
+      var r=el.getBoundingClientRect();
+      el.style.transitionDelay=(i%4)*90+'ms';
+      el.classList.add('pre');io.observe(el);
+    });
+    setTimeout(function(){els.forEach(function(el){el.classList.remove('pre')})},1600);
+  }
+})();
+</script>
+</body>
+</html>

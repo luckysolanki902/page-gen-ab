@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direct Your First AI Short Film — Shot by Shot, Scene by Scene | AI Film Making Masterclass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas%20Neue:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=IBM%20Plex%20Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#0d0d0f;--secondary:#c9b99a;--accent:#ff4b1f;--bg:#141416;--text:#f2ede4;--muted:rgba(242,237,228,.72);--line:rgba(201,185,154,.22)}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:hidden;max-width:100%}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"IBM Plex Sans",sans-serif;font-size:clamp(16px,1.1vw,18px);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Bebas Neue",sans-serif;font-weight:400;line-height:.92;margin:0;letter-spacing:.01em}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(20px,5vw,64px)}
+.mono{font-family:"IBM Plex Sans",sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--accent);color:#0d0d0f;font-weight:600;text-decoration:none;padding:16px 26px;border:0;border-radius:2px;font-size:16px;cursor:pointer;font-family:inherit;transition:transform .25s ease,box-shadow .25s ease;min-height:52px;text-align:center}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,75,31,.3)}
+.btn:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--secondary);outline-offset:3px}
+section{position:relative}
+
+/* header */
+.site-head{position:sticky;top:0;z-index:50;background:rgba(13,13,15,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.head-row{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:16px}
+.brand{font-family:"Bebas Neue",sans-serif;font-size:clamp(18px,2vw,24px);letter-spacing:.06em;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.brand i{width:10px;height:10px;background:var(--accent);border-radius:50%;display:inline-block}
+.nav{display:flex;gap:28px;margin-left:auto;margin-right:28px}
+.nav a{text-decoration:none;font-size:14px;color:var(--muted)}
+.nav a:hover{color:var(--text)}
+.head-cta{padding:10px 18px;min-height:42px;font-size:14px;white-space:nowrap}
+@media(max-width:860px){.nav{display:none}}
+@media(max-width:400px){.brand{font-size:15px;letter-spacing:.03em}.head-cta{padding:9px 12px;font-size:13px}.head-row{gap:10px}}
+
+/* hero */
+#hero{min-height:calc(100svh - 74px);display:flex;align-items:flex-end;overflow:hidden;background:var(--primary)}
+#hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+#hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,13,15,.88) 0%,rgba(13,13,15,.62) 50%,rgba(13,13,15,.15) 100%),linear-gradient(0deg,rgba(13,13,15,.9) 0%,rgba(13,13,15,0) 55%)}
+.hero-in{position:relative;z-index:2;width:100%;padding-block:clamp(90px,14vh,160px) clamp(48px,8vh,90px)}
+.hero h1{font-size:clamp(52px,10.5vw,168px);max-width:100%;letter-spacing:-.005em}
+.hero h1 span{display:block}
+.hero p.sub{font-size:clamp(18px,1.6vw,22px);max-width:36ch;margin:24px 0 34px;color:var(--text);font-weight:300}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px}
+.textlink{text-decoration:none;border-bottom:1px solid var(--secondary);padding-bottom:3px;color:var(--secondary);font-weight:500}
+.slate{position:absolute;z-index:3;top:clamp(20px,4vw,44px);right:clamp(20px,5vw,64px);background:rgba(13,13,15,.86);border:1px solid var(--line);width:min(250px,44vw);font-family:"Bebas Neue",sans-serif}
+.slate-top{height:22px;background:repeating-linear-gradient(-45deg,var(--text) 0 14px,#0d0d0f 14px 28px)}
+.slate-grid{display:grid;grid-template-columns:1fr 1fr}
+.slate-grid div{padding:8px 12px;border-top:1px solid var(--line)}
+.slate-grid div+div{border-left:1px solid var(--line)}
+.slate-grid small{display:block;font-family:"IBM Plex Sans";font-size:10px;letter-spacing:.16em;color:var(--secondary)}
+.slate-grid b{font-weight:400;font-size:28px;line-height:1}
+.slate-prod{grid-column:1/-1;font-size:15px!important;letter-spacing:.06em}
+@media(max-width:600px){.slate{width:150px}.slate-grid b{font-size:20px}.slate-prod{display:none}}
+
+/* storyboard */
+#storyboard{padding-block:clamp(90px,12vw,150px);background:var(--bg)}
+.sb-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:56px}
+.sb-head h2{font-size:clamp(56px,8vw,120px)}
+.sb-head p{color:var(--muted);margin:0;max-width:46ch}
+@media(max-width:760px){.sb-head{grid-template-columns:minmax(0,1fr)}}
+.strip-outer{background:var(--primary);border-block:1px solid var(--line);padding-block:20px}
+.strip{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px clamp(20px,5vw,64px) 18px;scrollbar-color:var(--secondary) transparent}
+.sprocket{height:10px;margin-inline:clamp(20px,5vw,64px);background:radial-gradient(circle,rgba(201,185,154,.35) 2.5px,transparent 3px) 0 0/22px 10px}
+.panel{flex:0 0 clamp(270px,30vw,340px);scroll-snap-align:start;background:#1b1b1e;border:1px solid var(--line);border-radius:3px;padding:26px;display:flex;flex-direction:column;transition:transform .3s ease}
+.panel:hover{transform:translateY(-4px)}
+.panel .num{font-family:"Bebas Neue";font-size:72px;line-height:.8;color:var(--secondary)}
+.panel h3{font-size:32px;margin:18px 0 16px}
+.panel dl{margin:0;display:grid;gap:12px;font-size:15px}
+.panel dt{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--secondary);font-weight:600}
+.panel dd{margin:2px 0 0;color:var(--muted)}
+.panel .dur{margin-top:auto;padding-top:20px;border-top:1px dashed var(--line);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:22px}
+.strip-hint{margin-top:18px;color:var(--muted);font-size:13px}
+
+/* sample */
+#sample-prompt{padding-block:clamp(90px,12vw,150px);background:var(--primary)}
+.sp-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,72px);align-items:start}
+@media(max-width:900px){.sp-grid{grid-template-columns:minmax(0,1fr)}}
+#sample-prompt h2{font-size:clamp(48px,6.5vw,96px);margin-bottom:28px}
+.script{background:var(--text);color:#141416;padding:clamp(22px,3vw,36px);font-family:"Courier New",Courier,monospace;font-size:15px;line-height:1.55;border-radius:2px;margin-bottom:28px}
+.script .slug{font-weight:700;text-transform:uppercase}
+.script p{margin:0 0 10px}
+.shots{display:grid;gap:12px}
+.shots details{border:1px solid var(--line);background:#18181b;border-radius:3px}
+.shots summary{cursor:pointer;list-style:none;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.shots summary::-webkit-details-marker{display:none}
+.shots summary b{font-family:"Bebas Neue";font-weight:400;font-size:28px;letter-spacing:.03em}
+.shots summary span{font-size:13px;color:var(--secondary)}
+.shots details[open] summary{border-bottom:1px solid var(--line)}
+.shot-body{padding:18px 20px 22px}
+.specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+@media(max-width:520px){.specs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.specs div{border-left:2px solid var(--secondary);padding-left:10px;font-size:14px}
+.specs small{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--secondary)}
+.prompt{background:#0d0d0f;border:1px solid var(--line);padding:16px;font-size:14px;color:var(--muted);margin:0;white-space:pre-wrap;word-break:break-word;font-family:"IBM Plex Sans"}
+.prompt-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--secondary)}
+.copy{background:none;border:1px solid var(--line);color:var(--text);font:inherit;font-size:11px;padding:5px 10px;cursor:pointer;letter-spacing:.12em}
+.still{position:sticky;top:100px}
+.still figure{margin:0;border:1px solid var(--line);background:#0d0d0f;padding:10px}
+.still img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.still figcaption{display:flex;justify-content:space-between;gap:10px;padding:12px 4px 2px;font-size:13px;color:var(--muted)}
+.still figcaption b{color:var(--text);font-weight:500}
+.note{margin-top:22px;font-size:15px;color:var(--muted);border-top:1px solid var(--line);padding-top:18px}
+
+/* before after */
+#before-after{padding-block:clamp(90px,12vw,150px)}
+#before-after h2{font-size:clamp(48px,7vw,104px);text-align:center;margin-bottom:56px}
+#before-after h2 em{font-style:normal;color:var(--secondary)}
+.ba{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:820px){.ba{grid-template-columns:minmax(0,1fr)}}
+.ba figure{margin:0;position:relative}
+.ba img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.before img{filter:saturate(.6) contrast(.9)}
+.tag{position:absolute;top:14px;left:14px;background:rgba(13,13,15,.85);padding:6px 12px;font-family:"Bebas Neue";font-size:22px;letter-spacing:.08em}
+.after .tag{background:var(--secondary);color:#0d0d0f}
+.ba h3{font-size:clamp(30px,3vw,42px);margin:26px 0 14px}
+.ba ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ba li{display:flex;gap:12px;align-items:flex-start}
+.ba li svg{flex:0 0 20px;margin-top:3px}
+.before li{color:var(--muted)}
+.before{padding-top:clamp(0px,6vw,80px)}
+
+/* reviews / dailies */
+#reviews{padding-block:clamp(90px,12vw,150px);background:var(--primary)}
+.d-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:44px}
+.d-top h2{font-size:clamp(64px,10vw,150px)}
+.d-top p{max-width:44ch;color:var(--muted);margin:0}
+.dailies{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);grid-template-rows:auto auto;gap:18px}
+.dailies figure{margin:0;background:#18181b;border:1px solid var(--line);padding:10px}
+.dailies figure.lead{grid-row:span 2}
+.dailies img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.dailies .lead img{aspect-ratio:auto;height:calc(100% - 66px);min-height:320px}
+.dailies figcaption{font-size:13px;color:var(--muted);padding:12px 4px 2px;display:flex;justify-content:space-between;gap:10px}
+.dailies figcaption b{color:var(--text);font-weight:500}
+@media(max-width:760px){.dailies{grid-template-columns:minmax(0,1fr)}.dailies figure.lead{grid-row:auto}.dailies .lead img{aspect-ratio:1/1;height:auto;min-height:0}}
+.brief{margin-top:56px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;border-top:1px solid var(--line);padding-top:44px}
+@media(max-width:760px){.brief{grid-template-columns:minmax(0,1fr)}}
+.brief h3{font-size:clamp(36px,4vw,56px)}
+.brief ol{margin:0;padding:0;list-style:none;counter-reset:b;display:grid;gap:16px}
+.brief li{counter-increment:b;display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;color:var(--muted)}
+.brief li::before{content:"0:" counter(b,decimal-leading-zero);font-family:"Bebas Neue";font-size:24px;color:var(--secondary);line-height:1.1}
+.brief li b{color:var(--text);font-weight:500}
+
+/* pricing */
+#pricing{padding-block:clamp(90px,12vw,150px);background:var(--secondary);color:#0d0d0f}
+.p-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center}
+@media(max-width:880px){.p-grid{grid-template-columns:minmax(0,1fr)}}
+#pricing h2{font-size:clamp(64px,9vw,140px)}
+#pricing .lede{font-size:clamp(18px,1.5vw,21px);max-width:34ch;margin:22px 0 0}
+#pricing .urg{margin-top:28px;font-family:"Bebas Neue";font-size:clamp(26px,2.6vw,36px);letter-spacing:.02em}
+.callsheet{background:#0d0d0f;color:var(--text);border-radius:3px;box-shadow:0 30px 70px rgba(13,13,15,.35)}
+.cs-head{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.cs-head div{padding:14px 18px;font-size:12px}
+.cs-head div+div{border-left:1px solid var(--line)}
+.cs-head small{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--secondary)}
+.cs-body{padding:clamp(22px,3vw,36px)}
+.cs-body h3{font-size:clamp(34px,3.5vw,48px);margin-bottom:20px}
+.inc{list-style:none;padding:0;margin:0 0 26px;display:grid}
+.inc li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.inc li b{font-weight:500}
+.inc li span{display:block;color:var(--muted);font-size:14px}
+.buy label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--secondary);margin-bottom:8px}
+.buy input{width:100%;padding:15px 16px;background:#18181b;border:1px solid var(--line);color:var(--text);font:inherit;border-radius:2px;margin-bottom:14px}
+.buy .btn{width:100%}
+.fine{font-size:13px;color:var(--muted);margin:14px 0 0}
+.err{color:#ff8a6b;font-size:13px;min-height:18px;margin:-6px 0 8px}
+
+/* who for */
+#who-for{padding-block:clamp(90px,12vw,150px)}
+.wf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,48px)}
+@media(max-width:960px){.wf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wf .desk{grid-column:1/-1}}
+@media(max-width:620px){.wf{grid-template-columns:minmax(0,1fr)}}
+#who-for h2{font-size:clamp(48px,6vw,88px);margin-bottom:48px;max-width:16ch}
+.cast h3{font-size:44px;margin-bottom:6px}
+.cast .role{font-size:13px;color:var(--secondary);margin-bottom:22px;letter-spacing:.12em;text-transform:uppercase}
+.cast ul{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.cast li{padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px}
+.notcast h3{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--accent);text-decoration-thickness:3px}
+.notcast li{color:var(--muted)}
+.desk figure{margin:0}
+.desk img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.kit{margin-top:16px;background:#1b1b1e;border:1px solid var(--line);padding:20px}
+.kit h4{margin:0 0 10px;font-family:"Bebas Neue";font-weight:400;font-size:26px;letter-spacing:.03em}
+.kit p{margin:0;color:var(--muted);font-size:15px}
+
+/* final */
+#final-cta{min-height:88vh;display:flex;align-items:center;background:#0d0d0f url(img/film-masterclass.c5.final-frame.jpg) center/cover no-repeat;overflow:hidden}
+#final-cta::before{content:"";position:absolute;inset:0;background:rgba(13,13,15,.62)}
+#final-cta::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,13,15,.85),rgba(13,13,15,0) 60%)}
+.fin{position:relative;z-index:2;width:100%;padding-block:100px;text-align:center}
+.fin h2{font-size:clamp(60px,14vw,230px);line-height:.86}
+.fin h2 span{display:block;color:var(--secondary)}
+.fin p{max-width:42ch;margin:28px auto 34px;font-size:clamp(17px,1.4vw,20px)}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference) and (min-width:900px){
+    #final-cta{animation:pan linear both;animation-timeline:view()}
+    @keyframes pan{from{background-position:center 30%}to{background-position:center 70%}}
+  }
+}
+footer{background:var(--primary);border-top:1px solid var(--line);padding-block:36px;font-size:13px;color:var(--muted)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+.foot nav{display:flex;gap:22px;flex-wrap:wrap}
+.foot a{text-decoration:none}
+
+/* motion */
+.rv{transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1)}
+.rv.pre{opacity:0;transform:translateY(32px)}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+  .hero h1 span{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+  .hero h1 span:nth-child(2){animation-delay:.12s}
+  .slate{animation:rise .8s .3s cubic-bezier(.2,.7,.2,1) both}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="#hero"><i aria-hidden="true"></i>AI Film Making Masterclass</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#storyboard">Shot List</a>
+      <a href="#sample-prompt">Sample Page</a>
+      <a href="#reviews">Dailies</a>
+      <a href="#who-for">Casting</a>
+    </nav>
+    <a class="btn head-cta" href="#pricing">Buy the Masterclass</a>
+  </div>
+</header>
+
+<main>
+<section id="hero" class="hero" aria-label="Introduction">
+  <img class="bgimg" src="img/film-masterclass.c5.hero.jpg" alt="A lone figure on a rain-wet coastal road at dusk, lit by a single amber streetlamp, framed like a film still">
+  <div class="slate" aria-label="Slate: Scene 01, Take 1">
+    <div class="slate-top"></div>
+    <div class="slate-grid">
+      <div class="slate-prod"><small>Production</small>Your first short</div>
+      <div><small>Scene</small><b>01</b></div>
+      <div><small>Take</small><b>1</b></div>
+    </div>
+  </div>
+  <div class="wrap hero-in">
+    <p class="mono" style="color:var(--secondary);margin:0 0 18px">AI Film Making Masterclass</p>
+    <h1><span>Direct your first</span><span>AI short film.</span></h1>
+    <p class="sub">A masterclass in turning prompts into scenes, scenes into a story.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#pricing">Buy the Masterclass</a>
+      <a class="textlink" href="#storyboard">See the syllabus</a>
+    </div>
+  </div>
+</section>
+
+<section id="storyboard" aria-labelledby="sb-title">
+  <div class="wrap sb-head">
+    <h2 id="sb-title">The Shot List</h2>
+    <p>Six modules, shot in order, like a production. Each panel is one stage of the film — what you learn, and the piece of your own short you walk away with.</p>
+  </div>
+  <div class="strip-outer">
+    <div class="sprocket" aria-hidden="true"></div>
+    <div class="strip" tabindex="0" aria-label="Curriculum storyboard, scroll horizontally">
+      <article class="panel rv"><div class="num">01</div><h3>Script &amp; logline</h3><dl><div><dt>You learn</dt><dd>How to shape a one-sentence premise into a three-beat story that fits in sixty seconds.</dd></div><div><dt>You make</dt><dd>A one-page script and your logline.</dd></div></dl><div class="dur">Pre-production</div></article>
+      <article class="panel rv"><div class="num">02</div><h3>Look-book &amp; visual consistency</h3><dl><div><dt>You learn</dt><dd>Palette, era, texture and lens language locked into a reusable style block.</dd></div><div><dt>You make</dt><dd>A look-book of reference frames and your master style prompt.</dd></div></dl><div class="dur">Pre-production</div></article>
+      <article class="panel rv"><div class="num">03</div><h3>Shot design &amp; camera language</h3><dl><div><dt>You learn</dt><dd>Writing lens, height, movement and light into prompts so the model shoots like a camera operator.</dd></div><div><dt>You make</dt><dd>A full shot list with coverage for every scene.</dd></div></dl><div class="dur">Production</div></article>
+      <article class="panel rv"><div class="num">04</div><h3>Character continuity</h3><dl><div><dt>You learn</dt><dd>Character sheets, reference stills and anchoring so the same face appears in every shot.</dd></div><div><dt>You make</dt><dd>A locked character sheet and every shot of your film.</dd></div></dl><div class="dur">Production</div></article>
+      <article class="panel rv"><div class="num">05</div><h3>Sound, voice &amp; score</h3><dl><div><dt>You learn</dt><dd>Room tone, foley, AI voice performance and a score that turns with the story.</dd></div><div><dt>You make</dt><dd>A complete sound bed, dialogue and music cue.</dd></div></dl><div class="dur">Post-production</div></article>
+      <article class="panel rv"><div class="num">06</div><h3>Edit, grade &amp; deliver</h3><dl><div><dt>You learn</dt><dd>Cutting for rhythm, matching shots with a grade, titles and export for festivals and socials.</dd></div><div><dt>You make</dt><dd>Your finished 60-second short, delivered.</dd></div></dl><div class="dur">Picture lock</div></article>
+    </div>
+    <div class="sprocket" aria-hidden="true"></div>
+  </div>
+  <div class="wrap"><p class="strip-hint">Swipe or scroll the strip to read all six panels.</p></div>
+</section>
+
+<section id="sample-prompt" aria-labelledby="sp-title">
+  <div class="wrap sp-grid">
+    <div class="rv">
+      <h2 id="sp-title">Read a Page of the Script</h2>
+      <div class="script" aria-label="Sample scene">
+        <p class="slug">Int. Lighthouse — Night.</p>
+        <p>Wind hammers the glass. The lamp turns.</p>
+        <p>A keeper finds a letter dated tomorrow.</p>
+      </div>
+      <p style="color:var(--muted);margin:0 0 20px">Three lines become three shots. Open each to see the lens, movement, light and the exact prompt — this is how every lesson works.</p>
+      <div class="shots">
+        <details>
+          <summary><b>Shot 1 — Wide</b><span>Establish</span></summary>
+          <div class="shot-body">
+            <div class="specs"><div><small>Lens</small>24mm</div><div><small>Move</small>Slow push-in</div><div><small>Light</small>Lamp sweep</div><div><small>Length</small>4 sec</div></div>
+            <div class="prompt-label">Prompt <button class="copy" type="button">Copy</button></div>
+            <pre class="prompt">Wide shot, 24mm, interior of a cramped lighthouse lamp room at night, rain streaking curved glass, the great lens rotating and sweeping a beam across the room, an older keeper in a wool coat small in frame by a desk, slow push-in, cold blue moonlight with warm sweeps of lamp light, 35mm film grain, muted teal and amber palette.</pre>
+          </div>
+        </details>
+        <details open>
+          <summary><b>Shot 2 — Close-up</b><span>The discovery · still shown</span></summary>
+          <div class="shot-body">
+            <div class="specs"><div><small>Lens</small>85mm</div><div><small>Move</small>Locked off</div><div><small>Light</small>Single lamp</div><div><small>Length</small>3 sec</div></div>
+            <div class="prompt-label">Prompt <button class="copy" type="button">Copy</button></div>
+            <pre class="prompt">Close-up, 85mm, shallow depth of field, weathered hands of the same keeper holding an unopened envelope, handwritten date clearly tomorrow's, oil lamp as the only key light from frame left, deep shadows, dust in the air, locked-off camera, 35mm film grain, muted teal and amber palette.</pre>
+          </div>
+        </details>
+        <details>
+          <summary><b>Shot 3 — Medium</b><span>Reaction</span></summary>
+          <div class="shot-body">
+            <div class="specs"><div><small>Lens</small>50mm</div><div><small>Move</small>Slow dolly left</div><div><small>Light</small>Beam crosses face</div><div><small>Length</small>4 sec</div></div>
+            <div class="prompt-label">Prompt <button class="copy" type="button">Copy</button></div>
+            <pre class="prompt">Medium shot, 50mm, the same keeper looking up from the letter toward the dark window, the rotating beam crossing his face once, slow dolly left, cold blue fill, warm lamp key, 35mm film grain, muted teal and amber palette.</pre>
+          </div>
+        </details>
+      </div>
+    </div>
+    <div class="still rv">
+      <figure>
+        <img src="img/film-masterclass.c5.sample-shot.jpg" alt="Close-up of a lighthouse keeper's weathered hands holding an envelope by lamplight">
+        <figcaption><b>Shot 2 — generated still</b><span>85mm · lamp key</span></figcaption>
+      </figure>
+      <p class="note">Notice what repeats across all three prompts: the keeper, the palette, the grain. That shared block is the look-book from Module 02 — it's why the shots cut together.</p>
+    </div>
+  </div>
+</section>
+
+<section id="before-after" aria-labelledby="ba-title">
+  <div class="wrap">
+    <h2 id="ba-title" class="rv">Random Clips <em>vs.</em> Directed Scenes</h2>
+    <div class="ba">
+      <div class="before rv">
+        <figure><img src="img/film-masterclass.c5.before-clip.jpg" alt="Mismatched, chaotic AI-generated clips with inconsistent lighting and faces"><span class="tag">Take 1</span></figure>
+        <h3>Random clips</h3>
+        <ul>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c9b99a" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Your character changes face between shots</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c9b99a" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>No camera logic — every angle is a coin toss</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c9b99a" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Silent, or a stock track pasted on top</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c9b99a" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>No ending — just a folder of clips</li>
+        </ul>
+      </div>
+      <div class="after rv">
+        <figure><img src="img/film-masterclass.c5.after-clip.jpg" alt="A color-graded, cinematically composed final frame from a directed short film"><span class="tag">Final Cut</span></figure>
+        <h3>Directed scenes</h3>
+        <ul>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f2ede4" stroke-width="2" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>A locked character sheet carried through every shot</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f2ede4" stroke-width="2" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Planned coverage: wide, medium and close for each beat</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f2ede4" stroke-width="2" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Scored, mixed and graded to one look</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f2ede4" stroke-width="2" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>A finished short with a beginning, middle and end</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" aria-labelledby="d-title">
+  <div class="wrap">
+    <div class="d-top">
+      <h2 id="d-title">Dailies</h2>
+      <p>Screening notes from the course's own example short — the film we build together, frame by frame, so you can see the standard before you start.</p>
+    </div>
+    <div class="dailies">
+      <figure class="lead rv"><img src="img/film-masterclass.c5.after-clip.jpg" alt="Graded hero frame from the course example short"><figcaption><b>Sc. 04 · Tk. 3 — circle take</b><span>Grade holds skin tones under mixed light</span></figcaption></figure>
+      <figure class="rv"><img src="img/film-masterclass.c5.dailies-1.jpg" alt="Still from the example short: a close-up character portrait"><figcaption><b>Sc. 02 · Tk. 2</b><span>Same face as Sc. 04</span></figcaption></figure>
+      <figure class="rv"><img src="img/film-masterclass.c5.dailies-2.jpg" alt="Still from the example short: an atmospheric wide landscape"><figcaption><b>Sc. 01 · Tk. 1</b><span>Opening wide</span></figcaption></figure>
+    </div>
+    <div class="brief rv">
+      <div>
+        <p class="mono" style="color:var(--secondary);margin:0 0 12px">Final assignment</p>
+        <h3>A 60-second short you finish inside the course.</h3>
+      </div>
+      <ol>
+        <li><div><b>Open on a wide.</b> Establish place and mood in one shot.</div></li>
+        <li><div><b>One character, locked.</b> Same face, wardrobe and light from first frame to last.</div></li>
+        <li><div><b>Coverage for every beat.</b> At least one wide, medium and close-up per scene.</div></li>
+        <li><div><b>Sound you designed.</b> Room tone, effects, a voice or score that carries the turn.</div></li>
+        <li><div><b>An ending.</b> Graded, titled and exported — ready to screen.</div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" aria-labelledby="p-title">
+  <div class="wrap p-grid">
+    <div class="rv">
+      <h2 id="p-title">Call Sheet</h2>
+      <p class="lede">Everything on set, in one package. Your price is confirmed on the secure checkout page before you pay.</p>
+      <p class="urg">Enrol today and start Module 01 tonight.</p>
+    </div>
+    <div class="callsheet rv">
+      <div class="cs-head">
+        <div><small>Production</small>AI Film Making Masterclass</div>
+        <div><small>Call time</small>Instant access</div>
+        <div><small>Location</small>Online</div>
+      </div>
+      <div class="cs-body">
+        <h3>The full masterclass</h3>
+        <ul class="inc">
+          <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9b99a" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M10 9l5 3-5 3z"/></svg><div><b>Six modules</b><span>Script to delivery, in production order</span></div></li>
+          <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9b99a" stroke-width="1.8" aria-hidden="true"><path d="M3 7h7l2 2h9v10H3z"/></svg><div><b>Sample project files</b><span>The example short's script, look-book and stills</span></div></li>
+          <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9b99a" stroke-width="1.8" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg><div><b>Prompt templates</b><span>Style, character and shot blocks to reuse</span></div></li>
+          <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9b99a" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v14H4zM4 10h16M10 10v9"/></svg><div><b>Shot-list worksheets</b><span>Lens, movement, light and length for every shot</span></div></li>
+          <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9b99a" stroke-width="1.8" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg><div><b>Lifetime updates</b><span>New lessons as the tools change</span></div></li>
+        </ul>
+        <form class="buy" id="buy" action="/checkout" method="get" novalidate>
+          <label for="email">Email for your course login</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@studio.com" required>
+          <p class="err" id="err" aria-live="polite"></p>
+          <button class="btn" type="submit">Buy Now — Get Instant Access</button>
+          <p class="fine">Clicking opens secure checkout with your email filled in. Your login arrives at this address once payment is confirmed.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="who-for" aria-labelledby="wf-title">
+  <div class="wrap">
+    <h2 id="wf-title" class="rv">Casting call: is this your film?</h2>
+    <div class="wf">
+      <div class="cast rv">
+        <h3>Cast</h3>
+        <p class="role">This is for you if…</p>
+        <ul>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c9b99a" stroke-width="2" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>You're a storyteller with ideas that never made it past a few clips</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c9b99a" stroke-width="2" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>You're an editor who knows the cut but not the prompt</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c9b99a" stroke-width="2" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>You're a creator using any AI video tool and want a finished film</li>
+        </ul>
+      </div>
+      <div class="cast notcast rv">
+        <h3>Not cast</h3>
+        <p class="role">Skip it if…</p>
+        <ul>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c9b99a" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>You want one-click viral clips</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c9b99a" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>You have no interest in story, only effects</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c9b99a" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>You want a tool tutorial rather than a director's method</li>
+        </ul>
+      </div>
+      <div class="desk rv">
+        <figure><img src="img/film-masterclass.c5.filmmaker-desk.jpg" alt="A filmmaker at a desk at night, reviewing a storyboard beside an editing timeline"></figure>
+        <div class="kit">
+          <h4>Your kit list</h4>
+          <p>A laptop and a subscription to an AI video tool of your choice. That's the whole crew.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="final-cta" aria-labelledby="fin-title">
+  <div class="wrap fin">
+    <h2 id="fin-title">That's a wrap —<span>your turn.</span></h2>
+    <p>Six modules. One short film with your name in the credits.</p>
+    <a class="btn" href="#pricing">Buy Now — Get Instant Access</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 AI Film Making Masterclass. All rights reserved.</span>
+    <nav aria-label="Footer"><a href="#storyboard">The Shot List</a><a href="#sample-prompt">Sample Page</a><a href="#pricing">Call Sheet</a></nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // copy buttons
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=b.closest('.shot-body').querySelector('.prompt').textContent;
+      if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1600)},function(){b.textContent='Select text'})}
+      else{b.textContent='Select text'}
+    });
+  });
+  // form validation
+  var f=document.getElementById('buy'),e=document.getElementById('email'),err=document.getElementById('err');
+  f.addEventListener('submit',function(ev){
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.value.trim())){ev.preventDefault();err.textContent='Enter a valid email so we can send your login.';e.focus();}
+    else err.textContent='';
+  });
+  // reveal (enhancement only, with failsafe)
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+  var els=[].slice.call(document.querySelectorAll('.rv'));
+  var io=new IntersectionObserver(function(en){
+    en.forEach(function(x){if(x.isIntersecting){var i=els.indexOf(x.target)%4;setTimeout(function(){x.target.classList.remove('pre')},i*90);io.unobserve(x.target);}});
+  },{threshold:.12});
+  els.forEach(function(el){
+    var r=el.getBoundingClientRect();
+    if(r.top>window.innerHeight){el.classList.add('pre');io.observe(el);}
+  });
+  setTimeout(function(){els.forEach(function(el){el.classList.remove('pre')})},4000);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walk in like you've been before. | First Rep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo%20Black:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=Source%20Serif%204:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#1f3a2e;--secondary:#c9b99a;--accent:#ff6b35;--bg:#f5f1e8;--text:#1b1b18;--h:'Archivo Black',sans-serif;--b:'Source Serif 4',Georgia,serif}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:hidden;max-width:100%;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--b);font-size:18px;line-height:1.6}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--h);font-weight:400;line-height:1.05;letter-spacing:-.02em;margin:0}
+p{margin:0}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(20px,5vw,64px)}
+section{padding-block:clamp(72px,10vw,128px)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--text);font-family:var(--h);font-size:15px;padding:16px 26px;border-radius:4px;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s;min-height:48px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.risk{font-size:14px;margin-top:12px;opacity:.9}
+
+/* header */
+header{position:absolute;top:0;left:0;right:0;z-index:20;color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;padding-block:18px;gap:20px}
+.brand{font-family:var(--h);font-size:20px;color:#fff;text-decoration:none;white-space:nowrap}
+.links{display:flex;gap:28px;margin-left:auto;margin-right:28px}
+.links a{color:#fff;text-decoration:none;font-size:16px}
+.nav .btn{padding:11px 18px;font-size:13px;white-space:nowrap}
+@media(max-width:860px){.links{display:none}}
+@media(max-width:400px){.nav .btn{padding:10px 12px;font-size:12px}.brand{font-size:17px}}
+
+/* hero */
+#hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:0;color:#fff;overflow:hidden}
+#hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+#hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,22,18,.55) 0%,rgba(15,22,18,.2) 30%,rgba(15,22,18,.72) 62%,rgba(15,22,18,.9) 100%)}
+.hero-in{position:relative;z-index:2;padding-block:140px clamp(48px,8vw,96px);width:100%}
+#hero h1{font-size:clamp(2.6rem,8.4vw,7.4rem);max-width:13ch;letter-spacing:-.035em}
+#hero .sub{font-size:clamp(1.1rem,2vw,1.45rem);margin:22px 0 32px;max-width:44ch}
+.threshold{display:flex;align-items:center;gap:12px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:22px;color:var(--secondary)}
+.threshold i{display:block;width:48px;height:2px;background:var(--secondary)}
+
+/* the door */
+#the-door h2{font-size:clamp(2.2rem,5.5vw,4.4rem);max-width:14ch}
+.door-intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:64px}
+.door-intro p{font-size:19px;max-width:42ch}
+.route{list-style:none;margin:0;padding:0;position:relative}
+.route::before{content:"";position:absolute;left:23px;top:10px;bottom:10px;border-left:2px dashed var(--secondary)}
+.route li{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);gap:22px;padding:22px 0;max-width:760px}
+.route li:nth-child(even){margin-left:clamp(0px,12vw,180px)}
+.route .dot{width:48px;height:48px;border-radius:50%;background:var(--bg);border:2px solid var(--primary);display:grid;place-items:center;color:var(--primary)}
+.route h3{font-size:clamp(1.25rem,2.4vw,1.7rem);color:var(--primary);margin-bottom:6px}
+.route li:last-child .dot{background:var(--primary);color:var(--bg)}
+@media(max-width:760px){.door-intro{grid-template-columns:1fr}}
+
+/* floor map */
+#floor-map{background:#ece5d6}
+#floor-map h2{font-size:clamp(2rem,4.6vw,3.6rem);margin-bottom:12px}
+.fm-lede{max-width:52ch;margin-bottom:44px}
+.fm-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.plan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(92px,auto));gap:6px;background:var(--primary);padding:6px;border-radius:6px}
+.zone{background:var(--bg);border:0;font-family:var(--h);font-size:clamp(12px,1.5vw,15px);color:var(--primary);cursor:pointer;padding:12px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;transition:background .2s,color .2s}
+.zone small{font-family:var(--b);font-size:12px;opacity:.75}
+.zone:hover,.zone:focus-visible,.zone[aria-pressed="true"]{background:var(--secondary);outline:none}
+.zone[aria-pressed="true"]{background:var(--primary);color:var(--bg);box-shadow:inset 0 0 0 3px var(--accent)}
+.z-rec{grid-column:1/2;grid-row:3/4}
+.z-lock{grid-column:1/2;grid-row:1/3}
+.z-card{grid-column:2/5;grid-row:1/2}
+.z-mach{grid-column:2/4;grid-row:2/4}
+.z-free{grid-column:4/5;grid-row:2/3}
+.z-mat{grid-column:4/5;grid-row:3/4}
+.door-mark{font-family:var(--b);font-size:12px;color:var(--bg);padding:6px 4px 0}
+.zinfo{background:#fff;border-radius:6px;padding:26px;margin-top:20px;min-height:220px;box-shadow:0 10px 30px rgba(31,58,46,.08)}
+.zinfo h3{font-size:1.5rem;color:var(--primary);margin-bottom:12px}
+.zinfo dl{margin:0;display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 16px;font-size:16px}
+.zinfo dt{font-family:var(--h);font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--primary);padding-top:3px}
+.zinfo dd{margin:0}
+.coach-fig img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+.coach-fig figcaption{font-size:14px;margin-top:10px;font-style:italic}
+.coach-fig{margin:0}
+@media(max-width:900px){.fm-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.zinfo dl{grid-template-columns:1fr}.plan{grid-template-rows:repeat(3,minmax(78px,auto))}.zone{padding:8px}}
+
+/* stages */
+#stages h2{font-size:clamp(2.2rem,5vw,4rem);max-width:16ch;margin-bottom:60px}
+.path{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:0;position:relative}
+.path::before{content:"";position:absolute;top:44px;left:6%;right:6%;border-top:3px dotted var(--primary)}
+.step{position:relative;padding-right:28px}
+.step:nth-child(2){margin-top:70px}.step:nth-child(3){margin-top:140px}
+.num{width:88px;height:88px;border-radius:50%;background:var(--primary);color:var(--bg);font-family:var(--h);font-size:40px;display:grid;place-items:center;margin-bottom:22px;position:relative}
+.step h3{font-size:clamp(1.4rem,2.4vw,1.9rem);margin-bottom:10px}
+.step p{max-width:32ch}
+.step .tag{display:inline-block;margin-top:14px;font-size:13px;border-bottom:2px solid var(--secondary)}
+.stage-cta{margin-top:72px;display:flex;flex-wrap:wrap;align-items:center;gap:20px}
+@media(max-width:820px){.path{grid-template-columns:1fr;gap:40px}.path::before{top:0;bottom:0;left:43px;right:auto;border-top:0;border-left:3px dotted var(--primary)}.step,.step:nth-child(2),.step:nth-child(3){margin-top:0;padding-left:0}}
+
+/* sample card */
+#sample-card{background:var(--secondary)}
+.sc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
+.sc-grid h2{font-size:clamp(2rem,4.4vw,3.4rem);margin-bottom:16px}
+.bench img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:6px}
+.card{background:#fffdf7;border-radius:4px;padding:clamp(22px,3vw,36px);box-shadow:0 18px 40px rgba(27,27,24,.18);margin-top:28px}
+.card-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--text);padding-bottom:10px;margin-bottom:12px;gap:10px;flex-wrap:wrap}
+.card-head b{font-family:var(--h);font-weight:400;font-size:18px}
+.card-head span{font-size:13px}
+.card ol{margin:0;padding:0;list-style:none;counter-reset:c}
+.card li{counter-increment:c;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px dashed var(--secondary);font-size:16px}
+.card li::before{content:counter(c);font-family:var(--h);color:var(--primary)}
+.card li em{display:block;font-size:14px;color:#4a4a42}
+.card .tip{margin-top:14px;font-size:15px;background:var(--bg);padding:12px 14px;border-left:4px solid var(--primary)}
+@media(max-width:860px){.sc-grid{grid-template-columns:1fr}}
+
+/* who for */
+#who-for h2{font-size:clamp(2rem,4.6vw,3.6rem);margin-bottom:48px;max-width:18ch}
+.fit{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.fit>div{padding:clamp(24px,3.5vw,44px);border-radius:6px}
+.yes{background:#fff;box-shadow:0 10px 30px rgba(31,58,46,.08)}
+.no{border:1px solid var(--secondary)}
+.fit h3{font-size:1.5rem;margin-bottom:20px}
+.fit ul{list-style:none;padding:0;margin:0}
+.fit li{display:flex;gap:14px;padding:12px 0;border-top:1px solid #e6dfcf}
+.fit li svg{flex:none;margin-top:4px}
+.yes li{font-size:19px}
+
+/* proof */
+#proof{background:var(--primary);color:var(--bg)}
+.proof-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(28px,5vw,72px);align-items:start}
+.label{display:inline-block;background:var(--secondary);color:var(--text);font-size:13px;padding:5px 10px;border-radius:3px;margin-bottom:22px;font-family:var(--h)}
+.journal{font-size:clamp(1.4rem,2.8vw,2.2rem);font-style:italic;font-weight:300;line-height:1.35}
+.journal span{display:block;margin-top:18px;font-size:15px;font-style:normal;opacity:.85}
+.proof-side h2{font-size:clamp(2rem,4.2vw,3.2rem);color:var(--bg);margin-bottom:18px}
+.proof-side p{opacity:.92;max-width:36ch}
+
+/* close */
+#close{position:relative;min-height:88vh;display:flex;align-items:center;color:#fff;overflow:hidden;background:#111 url(img/gym-confidence.c5.leaving.jpg) center/cover no-repeat}
+#close::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,18,15,.86) 0%,rgba(14,18,15,.68) 50%,rgba(14,18,15,.35) 100%)}
+.close-in{position:relative;z-index:2}
+#close h2{font-size:clamp(2.2rem,6vw,5rem);max-width:14ch;margin-bottom:28px}
+
+/* form */
+#book{background:var(--bg)}
+.book-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px)}
+#book h2{font-size:clamp(1.8rem,3.6vw,2.8rem);margin-bottom:14px}
+form{background:#fff;padding:clamp(22px,3vw,36px);border-radius:6px;box-shadow:0 10px 30px rgba(31,58,46,.08);display:grid;gap:16px}
+label{font-size:15px;font-weight:600;display:grid;gap:6px}
+input,select,textarea{font:inherit;font-size:16px;padding:12px;border:1px solid #bfb5a0;border-radius:4px;background:var(--bg);width:100%;color:var(--text)}
+.status{font-size:15px;min-height:1.4em}
+.status.ok{color:var(--primary);font-weight:600}
+.status.err{color:#a3360f}
+@media(max-width:820px){.book-grid,.proof-in,.fit{grid-template-columns:1fr}}
+
+footer{background:var(--text);color:var(--bg);padding:36px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+.rv{transition:opacity .65s ease-out,transform .65s ease-out}
+.rv.pre{opacity:0;transform:translateY(32px)}
+@media(prefers-reduced-motion:reduce){.rv,.rv.pre{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap nav">
+<a class="brand" href="#hero">First Rep</a>
+<nav class="links" aria-label="Main"><a href="#the-door">The walk-through</a><a href="#floor-map">Floor map</a><a href="#stages">Stages</a><a href="#sample-card">Visit card</a></nav>
+<a class="btn" href="#book">Book a free chat</a>
+</div>
+</header>
+
+<main>
+<section id="hero">
+<img src="img/gym-confidence.c5.hero.jpg" alt="Glass door of a gym seen from just outside on the pavement, soft morning light falling across the entrance">
+<div class="wrap hero-in">
+<div class="threshold"><i></i>Step one is the doorway</div>
+<h1>Walk in like you've been before.</h1>
+<p class="sub">A guided program for people who have never used a gym.</p>
+<a class="btn" href="#book">Book a free first-visit chat</a>
+<p class="risk">Free conversation, nothing to buy on the call.</p>
+</div>
+</section>
+
+<section id="the-door">
+<div class="wrap">
+<div class="door-intro rv">
+<h2>From the door to the bench</h2>
+<p>Nobody worries about "the gym." They worry about the next ten metres. So here are the worries in the order you actually meet them, with the plain answer to each.</p>
+</div>
+<ol class="route">
+<li class="rv"><span class="dot">1</span><div><h3>The front desk</h3><p>Say your name and that it's your first visit. They hear it every day.</p></div></li>
+<li class="rv"><span class="dot">2</span><div><h3>The changing room</h3><p>Come dressed to train and you only need it for your bag and coat.</p></div></li>
+<li class="rv"><span class="dot">3</span><div><h3>Where to stand</h3><p>At the edge of the floor, by the water fountain. That's where people pause.</p></div></li>
+<li class="rv"><span class="dot">4</span><div><h3>How a machine adjusts</h3><p>Every one has a pin or lever and a sticker diagram. Your coach shows you the first few.</p></div></li>
+<li class="rv"><span class="dot">5</span><div><h3>What if someone's waiting</h3><p>Ask "mind if I work in?" or finish your set and step aside. Both are normal.</p></div></li>
+<li class="rv"><span class="dot">6</span><div><h3>When to leave</h3><p>When your card is done. Wipe the bench, pick up your bag, walk out. That's a full visit.</p></div></li>
+</ol>
+</div>
+</section>
+
+<section id="floor-map">
+<div class="wrap">
+<h2 class="rv">Learn the room before you're in it</h2>
+<p class="fm-lede rv">Tap any zone on this typical gym layout to see what happens there, the unwritten rule, and which stage of the program brings you to it.</p>
+<div class="fm-grid">
+<div class="rv">
+<div class="plan" role="group" aria-label="Gym floor plan">
+<button class="zone z-lock" data-z="lockers" aria-pressed="false">Lockers<small>Bag, coat, keys</small></button>
+<button class="zone z-card" data-z="cardio" aria-pressed="false">Cardio<small>Bikes, treadmills</small></button>
+<button class="zone z-mach" data-z="machines" aria-pressed="false">Machines<small>Guided, seated</small></button>
+<button class="zone z-free" data-z="free" aria-pressed="false">Free weights<small>Later on</small></button>
+<button class="zone z-rec" data-z="reception" aria-pressed="true">Reception<small>You enter here</small></button>
+<button class="zone z-mat" data-z="mat" aria-pressed="false">Stretch mat<small>Cool down</small></button>
+</div>
+<p class="door-mark">↑ Entrance at reception</p>
+<div class="zinfo" aria-live="polite" id="zinfo">
+<h3>Reception</h3>
+<dl><dt>What you do</dt><dd>Check in with your card or name. Ask where the lockers are.</dd><dt>Unwritten rule</dt><dd>No need to explain yourself. "First time here" is plenty.</dd><dt>Introduced in</dt><dd>Stage 1 · Walk-through</dd></dl>
+</div>
+</div>
+<figure class="coach-fig rv">
+<img src="img/gym-confidence.c5.coach-seat.jpg" alt="A coach kneels beside a beginner on a leg press, pointing to the seat adjustment lever">
+<figcaption>The seat lever, shown once in person, so it's never a mystery again.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section id="stages">
+<div class="wrap">
+<h2 class="rv">Three stages, one walking route</h2>
+<div class="path">
+<div class="step rv"><div class="num">1</div><h3>Walk-through</h3><p>Your coach tours the gym with you at a quiet time. Every zone, every door, at your pace.</p><span class="tag">You're never alone here</span></div>
+<div class="step rv"><div class="num">2</div><h3>Your first routine</h3><p>A short written plan you can follow on your own, built around what you tried on the walk-through.</p><span class="tag">You get the visit card</span></div>
+<div class="step rv"><div class="num">3</div><h3>Solo visit with backup</h3><p>You go alone. Afterwards, message your coach: what went well, what felt odd. They reply and adjust.</p><span class="tag">Backup on your phone</span></div>
+</div>
+<div class="stage-cta rv"><a class="btn" href="#book">Book a free first-visit chat</a><span class="risk" style="margin:0">Free conversation, nothing to buy on the call.</span></div>
+</div>
+</section>
+
+<section id="sample-card">
+<div class="wrap sc-grid">
+<div class="rv">
+<h2>The card in your pocket</h2>
+<p>Stage two ends with this: one printed card, the whole visit in order, with the small things written down so you don't have to remember them.</p>
+<div class="card">
+<div class="card-head"><b>First Rep · Visit card</b><span>Sample · your own will be written for you</span></div>
+<ol>
+<li><div>Arrive<em>Dressed to train. Water bottle filled.</em></div></li>
+<li><div>Check in<em>"Hi, I'm a member, first time on my own."</em></div></li>
+<li><div>Lockers<em>Bag in, keep your card and phone.</em></div></li>
+<li><div>5 min easy bike<em>Pick any bike. You should be able to talk.</em></div></li>
+<li><div>Leg press<em>Set the seat so knees bend to about a right angle. 2 × 10.</em></div></li>
+<li><div>Seated row<em>Chest against the pad. Pull to your belly. 2 × 10.</em></div></li>
+<li><div>Chest press<em>Handles level with mid-chest. 2 × 10.</em></div></li>
+<li><div>Stretch on mat<em>Legs, then shoulders. Slow.</em></div></li>
+<li><div>Wipe down<em>Spray on the cloth, not the seat.</em></div></li>
+<li><div>Leave<em>That's the visit. Message your coach.</em></div></li>
+</ol>
+<p class="tip">If someone's waiting, ask: "Mind if I work in?"</p>
+</div>
+</div>
+<div class="bench rv"><img src="img/gym-confidence.c5.card-bench.jpg" alt="A printed visit card resting on a wooden locker room bench beside a water bottle and towel"></div>
+</div>
+</section>
+
+<section id="who-for">
+<div class="wrap">
+<h2 class="rv">Is this your route?</h2>
+<div class="fit">
+<div class="yes rv"><h3>This is for you if</h3><ul>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f3a2e" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>You've never joined a gym.</li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f3a2e" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>You joined once and never went.</li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f3a2e" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>You feel watched the moment you walk in.</li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f3a2e" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>You don't know the words, and don't want to ask.</li>
+</ul></div>
+<div class="no rv"><h3>Not for you if</h3><ul>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1b1b18" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>You want competition prep.</li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1b1b18" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>You already train regularly.</li>
+</ul></div>
+</div>
+</div>
+</section>
+
+<section id="proof">
+<div class="wrap proof-in">
+<div class="proof-side rv">
+<h2>Your first chat costs nothing.</h2>
+<p>We'd rather show you what the first week can feel like than quote numbers at you. This is an example reflection, the kind of note members write to their coach after a solo visit.</p>
+</div>
+<blockquote class="rv" style="margin:0">
+<span class="label">Example journal entry, not a real member</span>
+<p class="journal">"Went on my own today. Stood by the fountain for a minute, then just started the bike. Leg press seat took me two tries but I remembered the lever. Someone was waiting for the row, so I asked to work in. He said sure. I left before I'd planned to, and I'm fine with that."<span>— Sample first-week reflection, written to show the format</span></p>
+</blockquote>
+</div>
+</section>
+
+<section id="close">
+<div class="wrap close-in rv">
+<h2>The hardest part is the door. We'll walk it with you.</h2>
+<a class="btn" href="#book">Book a free first-visit chat</a>
+<p class="risk">Free conversation, nothing to buy on the call.</p>
+</div>
+</section>
+
+<section id="book">
+<div class="wrap book-grid">
+<div class="rv">
+<h2>Book your free first-visit chat</h2>
+<p>Leave your name and how you'd like to be reached. A First Rep coach will contact you to set a time for a short conversation. Nothing to buy, no pressure to sign up.</p>
+</div>
+<form id="bookform" class="rv" novalidate>
+<label>Your first name<input name="name" required autocomplete="given-name"></label>
+<label>Email or phone<input name="contact" required autocomplete="email"></label>
+<label>Best time to reach you<select name="time"><option>Weekday mornings</option><option>Weekday evenings</option><option>Weekends</option></select></label>
+<label>Anything you'd like the coach to know (optional)<textarea name="note" rows="3"></textarea></label>
+<button class="btn" type="submit">Send my chat request</button>
+<p class="status" id="status" role="status"></p>
+</form>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 First Rep. Coaching for first-time gym-goers.</span><a href="#hero" style="color:var(--bg)">Back to the door</a></div></footer>
+
+<script>
+(function(){
+var Z={reception:["Reception","Check in with your card or name. Ask where the lockers are.","No need to explain yourself. \"First time here\" is plenty.","Stage 1 · Walk-through"],
+lockers:["Lockers","Leave your bag and coat. Keep your phone for your card.","Take one locker, not two. Bags stay off the benches.","Stage 1 · Walk-through"],
+cardio:["Cardio","Warm up for five easy minutes on a bike or treadmill.","If it's busy, keep to your time and wipe the handles after.","Stage 2 · Your first routine"],
+machines:["Machines","Your main work: leg press, seated row, chest press.","Rest off the machine if someone's waiting; ask to work in.","Stage 1 tour, Stage 2 routine"],
+free:["Free weights","Not on your first card. You'll know where it is, that's all.","Put weights back where you found them.","Introduced once you're settled, after Stage 3"],
+mat:["Stretch mat","Slow stretches to finish. Legs, then shoulders.","Lie down, take your time. No one's timing you.","Stage 2 · Your first routine"]};
+var info=document.getElementById('zinfo');
+document.querySelectorAll('.zone').forEach(function(b){
+function show(){var d=Z[b.dataset.z];document.querySelectorAll('.zone').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
+info.innerHTML='<h3>'+d[0]+'</h3><dl><dt>What you do</dt><dd>'+d[1]+'</dd><dt>Unwritten rule</dt><dd>'+d[2]+'</dd><dt>Introduced in</dt><dd>'+d[3]+'</dd></dl>';}
+b.addEventListener('click',show);b.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover)').matches)show()});
+});
+var f=document.getElementById('bookform'),s=document.getElementById('status');
+f.addEventListener('submit',function(e){e.preventDefault();
+if(!f.name.value.trim()||!f.contact.value.trim()){s.className='status err';s.textContent='Please add your first name and an email or phone number so a coach can reach you.';return;}
+var btn=f.querySelector('button');btn.disabled=true;s.className='status';s.textContent='Sending…';
+var subject=encodeURIComponent('First-visit chat request');
+var body=encodeURIComponent('Name: '+f.name.value+'\nContact: '+f.contact.value+'\nBest time: '+f.time.value+'\nNote: '+f.note.value);
+window.location.href='mailto:?subject='+subject+'&body='+body;
+setTimeout(function(){btn.disabled=false;s.className='status';s.textContent='Your email app should have opened with your request filled in. Press send there to reach a coach.';},600);
+});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+var els=[].slice.call(document.querySelectorAll('.rv'));
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){var i=els.indexOf(x.target)%4;setTimeout(function(){x.target.classList.remove('pre')},i*110);io.unobserve(x.target)}})},{threshold:.12});
+els.forEach(function(el){var r=el.getBoundingClientRect();if(r.top>innerHeight){el.classList.add('pre');io.observe(el)}});
+setTimeout(function(){els.forEach(function(el){el.classList.remove('pre')})},3500);
+})();
+</script>
+</body>
+</html>

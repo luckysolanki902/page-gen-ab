@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Service Belongs on Our Wall — Wall of Service</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni%20Moda:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=Source%20Serif%204:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#1f2a24;--secondary:#6b6a4e;--accent:#c8963e;--bg:#f3efe6;--text:#1a1a17;
+--hf:"Bodoni Moda",Georgia,serif;--bf:"Source Serif 4",Georgia,serif;}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:hidden;max-width:100%}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--bf);font-size:clamp(16px,1.1vw,18px);line-height:1.6}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(20px,5vw,64px)}
+h1,h2,h3{font-family:var(--hf);font-weight:400;margin:0;line-height:1.05;letter-spacing:-.01em}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;background:var(--accent);color:#1a1a17;font-family:var(--bf);font-weight:600;font-size:1rem;padding:15px 26px;border:0;border-radius:2px;text-decoration:none;cursor:pointer;transition:transform .25s,box-shadow .25s;min-height:48px;text-align:center}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.btn:focus-visible,input:focus-visible,label.tile:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+
+/* header */
+header.site{position:absolute;top:0;left:0;right:0;z-index:10;color:#f3efe6}
+header.site .row{display:flex;align-items:center;justify-content:space-between;padding-block:16px;gap:20px}
+.brand{font-family:var(--hf);font-size:1.2rem;text-decoration:none;letter-spacing:.06em;white-space:nowrap}
+.brand span{color:var(--accent)}
+nav.links{display:flex;gap:28px;margin-left:auto;margin-right:28px}
+nav.links a{text-decoration:none;font-size:.92rem;opacity:.88}
+nav.links a:hover{opacity:1}
+header .btn{padding:10px 18px;font-size:.9rem;min-height:42px}
+@media(max-width:820px){nav.links{display:none}}
+@media(max-width:420px){header .btn{padding:9px 12px;font-size:.82rem}.brand{font-size:1rem}}
+
+/* hero */
+#hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#f3efe6;overflow:hidden}
+#hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+#hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,20,17,.55) 0%,rgba(15,20,17,.25) 30%,rgba(15,20,17,.72) 62%,rgba(15,20,17,.92) 100%);z-index:1}
+#hero .wrap{position:relative;z-index:2;width:100%;padding-block:140px clamp(56px,9vh,96px)}
+#hero h1{font-size:clamp(2.6rem,7.6vw,7rem);font-weight:400;line-height:.98;letter-spacing:-.02em}
+#hero h1 em{font-style:italic;font-weight:300}
+#hero .sub{font-size:clamp(1.05rem,1.6vw,1.3rem);max-width:56ch;margin:26px 0 30px;color:#ece6d8}
+#hero .fine{font-size:.85rem;margin-top:16px;color:#d9d2c2;max-width:60ch}
+
+/* plate */
+.plate{position:relative;aspect-ratio:3.4/1;width:100%;border-radius:3px;
+background:linear-gradient(115deg,#8a6526 0%,#d9ae5c 18%,#f1d394 32%,#c8963e 50%,#e6c37c 66%,#a57a33 84%,#d4a957 100%);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 3px rgba(80,55,15,.45),0 18px 40px rgba(31,42,36,.28),0 3px 6px rgba(31,42,36,.2);
+display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4% 7%;text-align:center;color:#3d2c0e}
+.plate::after{content:"";position:absolute;inset:7px;border:1px solid rgba(70,48,12,.45);box-shadow:inset 0 1px 0 rgba(255,240,200,.4);border-radius:2px;pointer-events:none}
+.plate .screw{position:absolute;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f5dfa8,#7a5a22);top:50%;transform:translateY(-50%)}
+.plate .screw.l{left:2.4%}.plate .screw.r{right:2.4%}
+.engr{font-family:var(--hf);text-shadow:0 1px 0 rgba(255,236,190,.55),0 -1px 0 rgba(60,40,8,.35);overflow-wrap:anywhere}
+.p-name{font-size:clamp(1rem,2.6vw,1.9rem);letter-spacing:.12em;font-weight:700;line-height:1.1}
+.p-meta{font-size:clamp(.62rem,1.1vw,.86rem);letter-spacing:.24em;margin-top:.6em;text-transform:uppercase}
+.p-team{font-family:var(--hf);font-style:italic;font-size:clamp(.7rem,1.2vw,.95rem);margin-top:.35em}
+.p-line{font-size:clamp(.6rem,1vw,.8rem);font-style:italic;margin-top:.3em;opacity:.85}
+.p-badge{font-size:.6rem;letter-spacing:.2em;margin-top:.4em;font-family:var(--bf);font-weight:600}
+
+/* the plate section */
+#the-plate{padding:clamp(80px,12vw,150px) 0}
+#the-plate .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,90px);align-items:center}
+#the-plate h2{font-size:clamp(2rem,4.4vw,3.6rem)}
+#the-plate p{color:#3a3a33;max-width:46ch}
+#the-plate .cap{font-family:var(--hf);font-style:italic;font-size:1.05rem;color:var(--secondary);margin-top:22px;text-align:center}
+.try{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.try button{font-family:var(--bf);font-size:.88rem;background:transparent;border:1px solid var(--secondary);color:var(--text);padding:8px 14px;border-radius:2px;cursor:pointer}
+.try button[aria-pressed=true]{background:var(--primary);color:#f3efe6;border-color:var(--primary)}
+@media(max-width:860px){#the-plate .grid{grid-template-columns:minmax(0,1fr)}}
+
+/* form */
+#form{background:#ebe5d8;padding:clamp(80px,10vw,130px) 0;border-top:1px solid #ddd5c3}
+#form .grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,80px);align-items:start}
+#form h2{font-size:clamp(2rem,4vw,3.2rem);margin-bottom:10px}
+#form .lede{color:#3a3a33;margin:0 0 34px}
+.field{margin-bottom:24px}
+.field>label,.legend{display:block;font-weight:600;font-size:.95rem;margin-bottom:8px}
+.legend small,.field label small{font-weight:400;color:#5c5b48}
+input[type=text],input[type=email]{width:100%;font-family:var(--bf);font-size:1rem;padding:13px 14px;border:1px solid #b9b19d;background:#fbf9f4;border-radius:2px;color:var(--text)}
+input[type=text]:focus,input[type=email]:focus{border-color:var(--primary);outline:none;box-shadow:0 0 0 3px rgba(200,150,62,.3)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+fieldset{border:0;padding:0;margin:0 0 24px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+label.tile{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:58px;padding:8px;background:#fbf9f4;border:1px solid #c9c1ad;border-radius:2px;cursor:pointer;font-family:var(--hf);font-size:.92rem;line-height:1.15;transition:background .2s,border-color .2s}
+label.tile input{position:absolute;opacity:0;pointer-events:none}
+label.tile:hover{border-color:var(--secondary)}
+label.tile:has(input:checked){background:var(--primary);color:#f3efe6;border-color:var(--primary)}
+.check{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px;font-size:.95rem;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--primary);flex:none}
+.err{color:#8a2a1a;font-size:.88rem;margin-top:6px;min-height:0}
+.formnote{font-size:.85rem;color:#4d4c3e;margin-top:14px}
+.sticky{position:sticky;top:30px}
+.sticky .lbl{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--secondary);margin-bottom:16px}
+.sticky .wallbit{background:#2a352e;padding:clamp(22px,4vw,40px);border-radius:2px}
+.sticky .cap2{font-size:.88rem;color:#4d4c3e;margin-top:14px}
+.success{display:none;background:var(--primary);color:#f3efe6;padding:28px;border-radius:2px}
+.success h3{font-size:1.8rem;margin-bottom:8px}
+.success.show{display:block}
+@media(max-width:900px){#form .grid{grid-template-columns:minmax(0,1fr)}.sticky{position:static;order:-1}}
+@media(max-width:560px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+
+/* how */
+#how-it-works{padding:clamp(80px,11vw,140px) 0}
+#how-it-works h2{font-size:clamp(1.9rem,3.6vw,3rem);max-width:18ch;margin-bottom:56px}
+.steps{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);border-top:1px solid #b9b19d}
+.step{padding:32px clamp(16px,2.5vw,36px) 10px 0}
+.step+.step{border-left:1px solid #d3cbb8;padding-left:clamp(16px,2.5vw,36px)}
+.num{display:inline-block;font-family:var(--hf);font-weight:700;font-size:1.05rem;letter-spacing:.2em;padding:6px 14px;border-radius:2px;color:#3d2c0e;background:linear-gradient(115deg,#a57a33,#e6c37c 45%,#c8963e);box-shadow:inset 0 -1px 2px rgba(60,40,8,.4)}
+.step h3{font-size:clamp(1.3rem,2vw,1.7rem);margin:22px 0 10px}
+.step:first-child h3{font-size:clamp(1.6rem,2.6vw,2.2rem)}
+.step p{color:#3a3a33;margin:0;font-size:.98rem}
+@media(max-width:780px){.steps{grid-template-columns:minmax(0,1fr)}.step+.step{border-left:0;border-top:1px solid #d3cbb8;padding-left:0}}
+
+/* wall photo */
+#wall-photo{position:relative;min-height:88vh;display:flex;align-items:flex-end;color:#f3efe6;background:#1f2a24 url(img/recognition-wall.c5.wall-colleagues.jpg) center/cover no-repeat}
+#wall-photo::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,20,17,.15) 0%,rgba(15,20,17,.35) 40%,rgba(15,20,17,.9) 80%)}
+@media(min-width:900px) and (prefers-reduced-motion:no-preference){#wall-photo{background-attachment:fixed}}
+#wall-photo .wrap{position:relative;width:100%;padding-block:120px 64px}
+#wall-photo h2{font-size:clamp(2.4rem,6.4vw,5.6rem);font-style:italic;font-weight:300}
+.branches{display:flex;flex-wrap:wrap;gap:10px 0;margin-top:34px;border-top:1px solid rgba(243,239,230,.3);padding-top:22px}
+.branches span{font-family:var(--hf);font-size:clamp(.72rem,1vw,.85rem);letter-spacing:.24em;text-transform:uppercase;color:#e8d6ad;padding-right:18px;margin-right:18px;border-right:1px solid rgba(232,214,173,.35)}
+.branches span:last-child{border-right:0}
+
+/* privacy */
+#privacy{padding:clamp(80px,11vw,140px) 0}
+#privacy .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:56px}
+#privacy h2{font-size:clamp(1.9rem,3.6vw,3rem)}
+#privacy .head p{color:#3a3a33;margin:0}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.col{padding:clamp(24px,3.5vw,44px);border-radius:2px}
+.col.show{background:#fbf9f4;box-shadow:0 1px 0 #d3cbb8,0 14px 30px rgba(31,42,36,.07)}
+.col.never{background:var(--secondary);color:#f6f2e8}
+.col h3{font-size:1.5rem;margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.col ul{list-style:none;margin:0;padding:0}
+.col li{display:flex;gap:12px;padding:12px 0;border-top:1px solid rgba(26,26,23,.12)}
+.col.never li{border-color:rgba(246,242,232,.25)}
+.col svg{flex:none;width:22px;height:22px;margin-top:2px}
+.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px;font-size:.95rem;color:#3a3a33}
+.terms p{margin:0;padding-left:16px;border-left:2px solid var(--accent)}
+@media(max-width:760px){#privacy .head,.cols,.terms{grid-template-columns:minmax(0,1fr)}}
+
+/* close */
+#close{background:var(--primary);color:#f3efe6;padding:clamp(100px,14vw,180px) 0;text-align:center}
+#close h2{font-size:clamp(2.2rem,6vw,5rem);font-weight:300}
+#close h2 em{font-style:italic}
+#close p{color:#cfc8b6;margin:20px auto 36px;max-width:44ch}
+footer{background:#161e19;color:#b8b1a0;font-size:.82rem;padding:28px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+.rv{transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .65s cubic-bezier(.2,.7,.2,1)}
+.rv.pre{opacity:0;transform:translateY(32px)}
+@media(prefers-reduced-motion:reduce){.rv{transition:none}.rv.pre{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap row">
+    <a class="brand" href="#hero">Wall <span>of</span> Service</a>
+    <nav class="links" aria-label="Primary">
+      <a href="#the-plate">The plate</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#privacy">Privacy</a>
+    </nav>
+    <a class="btn" href="#form">Add My Plate</a>
+  </div>
+</header>
+
+<main>
+<section id="hero">
+  <img class="bg" src="img/recognition-wall.c5.hero.jpg" alt="A wall of brushed-brass nameplates lit by warm afternoon office light">
+  <div class="wrap">
+    <h1 class="rv">Your Service Belongs<br>on <em>Our Wall.</em></h1>
+    <p class="sub rv">Tell us your branch, and we'll engrave a plate for the office recognition wall.</p>
+    <a class="btn rv" href="#form">Add My Plate to the Wall</a>
+    <p class="fine rv">Optional and voluntary. You approve the exact wording before anything is made.</p>
+  </div>
+</section>
+
+<section id="the-plate">
+  <div class="wrap grid">
+    <div class="rv">
+      <h2>One plate.<br>Your words.</h2>
+      <p>Each plate on the Wall of Service carries four lines: your name, your branch, your years, and the team you're on now. Nothing more unless you add it.</p>
+      <p style="font-size:.95rem;color:#5c5b48">See how a few different plates read:</p>
+      <div class="try" role="group" aria-label="Sample plates">
+        <button type="button" aria-pressed="true" data-s="0">Army veteran</button>
+        <button type="button" aria-pressed="false" data-s="1">Currently serving</button>
+        <button type="button" aria-pressed="false" data-s="2">No rank given</button>
+      </div>
+    </div>
+    <div class="rv">
+      <div class="plate" id="samplePlate" aria-live="polite">
+        <i class="screw l"></i><i class="screw r"></i>
+        <div class="engr p-name">SGT. MARIA DELGADO</div>
+        <div class="engr p-meta">U.S. Army · 2009–2015</div>
+        <div class="engr p-team">Finance Operations</div>
+      </div>
+      <p class="cap">This is what yours will look like.</p>
+    </div>
+  </div>
+</section>
+
+<section id="form">
+  <div class="wrap grid">
+    <div>
+      <h2>Engrave your plate</h2>
+      <p class="lede">The preview updates as you type. After you send it, HR emails you the final wording to approve — nothing is engraved until you say yes.</p>
+      <form id="plateForm" novalidate>
+        <div class="two">
+          <div class="field"><label for="fName">Name as it should appear</label><input type="text" id="fName" name="name" maxlength="34" placeholder="Maria Delgado" required autocomplete="name"></div>
+          <div class="field"><label for="fRank">Rank <small>(optional)</small></label><input type="text" id="fRank" name="rank" maxlength="14" placeholder="SGT."></div>
+        </div>
+        <fieldset>
+          <legend class="legend">Branch</legend>
+          <div class="tiles">
+            <label class="tile"><input type="radio" name="branch" value="U.S. Army">Army</label>
+            <label class="tile"><input type="radio" name="branch" value="U.S. Marine Corps">Marine Corps</label>
+            <label class="tile"><input type="radio" name="branch" value="U.S. Navy">Navy</label>
+            <label class="tile"><input type="radio" name="branch" value="U.S. Air Force">Air Force</label>
+            <label class="tile"><input type="radio" name="branch" value="U.S. Space Force">Space Force</label>
+            <label class="tile"><input type="radio" name="branch" value="U.S. Coast Guard">Coast Guard</label>
+            <label class="tile"><input type="radio" name="branch" value="National Guard">National Guard</label>
+            <label class="tile"><input type="radio" name="branch" value="Reserves">Reserves</label>
+          </div>
+        </fieldset>
+        <div class="two">
+          <div class="field"><label for="fYears">Years served</label><input type="text" id="fYears" name="years" maxlength="11" placeholder="2009–2015"></div>
+          <div class="field"><label for="fTeam">Team / department</label><input type="text" id="fTeam" name="team" maxlength="32" placeholder="Finance Operations"></div>
+        </div>
+        <label class="check"><input type="checkbox" id="fServing" name="serving"> Currently serving</label>
+        <div class="field"><label for="fLine">A short line <small>(optional, up to 48 characters)</small></label><input type="text" id="fLine" name="line" maxlength="48" placeholder="First in, last out."></div>
+        <div class="field"><label for="fEmail">Work email <small>(so we can send the wording to approve)</small></label><input type="email" id="fEmail" name="email" required autocomplete="email" placeholder="you@company.com"></div>
+        <label class="check"><input type="checkbox" id="fConsent" name="consent" required> I consent to Wall of Service displaying this information on the office recognition wall. I'm submitting for myself, or with this person's permission.</label>
+        <div class="err" id="err" role="alert"></div>
+        <button class="btn" type="submit" style="margin-top:10px">Add My Plate to the Wall</button>
+        <p class="formnote">Sends your details to HR for review. You'll get the wording by email before anything is made.</p>
+      </form>
+      <div class="success" id="success" role="status" tabindex="-1">
+        <h3>Received. Thank you.</h3>
+        <p style="margin:0">We'll email the exact plate wording to <strong id="sEmail"></strong> for your approval. Nothing is engraved until you reply yes.</p>
+      </div>
+    </div>
+    <aside class="sticky" aria-label="Live plate preview">
+      <div class="lbl">Your plate</div>
+      <div class="wallbit">
+        <div class="plate" id="livePlate" aria-live="polite">
+          <i class="screw l"></i><i class="screw r"></i>
+          <div class="engr p-name" id="lpName">YOUR NAME</div>
+          <div class="engr p-meta" id="lpMeta">Branch · Years</div>
+          <div class="engr p-team" id="lpTeam">Your team</div>
+          <div class="engr p-line" id="lpLine" hidden></div>
+          <div class="engr p-badge" id="lpBadge" hidden>CURRENTLY SERVING</div>
+        </div>
+      </div>
+      <p class="cap2">Shown at actual proportions: 10 × 3 in. brushed brass.</p>
+    </aside>
+  </div>
+</section>
+
+<section id="how-it-works">
+  <div class="wrap">
+    <h2 class="rv">From your words to the wall, in three plates.</h2>
+    <div class="steps">
+      <div class="step rv"><span class="num">01</span><h3>Submit your details.</h3><p>A minute or two. Only what you'd like shown.</p></div>
+      <div class="step rv"><span class="num">02</span><h3>Approve the wording.</h3><p>We email you the plate wording. Change anything before it's made.</p></div>
+      <div class="step rv"><span class="num">03</span><h3>Your plate goes up.</h3><p>It joins the wall. You can request removal any time.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="wall-photo" aria-label="Colleagues at the finished wall">
+  <div class="wrap">
+    <h2 class="rv">Eight branches. One wall.</h2>
+    <div class="branches rv">
+      <span>Army</span><span>Marine Corps</span><span>Navy</span><span>Air Force</span><span>Space Force</span><span>Coast Guard</span><span>National Guard</span><span>Reserves</span>
+    </div>
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="rv">What the plate says — and what it never will.</h2>
+      <p class="rv">A plate honors your service. It is not a record of it.</p>
+    </div>
+    <div class="cols">
+      <div class="col show rv">
+        <h3>What we show</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#6b6a4e" stroke-width="1.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Your name, as you write it</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#6b6a4e" stroke-width="1.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Your branch</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#6b6a4e" stroke-width="1.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Your years of service</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#6b6a4e" stroke-width="1.8"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Your team or department</li>
+        </ul>
+      </div>
+      <div class="col never rv">
+        <h3>What we never show</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#f3efe6" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg>Discharge details</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#f3efe6" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg>Deployments</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#f3efe6" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg>Anything you leave blank</li>
+        </ul>
+      </div>
+    </div>
+    <div class="terms">
+      <p class="rv">Participation is voluntary and has no effect on employment.</p>
+      <p class="rv">You can edit or remove your plate any time by contacting HR.</p>
+    </div>
+  </div>
+</section>
+
+<section id="close">
+  <div class="wrap">
+    <h2 class="rv">Served once. <em>Remembered here.</em></h2>
+    <p class="rv">A plate on the Wall of Service is yours to add, change, or take down.</p>
+    <a class="btn rv" href="#form">Add My Plate to the Wall</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Wall of Service. Questions or removal requests: contact HR.</span>
+    <span>Voluntary · Approved by you · Removable any time</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var samples=[
+    {n:"SGT. MARIA DELGADO",m:"U.S. Army · 2009–2015",t:"Finance Operations"},
+    {n:"LT. JAMES OKAFOR",m:"U.S. Navy Reserve · 2019–Present",t:"Customer Engineering"},
+    {n:"PRIYA RAMANATHAN",m:"U.S. Coast Guard · 2004–2012",t:"Legal & Compliance"}];
+  var sp=document.getElementById('samplePlate');
+  document.querySelectorAll('.try button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var s=samples[+b.dataset.s];
+      sp.querySelector('.p-name').textContent=s.n;
+      sp.querySelector('.p-meta').textContent=s.m;
+      sp.querySelector('.p-team').textContent=s.t;
+      document.querySelectorAll('.try button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    });
+  });
+
+  var f=document.getElementById('plateForm');
+  function v(id){return document.getElementById(id).value.trim()}
+  function upd(){
+    var name=v('fName'),rank=v('fRank');
+    var full=((rank?rank+' ':'')+name).toUpperCase();
+    document.getElementById('lpName').textContent=name?full:'YOUR NAME';
+    var br=f.querySelector('input[name=branch]:checked');
+    var serving=document.getElementById('fServing').checked;
+    var yrs=v('fYears');
+    if(serving&&yrs&&!/present/i.test(yrs))yrs=yrs.replace(/[–-]\s*$/,'')+'–Present';
+    var parts=[br?br.value:'Branch',yrs||'Years'];
+    document.getElementById('lpMeta').textContent=parts.join(' · ');
+    document.getElementById('lpTeam').textContent=v('fTeam')||'Your team';
+    var l=document.getElementById('lpLine'),line=v('fLine');
+    l.hidden=!line;l.textContent=line?'“'+line+'”':'';
+    document.getElementById('lpBadge').hidden=!serving;
+  }
+  f.addEventListener('input',upd);f.addEventListener('change',upd);upd();
+
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var err=document.getElementById('err'),msg='';
+    var email=v('fEmail');
+    if(!v('fName'))msg='Please add your name as it should appear.';
+    else if(!f.querySelector('input[name=branch]:checked'))msg='Please choose a branch.';
+    else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))msg='Please add a work email so we can send the wording to approve.';
+    else if(!document.getElementById('fConsent').checked)msg='Please confirm consent to display this information.';
+    err.textContent=msg;
+    if(msg)return;
+    try{localStorage.setItem('wos-plate-request',JSON.stringify(Object.fromEntries(new FormData(f))))}catch(x){}
+    document.getElementById('sEmail').textContent=email;
+    f.style.display='none';
+    var s=document.getElementById('success');s.classList.add('show');s.focus();
+  });
+
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+  var els=[].slice.call(document.querySelectorAll('.rv'));
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){if(en.isIntersecting){en.target.classList.remove('pre');io.unobserve(en.target)}});
+  },{threshold:.12});
+  els.forEach(function(el){
+    var sib=[].slice.call(el.parentNode.querySelectorAll(':scope > .rv'));
+    el.style.transitionDelay=(sib.indexOf(el)*0.1)+'s';
+    el.classList.add('pre');io.observe(el);
+  });
+  setTimeout(function(){els.forEach(function(el){el.classList.remove('pre')})},1600);
+})();
+</script>
+</body>
+</html>
